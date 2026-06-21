@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Category__c</fullName>
+    <defaultValue>IF(
+    OR(
+        $RecordType.DeveloperName = &quot;Collateralized_Risk&quot;,
+        $RecordType.DeveloperName = &quot;Critical_Illness_Insurance&quot;,
+        $RecordType.DeveloperName = &quot;Health&quot;,
+        $RecordType.DeveloperName = &quot;Long_Term_Care_Insurance&quot;,
+        $RecordType.DeveloperName = &quot;Mortgage_Risk&quot;,
+        $RecordType.DeveloperName = &quot;Personal_Accident_Insurance&quot;,
+        $RecordType.DeveloperName = &quot;Risk&quot;,
+        $RecordType.DeveloperName = &quot;Health_Critical_Illness_Insurance&quot;,
+$RecordType.DeveloperName = &quot;Loss_of_Working_Capacity&quot;,
+$RecordType.DeveloperName = &quot;Insurance_Umbrella&quot;,
+        $RecordType.DeveloperName = &quot;Cancer_Compensation&quot;,
+        $RecordType.DeveloperName = &quot;Service_Letters&quot;
+    ),
+    &quot;Individual&quot;,
+    IF(
+        OR(
+            $RecordType.DeveloperName = &quot;Education_Fund&quot;,
+            $RecordType.DeveloperName = &quot;Executive_Insurance&quot;,
+            $RecordType.DeveloperName = &quot;Fund_Consolidation&quot;,
+            $RecordType.DeveloperName = &quot;Investment_Provident_Fund&quot;,
+            $RecordType.DeveloperName = &quot;Pension_Fund&quot;,
+            $RecordType.DeveloperName = &quot;Provident_Funds&quot;,
+            $RecordType.DeveloperName = &quot;Savings_Plan&quot;
+        ),
+        &quot;Pension/Financial&quot;,
+        IF(
+            OR(
+                $RecordType.DeveloperName = &quot;Business&quot;,
+                $RecordType.DeveloperName = &quot;Car&quot;,
+                $RecordType.DeveloperName = &quot;Home&quot;
+            ),
+            &quot;Elementary&quot;,
+            null
+        )
+    )
+)</defaultValue>
+    <deprecated>false</deprecated>
+    <label>Category</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pension/Financial</fullName>
+                <default>false</default>
+                <label>Pension/Financial</label>
+            </value>
+            <value>
+                <fullName>Individual</fullName>
+                <default>false</default>
+                <label>Individual</label>
+            </value>
+            <value>
+                <fullName>Elementary</fullName>
+                <default>false</default>
+                <label>Elementary</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

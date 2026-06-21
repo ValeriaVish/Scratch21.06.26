@@ -1,0 +1,21 @@
+:host {
+    /* ! */
+}
+
+.files-count {
+    padding: 3px 10px;
+    display: inline-block;
+    border-radius: 3px;
+    line-height: 1.2;
+    font-weight: bold;
+}
+
+.files-count_green {
+    background-color: #afebaf;
+    color: #1f661f;
+}
+
+.files-count_red {
+    background-color: #deaaaa;
+    color: #980a0a;
+}

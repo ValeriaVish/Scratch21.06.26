@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fee_Missing_Status_Restriction</fullName>
+    <active>true</active>
+    <description>If the Fee Missing is greater than zero you cannot change the status of the record to 
+
+Service Completed</description>
+    <errorConditionFormula>AND(
+  RecordType.Name &lt;&gt; &quot;Financial Consult&quot;,
+  Fee_Missing__c &gt; 0,
+  ISCHANGED (Status__c),
+  ISPICKVAL (Status__c ,&quot;Service Completed&quot;)
+)</errorConditionFormula>
+    <errorDisplayField>Mortgage_Consult_Total_Fee__c</errorDisplayField>
+    <errorMessage>לא ניתן לסיים שירות - יש להשלים תשלום שכ״ט</errorMessage>
+</ValidationRule>

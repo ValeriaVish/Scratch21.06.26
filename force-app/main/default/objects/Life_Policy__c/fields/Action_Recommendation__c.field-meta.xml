@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Action_Recommendation__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Action Recommendation</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Additional Deposit</fullName>
+                <default>false</default>
+                <label>Additional Deposit</label>
+            </value>
+            <value>
+                <fullName>Beneficiaries Appointment</fullName>
+                <default>false</default>
+                <label>Beneficiaries Appointment</label>
+            </value>
+            <value>
+                <fullName>Consolidation</fullName>
+                <default>false</default>
+                <label>Consolidation</label>
+            </value>
+            <value>
+                <fullName>Debit Cancellation</fullName>
+                <default>false</default>
+                <label>Debit Cancellation</label>
+            </value>
+            <value>
+                <fullName>Employer Change</fullName>
+                <default>false</default>
+                <label>Employer Change</label>
+            </value>
+            <value>
+                <fullName>Loan</fullName>
+                <default>false</default>
+                <label>Loan</label>
+            </value>
+            <value>
+                <fullName>Power Of Attorney</fullName>
+                <default>false</default>
+                <label>Power Of Attorney</label>
+            </value>
+            <value>
+                <fullName>Redemption</fullName>
+                <default>false</default>
+                <label>Redemption</label>
+            </value>
+            <value>
+                <fullName>Track Change</fullName>
+                <default>false</default>
+                <label>Track Change</label>
+            </value>
+            <value>
+                <fullName>Transfer</fullName>
+                <default>false</default>
+                <label>Transfer</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mobility_Between_Providers_Accumulation_Deposit_Standing_Order</fullName>
+    <active>true</active>
+    <description>Transfer</description>
+    <label>Mobility Between Providers – Accumulation + Deposit (Standing Order)</label>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Close</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Open</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+</RecordType>

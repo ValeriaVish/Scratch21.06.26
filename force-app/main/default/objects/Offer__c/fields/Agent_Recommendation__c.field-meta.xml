@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Agent_Recommendation__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Agent Recommendation</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No Changes</fullName>
+                <default>false</default>
+                <label>No Changes</label>
+            </value>
+            <value>
+                <fullName>Freeze</fullName>
+                <default>false</default>
+                <label>Freeze</label>
+            </value>
+            <value>
+                <fullName>To Migrate</fullName>
+                <default>false</default>
+                <label>To Migrate</label>
+            </value>
+            <value>
+                <fullName>To Merge</fullName>
+                <default>false</default>
+                <label>To Merge</label>
+            </value>
+            <value>
+                <fullName>Redeem</fullName>
+                <default>false</default>
+                <label>Redeem</label>
+            </value>
+            <value>
+                <fullName>Change in Plan</fullName>
+                <default>false</default>
+                <label>Change in Plan</label>
+            </value>
+            <value>
+                <fullName>Appointment of Agent</fullName>
+                <default>false</default>
+                <label>Appointment of Agent</label>
+            </value>
+            <value>
+                <fullName>Expiry Policy</fullName>
+                <default>false</default>
+                <label>Expiry Policy</label>
+            </value>
+            <value>
+                <fullName>Cancellation of Policy</fullName>
+                <default>false</default>
+                <label>Cancellation of Policy</label>
+            </value>
+            <value>
+                <fullName>Cancellation of a Standing Order</fullName>
+                <default>false</default>
+                <label>Cancellation of a Standing Order</label>
+            </value>
+            <value>
+                <fullName>Payment Method Update</fullName>
+                <default>false</default>
+                <label>Payment Method Update</label>
+            </value>
+            <value>
+                <fullName>Accepting Employer Wwnership</fullName>
+                <default>false</default>
+                <label>Accepting Employer Wwnership</label>
+            </value>
+            <value>
+                <fullName>A Loan</fullName>
+                <default>false</default>
+                <label>A Loan</label>
+            </value>
+            <value>
+                <fullName>Appointment of Beneficiaries</fullName>
+                <default>false</default>
+                <label>Appointment of Beneficiaries</label>
+            </value>
+            <value>
+                <fullName>Additional Deposit</fullName>
+                <default>false</default>
+                <label>Additional Deposit</label>
+            </value>
+            <value>
+                <fullName>Changing Covers</fullName>
+                <default>false</default>
+                <label>Changing Covers</label>
+            </value>
+            <value>
+                <fullName>Change of Investment Route</fullName>
+                <default>false</default>
+                <label>Change of Investment Route</label>
+            </value>
+            <value>
+                <fullName>Exercise of Rights - File</fullName>
+                <default>false</default>
+                <label>Exercise of Rights - File</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

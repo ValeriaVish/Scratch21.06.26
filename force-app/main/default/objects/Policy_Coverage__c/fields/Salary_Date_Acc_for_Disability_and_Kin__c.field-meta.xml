@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Salary_Date_Acc_for_Disability_and_Kin__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Salary Date Acc for Disability and Kin</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

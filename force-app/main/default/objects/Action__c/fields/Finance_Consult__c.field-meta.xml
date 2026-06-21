@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Finance_Consult__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <label>Finance Consult</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Finance_Consult__c.RecordType.DeveloperName</field>
+            <operation>equals</operation>
+            <value>General</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Finance_Consult__c</referenceTo>
+    <relationshipLabel>Actions</relationshipLabel>
+    <relationshipName>Actions</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

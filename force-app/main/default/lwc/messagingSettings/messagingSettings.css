@@ -1,0 +1,194 @@
+:host {
+    direction: rtl;
+}
+
+.page-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.loading-box {
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    margin: 0 1rem 1rem;
+    font-size: 0.875rem;
+}
+
+.alert-error {
+    background: #fef0f0;
+    border: 1px solid #f5c6cb;
+    color: #c53030;
+}
+
+.alert-success {
+    background: #f0fef4;
+    border: 1px solid #c3e6cb;
+    color: #276749;
+}
+
+.section {
+    padding: 1rem 1.5rem;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #444;
+    margin: 0 0 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.divider {
+    border-top: 1px solid #e5e5e5;
+    margin: 0 1.5rem;
+}
+
+.credit-row {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.credit-numbers {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+}
+
+.credit-big {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1;
+}
+
+.credit-sep {
+    font-size: 1.5rem;
+    color: #999;
+}
+
+.credit-total {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+.credit-label {
+    font-size: 0.875rem;
+    color: #999;
+    margin-right: 0.25rem;
+}
+
+.progress-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 160px;
+}
+
+.progress-bar-bg {
+    flex: 1;
+    height: 10px;
+    background: #e0e0e0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.4s ease;
+}
+
+.progress-pct {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #444;
+    min-width: 36px;
+}
+
+.status-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge-blocked {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.inline-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.credits-input {
+    flex: 0 0 180px;
+}
+
+.add-btn {
+    margin-bottom: 2px;
+}
+
+.fields-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.save-row {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1rem 1.5rem 1.5rem;
+}
+
+@media (max-width: 600px) {
+    .fields-grid {
+        grid-template-columns: 1fr;
+    }
+    .credit-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

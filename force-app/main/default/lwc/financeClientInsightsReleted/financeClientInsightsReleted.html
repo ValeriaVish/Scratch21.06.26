@@ -1,0 +1,48 @@
+<template>
+    <div>
+        <template if:true={client}>
+            <div class={directionClass}>
+                <div class="custom-container-bottom">
+                    <template if:true={insightsDataList}>
+                        <div
+                            class="slds-col slds-box custom-client-insights"
+                            key={insightsDataList}
+                        >
+                            <h5 class="slds-text-heading_small">
+                                {labels.portfolioAIAnalysisLabel}:
+                            </h5>
+                            <div class="insight-items-container">
+                                <template
+                                    for:each={insightsDataList}
+                                    for:item="insight"
+                                >
+                                    <div key={insight.id} class="insight-item">
+                                        <span class="slds-text-body_regular"
+                                            >{insight.ProFin__main_Text__c}</span
+                                        >
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                    <template if:false={insightsDataList}>
+                        <div class="placeholder">
+                            <div
+                                class="slds-illustration slds-illustration_small"
+                            >
+                                <div class="slds-text-longform">
+                                    <h3 class="slds-text-heading_medium">
+                                        {labels.portfolioAIAnalysisLabel}
+                                    </h3>
+                                    <p class="slds-text-body_regular">
+                                        {labels.placeHolder}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

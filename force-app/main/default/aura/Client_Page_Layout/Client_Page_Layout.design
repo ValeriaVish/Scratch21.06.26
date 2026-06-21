@@ -1,0 +1,12 @@
+<design:component label="Contact Custom Layout">
+    <flexipage:template>
+        <flexipage:region name="left" defaultWidth="Large" />
+        <flexipage:region name="right" defaultWidth="Large" />
+        <flexipage:region name="left_col" defaultWidth="Large" />
+        <flexipage:region name="right_col" defaultWidth="Large" />
+        <flexipage:region name="mid_left" defaultWidth="Large" />
+        <flexipage:region name="mid_right" defaultWidth="Large" />
+        <flexipage:region name="footer" defaultWidth="Large" />
+    </flexipage:template>
+	
+</design:component>

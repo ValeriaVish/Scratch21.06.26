@@ -1,0 +1,33 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <template lwc:if={error}>
+        <c-error-panel
+            errors={error}
+            friendly-message={label.AN_ERROR_OCCURED}
+            type="inlineMessage"
+            error-button-label={label.SHOW_DETAILS}
+        ></c-error-panel>
+    </template>
+    <template lwc:elseif={financeConsultsIsEmpty}
+        ><div
+            class="slds-text-align_center slds-text-heading_medium slds-border_right slds-border_top slds-border_left slds-border_bottom slds-p-top_medium slds-p-bottom_medium"
+        >
+            {label.NO_FAMILY_MEMBERS_FOUND_LABEL}
+        </div></template
+    >
+    <template lwc:elseif={financeConsults}>
+        <lightning-card
+            title={label.FAMILY_MEMBERS_LABEL}
+            icon-name="custom:custom15"
+            ><div class="slds-var-m-bottom_medium">
+                <lightning-datatable
+                    key-field="id"
+                    data={financeConsults}
+                    columns={columns}
+                    hide-checkbox-column="true"
+                    onrowaction={handleRowAction}
+                >
+                </lightning-datatable></div
+        ></lightning-card>
+    </template>
+</template>

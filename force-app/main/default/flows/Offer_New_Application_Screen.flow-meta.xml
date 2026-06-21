@@ -1,0 +1,1789 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <actionCalls>
+        <name>Get_Record_Types_With_Translation</name>
+        <label>Get Record Types With Translation</label>
+        <locationX>446</locationX>
+        <locationY>566</locationY>
+        <actionName>RecordTypesWithTranslation</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>There_is_lead</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>objectName</name>
+            <value>
+                <stringValue>ProFin__Life_Application__c</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>RecordTypesWithTranslation</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <name>Move_temp_files_to_Application</name>
+        <label>Move temp files to Application</label>
+        <locationX>50</locationX>
+        <locationY>1106</locationY>
+        <actionName>FlowFileUploadController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Get_Selected_record_type</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>flowStartTime</name>
+            <value>
+                <elementReference>flowStartTime</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sourceRecordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>targetRecordId</name>
+            <value>
+                <elementReference>NewRecordId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>FlowFileUploadController</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <name>Move_temp_files_to_Application2</name>
+        <label>Move temp files to Application2</label>
+        <locationX>842</locationX>
+        <locationY>1106</locationY>
+        <actionName>FlowFileUploadController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Get_Selected_record_type2</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>flowStartTime</name>
+            <value>
+                <elementReference>flowStartTime</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sourceRecordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>targetRecordId</name>
+            <value>
+                <elementReference>NewRecordId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>FlowFileUploadController</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>for moving the temp file upload</description>
+        <name>Capture_Flow_Start_Time</name>
+        <label>Capture Flow Start Time</label>
+        <locationX>50</locationX>
+        <locationY>782</locationY>
+        <assignmentItems>
+            <assignToReference>flowStartTime</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_Application</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>for moving the temp file upload</description>
+        <name>Capture_Flow_Start_Time2</name>
+        <label>Capture Flow Start Time2</label>
+        <locationX>842</locationX>
+        <locationY>782</locationY>
+        <assignmentItems>
+            <assignToReference>flowStartTime</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_Application2</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>There_is_lead</name>
+        <label>There is lead</label>
+        <locationX>446</locationX>
+        <locationY>674</locationY>
+        <defaultConnector>
+            <targetReference>Capture_Flow_Start_Time2</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>TRUE</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Triggered_Offer.Lead__r.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Capture_Flow_Start_Time</targetReference>
+            </connector>
+            <label>TRUE</label>
+        </rules>
+    </decisions>
+    <dynamicChoiceSets>
+        <name>OperationActionType</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Operation_Action_Type__c</picklistField>
+        <picklistObject>Life_Application__c</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>RecordTypeCollectionSet</name>
+        <collectionReference>Get_Record_Types_With_Translation</collectionReference>
+        <dataType>String</dataType>
+        <displayField>Name</displayField>
+        <object>RecordType</object>
+        <valueField>Id</valueField>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>RecordTypeValue</name>
+        <collectionReference>Get_Record_Types_With_Translation</collectionReference>
+        <dataType>String</dataType>
+        <displayField>DeveloperName</displayField>
+        <object>RecordType</object>
+        <valueField>Id</valueField>
+    </dynamicChoiceSets>
+    <environments>Default</environments>
+    <formulas>
+        <name>AppName</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  {!Action_Type} = &quot;Renewal&quot; || {!Action_Type} =  &quot;מינוי סוכן&quot;,
+  
+  /* --- IF Action_Type = Renewal --- */
+  &quot;מינוי סוכן - &quot; &amp; 
+  CASE(
+    {!Type},
+    &quot;Business&quot;, &quot;עסק&quot;,
+    &quot;Car&quot;, &quot;רכב&quot;,
+    &quot;Health_Critical_Illness_Insurance&quot;, &quot;בריאות + מחלות קשות&quot;,
+    &quot;Cancer_Compensation&quot;, &quot;פיצוי סרטן&quot;,
+    &quot;Critical Illness Insurance&quot;, &quot;מחלות קשות&quot;,
+    &quot;Collateralized Risk&quot;, &quot;ריסק משועבד&quot;,
+  &quot;Health_Critical_Illness_Insurance&quot;, &quot;בריאות + מחלות קשות&quot;,
+  &quot;Cancer_Compensation&quot;, &quot;פיצוי סרטן&quot;,
+    &quot;Education Fund&quot;, &quot;קרן השתלמות&quot;,
+    &quot;Executive Insurance&quot;, &quot;ביטוח מנהלים&quot;,
+    &quot;Fund Consolidation&quot;, &quot;איחוד קופות&quot;,
+    &quot;Health&quot;, &quot;בריאות&quot;,
+    &quot;Home&quot;, &quot;דירה&quot;,
+    &quot;Insurance Umbrella&quot;, &quot;מטריה ביטוחית&quot;,
+    &quot;Investment Provident Fund&quot;, &quot;גמל להשקעה&quot;,
+    &quot;Long-Term Care Insurance&quot;, &quot;ביטוח סיעודי&quot;,
+    &quot;Loss of Working Capacity&quot;, &quot;אובדן כושר עבודה&quot;,
+    &quot;Pension Fund&quot;, &quot;קרן פנסיה&quot;,
+    &quot;Mortgage Risk&quot;, &quot;ריסק משכנתא&quot;,
+    &quot;Personal Accident Insurance&quot;, &quot;תאונות אישיות&quot;,
+    &quot;Provident Funds&quot;, &quot;גמל&quot;,
+    &quot;Savings Policies&quot;, &quot;פוליסות חיסכון&quot;,
+    &quot;Savings Plan&quot;, &quot;תוכנית חיסכון&quot;,
+    &quot;Service Letters&quot;, &quot;כתב שירות&quot;,
+    &quot;Risk&quot;, &quot;ריסק&quot;,
+    {!Type}
+  ) &amp; &quot; - &quot; &amp; {!Insurance_Company.recordName},
+  
+  /* --- ELSE (Action_Type ≠ Renewal) --- */
+  {!Get_Triggered_Offer.Lead__r.First_Name__c} &amp; &quot; &quot; &amp; 
+  {!Get_Triggered_Offer.Lead__r.Last_Name__c} &amp; 
+  &quot; - ת.ז: &quot; &amp; 
+  {!Get_Triggered_Offer.Lead__r.National_ID_VAT_Number__c} &amp; 
+  &quot; - &quot; &amp; 
+  CASE(
+    {!Type},
+    &quot;Business&quot;, &quot;עסק&quot;,
+    &quot;Car&quot;, &quot;רכב&quot;,
+    &quot;Critical Illness Insurance&quot;, &quot;מחלות קשות&quot;,
+    &quot;Collateralized Risk&quot;, &quot;ריסק משועבד&quot;,
+    &quot;Education Fund&quot;, &quot;קרן השתלמות&quot;,
+    &quot;Executive Insurance&quot;, &quot;ביטוח מנהלים&quot;,
+    &quot;Fund Consolidation&quot;, &quot;איחוד קופות&quot;,
+    &quot;Health&quot;, &quot;בריאות&quot;,
+    &quot;Home&quot;, &quot;דירה&quot;,
+    &quot;Insurance Umbrella&quot;, &quot;מטריה ביטוחית&quot;,
+    &quot;Investment Provident Fund&quot;, &quot;גמל להשקעה&quot;,
+    &quot;Long-Term Care Insurance&quot;, &quot;ביטוח סיעודי&quot;,
+    &quot;Loss of Working Capacity&quot;, &quot;אובדן כושר עבודה&quot;,
+    &quot;Pension Fund&quot;, &quot;קרן פנסיה&quot;,
+    &quot;Mortgage Risk&quot;, &quot;ריסק משכנתא&quot;,
+    &quot;Personal Accident Insurance&quot;, &quot;תאונות אישיות&quot;,
+    &quot;Provident Funds&quot;, &quot;גמל&quot;,
+    &quot;Savings Policies&quot;, &quot;פוליסות חיסכון&quot;,
+    &quot;Savings Plan&quot;, &quot;תוכנית חיסכון&quot;,
+    &quot;Service Letters&quot;, &quot;כתב שירות&quot;,
+    &quot;Risk&quot;, &quot;ריסק&quot;,
+    {!Type}
+  ) &amp; &quot; - &quot; &amp; {!Insurance_Company.recordName}
+)</expression>
+    </formulas>
+    <formulas>
+        <name>CategoryValue</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    OR(
+        {!Get_Selected_record_type.DeveloperName} = &quot;Collateralized_Risk&quot;,
+        {!Get_Selected_record_type.DeveloperName} = &quot;Critical_Illness_Insurance&quot;,
+        {!Get_Selected_record_type.DeveloperName} = &quot;Health&quot;,
+        {!Get_Selected_record_type.DeveloperName} = &quot;Long_Term_Care_Insurance&quot;,
+        {!Get_Selected_record_type.DeveloperName} = &quot;Mortgage_Risk&quot;,
+        {!Get_Selected_record_type.DeveloperName} = &quot;Personal_Accident_Insurance&quot;,
+        {!Get_Selected_record_type.DeveloperName} = &quot;Risk&quot;,
+        {!Get_Selected_record_type.DeveloperName} = &quot;Service_Letters&quot;
+    ),
+    &quot;Individual&quot;,
+    IF(
+        OR(
+            {!Get_Selected_record_type.DeveloperName} = &quot;Education_Fund&quot;,
+            {!Get_Selected_record_type.DeveloperName} = &quot;Executive_Insurance&quot;,
+            {!Get_Selected_record_type.DeveloperName} = &quot;Fund_Consolidation&quot;,
+            {!Get_Selected_record_type.DeveloperName} = &quot;Insurance_Umbrella&quot;,
+            {!Get_Selected_record_type.DeveloperName} = &quot;Investment_Provident_Fund&quot;,
+            {!Get_Selected_record_type.DeveloperName} = &quot;Loss_of_Working_Capacity&quot;,
+            {!Get_Selected_record_type.DeveloperName} = &quot;Pension_Fund&quot;,
+            {!Get_Selected_record_type.DeveloperName} = &quot;Provident_Funds&quot;,
+            {!Get_Selected_record_type.DeveloperName} = &quot;Savings_Plan&quot;
+        ),
+        &quot;Pension/Financial&quot;,
+        null
+    )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>CategoryValue2</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    OR(
+        {!Get_Selected_record_type2.DeveloperName} = &quot;Collateralized_Risk&quot;,
+        {!Get_Selected_record_type2.DeveloperName} = &quot;Critical_Illness_Insurance&quot;,
+        {!Get_Selected_record_type2.DeveloperName} = &quot;Health&quot;,
+        {!Get_Selected_record_type2.DeveloperName} = &quot;Long_Term_Care_Insurance&quot;,
+        {!Get_Selected_record_type2.DeveloperName} = &quot;Mortgage_Risk&quot;,
+        {!Get_Selected_record_type2.DeveloperName} = &quot;Personal_Accident_Insurance&quot;,
+        {!Get_Selected_record_type2.DeveloperName} = &quot;Risk&quot;,
+        {!Get_Selected_record_type2.DeveloperName} = &quot;Service_Letters&quot;
+    ),
+    &quot;Individual&quot;,
+    IF(
+        OR(
+            {!Get_Selected_record_type2.DeveloperName} = &quot;Education_Fund&quot;,
+            {!Get_Selected_record_type2.DeveloperName} = &quot;Executive_Insurance&quot;,
+            {!Get_Selected_record_type2.DeveloperName} = &quot;Fund_Consolidation&quot;,
+            {!Get_Selected_record_type2.DeveloperName} = &quot;Insurance_Umbrella&quot;,
+            {!Get_Selected_record_type2.DeveloperName} = &quot;Investment_Provident_Fund&quot;,
+            {!Get_Selected_record_type2.DeveloperName} = &quot;Loss_of_Working_Capacity&quot;,
+            {!Get_Selected_record_type2.DeveloperName} = &quot;Pension_Fund&quot;,
+            {!Get_Selected_record_type2.DeveloperName} = &quot;Provident_Funds&quot;,
+            {!Get_Selected_record_type2.DeveloperName} = &quot;Savings_Plan&quot;
+        ),
+        &quot;Pension/Financial&quot;,
+        null
+    )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ContactAppName</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  {!Copy_1_of_Action_Type} = &quot;Renewal&quot; || {!Copy_1_of_Action_Type} =  &quot;מינוי סוכן&quot;,
+
+  /* --- IF Action_Type = Renewal --- */
+  &quot;מינוי סוכן - &quot; &amp;
+  CASE(
+    {!Copy_1_of_Type},
+    &quot;Business&quot;, &quot;עסק&quot;,
+    &quot;Health_Critical_Illness_Insurance&quot;, &quot;בריאות + מחלות קשות&quot;,
+    &quot;Cancer_Compensation&quot;, &quot;פיצוי סרטן&quot;,
+    &quot;Car&quot;, &quot;רכב&quot;,
+    &quot;Critical Illness Insurance&quot;, &quot;מחלות קשות&quot;,
+    &quot;Collateralized Risk&quot;, &quot;ריסק משועבד&quot;,
+    &quot;Education Fund&quot;, &quot;קרן השתלמות&quot;,
+    &quot;Executive Insurance&quot;, &quot;ביטוח מנהלים&quot;,
+    &quot;Fund Consolidation&quot;, &quot;איחוד קופות&quot;,
+    &quot;Health&quot;, &quot;בריאות&quot;,
+  &quot;Health_Critical_Illness_Insurance&quot;, &quot;בריאות + מחלות קשות&quot;,
+  &quot;Cancer_Compensation&quot;, &quot;פיצוי סרטן&quot;,
+    &quot;Home&quot;, &quot;דירה&quot;,
+    &quot;Insurance Umbrella&quot;, &quot;מטריה ביטוחית&quot;,
+    &quot;Investment Provident Fund&quot;, &quot;גמל להשקעה&quot;,
+    &quot;Long-Term Care Insurance&quot;, &quot;ביטוח סיעודי&quot;,
+    &quot;Loss of Working Capacity&quot;, &quot;אובדן כושר עבודה&quot;,
+    &quot;Pension Fund&quot;, &quot;קרן פנסיה&quot;,
+    &quot;Mortgage Risk&quot;, &quot;ריסק משכנתא&quot;,
+    &quot;Personal Accident Insurance&quot;, &quot;תאונות אישיות&quot;,
+    &quot;Provident Funds&quot;, &quot;גמל&quot;,
+    &quot;Savings Policies&quot;, &quot;פוליסות חיסכון&quot;,
+    &quot;Savings Plan&quot;, &quot;תוכנית חיסכון&quot;,
+    &quot;Service Letters&quot;, &quot;כתב שירות&quot;,
+    &quot;Risk&quot;, &quot;ריסק&quot;,
+    {!Copy_1_of_Type}
+  ) &amp; &quot; - &quot; &amp; {!Copy_1_of_Insurance_Company.recordName},
+
+  /* --- ELSE --- */
+  {!Get_Triggered_Offer.Insured_Person__r.FirstName} &amp; &apos; &apos; &amp;{!Get_Triggered_Offer.Insured_Person__r.LastName}  &amp; 
+  &quot; - ת.ז: &quot; &amp; {!Get_Triggered_Offer.Insured_Person__r.National_ID__c} &amp; 
+  &quot; - &quot; &amp;
+  CASE(
+    {!Copy_1_of_Type},
+    &quot;Business&quot;, &quot;עסק&quot;,
+    &quot;Car&quot;, &quot;רכב&quot;,
+    &quot;Critical Illness Insurance&quot;, &quot;מחלות קשות&quot;,
+    &quot;Collateralized Risk&quot;, &quot;ריסק משועבד&quot;,
+    &quot;Education Fund&quot;, &quot;קרן השתלמות&quot;,
+    &quot;Executive Insurance&quot;, &quot;ביטוח מנהלים&quot;,
+    &quot;Fund Consolidation&quot;, &quot;איחוד קופות&quot;,
+    &quot;Health&quot;, &quot;בריאות&quot;,
+    &quot;Home&quot;, &quot;דירה&quot;,
+    &quot;Insurance Umbrella&quot;, &quot;מטריה ביטוחית&quot;,
+    &quot;Investment Provident Fund&quot;, &quot;גמל להשקעה&quot;,
+    &quot;Long-Term Care Insurance&quot;, &quot;ביטוח סיעודי&quot;,
+    &quot;Loss of Working Capacity&quot;, &quot;אובדן כושר עבודה&quot;,
+    &quot;Pension Fund&quot;, &quot;קרן פנסיה&quot;,
+    &quot;Mortgage Risk&quot;, &quot;ריסק משכנתא&quot;,
+    &quot;Personal Accident Insurance&quot;, &quot;תאונות אישיות&quot;,
+    &quot;Provident Funds&quot;, &quot;גמל&quot;,
+    &quot;Savings Policies&quot;, &quot;פוליסות חיסכון&quot;,
+    &quot;Savings Plan&quot;, &quot;תוכנית חיסכון&quot;,
+    &quot;Service Letters&quot;, &quot;כתב שירות&quot;,
+    &quot;Risk&quot;, &quot;ריסק&quot;,
+    {!Copy_1_of_Type}
+  ) &amp; &quot; - &quot; &amp; {!Copy_1_of_Insurance_Company.recordName}
+)</expression>
+    </formulas>
+    <formulas>
+        <name>FaultMessageFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    CONTAINS({!$Flow.FaultMessage}, &quot;תעודת זהות לא תקינה&quot;),
+    &quot;תעודת זהות לא תקינה&quot;,
+    {!$Flow.FaultMessage}
+)</expression>
+    </formulas>
+    <formulas>
+        <name>fileUploadLabel</name>
+        <dataType>String</dataType>
+        <expression>{!$Label.ProFin__FlowFileUpload_FileUploadLabel}</expression>
+    </formulas>
+    <interviewLabel>Offer - New Application Screen {!$Flow.CurrentDateTime}</interviewLabel>
+    <isTemplate>true</isTemplate>
+    <label>Offer - New Application Screen</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>Create_Application_Record</name>
+        <label>Create Application Record</label>
+        <locationX>50</locationX>
+        <locationY>998</locationY>
+        <assignRecordIdToReference>NewRecordId</assignRecordIdToReference>
+        <connector>
+            <targetReference>Move_temp_files_to_Application</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Insurance_Company__c</field>
+            <value>
+                <elementReference>Insurance_Company.recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>AppName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Operation_Action_Type__c</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Get_Application_Record_Type.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Life_Application__c</object>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Application_Record_2</name>
+        <label>Create Application Record 2</label>
+        <locationX>842</locationX>
+        <locationY>998</locationY>
+        <assignRecordIdToReference>NewRecordId</assignRecordIdToReference>
+        <connector>
+            <targetReference>Move_temp_files_to_Application2</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Insurance_Company__c</field>
+            <value>
+                <elementReference>Copy_1_of_Insurance_Company.recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>ContactAppName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Operation_Action_Type__c</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Get_Application_Record_Type.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Life_Application__c</object>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Application_Record_Type</name>
+        <label>Get Application Record Type</label>
+        <locationX>446</locationX>
+        <locationY>458</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Record_Types_With_Translation</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ProFin__Life_Application__c</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Triggered_Offer.RecordType.DeveloperName</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Insurance_Company</name>
+        <label>Get Insurance Company</label>
+        <locationX>446</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Application_Record_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Insurance_Company_record_type.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Insurance_Company_record_type</name>
+        <label>Get Insurance Company record type</label>
+        <locationX>446</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Insurance_Company</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Account</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Insurance_Companies</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Selected_record_type</name>
+        <label>Get Selected record type</label>
+        <locationX>50</locationX>
+        <locationY>1214</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_Application</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ProFin__Life_Application__c</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Type</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Selected_record_type2</name>
+        <label>Get Selected record type</label>
+        <locationX>842</locationX>
+        <locationY>1214</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_Application2</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ProFin__Life_Application__c</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Copy_1_of_Type</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Triggered_Offer</name>
+        <label>Get Triggered Offer</label>
+        <locationX>446</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Insurance_Company_record_type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Offer__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordRollbacks>
+        <name>Roll_Back_Records</name>
+        <label>Roll Back Records</label>
+        <locationX>578</locationX>
+        <locationY>1430</locationY>
+    </recordRollbacks>
+    <recordRollbacks>
+        <name>Roll_Back_Records2</name>
+        <label>Roll Back Records</label>
+        <locationX>314</locationX>
+        <locationY>1538</locationY>
+    </recordRollbacks>
+    <recordRollbacks>
+        <name>Roll_Back_Records3</name>
+        <label>Roll Back Records</label>
+        <locationX>1106</locationX>
+        <locationY>1538</locationY>
+    </recordRollbacks>
+    <recordRollbacks>
+        <name>Roll_Back_Records4</name>
+        <label>Roll Back Records</label>
+        <locationX>1370</locationX>
+        <locationY>1430</locationY>
+    </recordRollbacks>
+    <recordUpdates>
+        <name>Update_Application</name>
+        <label>Update Application</label>
+        <locationX>50</locationX>
+        <locationY>1322</locationY>
+        <connector>
+            <targetReference>Update_Triggered_Offer</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_Records</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>NewRecordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Account__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Client__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Actual_Premium__c</field>
+            <value>
+                <elementReference>Actual_PremiumNum</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Agent_Comments__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Agent_Comments__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Agent_Number__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Agent_Number__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Agent__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Lead__r.Agent__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Category__c</field>
+            <value>
+                <elementReference>CategoryValue</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Expected_Monthly_Premium__c</field>
+            <value>
+                <elementReference>Actual_PremiumNum</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Household_Profit_Center__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Client__r.Profit_Center__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Insurance_Company__c</field>
+            <value>
+                <elementReference>Insurance_Company.recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Insurance_Start_Date__c</field>
+            <value>
+                <elementReference>Insurance_Start_Date</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Insured_Person__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Insured_Person__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Lead__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Lead__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Offer_Description__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Description__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Offer__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Operation_Action_Type__c</field>
+            <value>
+                <elementReference>Action_Type</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Profit_Center__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Profit_Center__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Type</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Referent__c</field>
+            <value>
+                <elementReference>Referent.recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sales_Completion_Note__c</field>
+            <value>
+                <elementReference>SalesCooment</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sales_Representative__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Sales_Representative__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Life_Application__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Application2</name>
+        <label>Update Application2</label>
+        <locationX>842</locationX>
+        <locationY>1322</locationY>
+        <connector>
+            <targetReference>Update_Triggered_Offer2</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_Records4</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>NewRecordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Account__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Client__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Actual_Premium__c</field>
+            <value>
+                <elementReference>Copy_1_of_Actual_PremiumNum</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Agent_Comments__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Agent_Comments__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Agent_Number__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Agent_Number__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Agent__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Insured_Person__r.Agent__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Category__c</field>
+            <value>
+                <elementReference>CategoryValue2</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Expected_Monthly_Premium__c</field>
+            <value>
+                <elementReference>Copy_1_of_Actual_PremiumNum</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Household_Profit_Center__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Client__r.Profit_Center__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Insurance_Company__c</field>
+            <value>
+                <elementReference>Copy_1_of_Insurance_Company.recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Insurance_Start_Date__c</field>
+            <value>
+                <elementReference>Insurance_Start_Date2</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Insured_Person__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Insured_Person__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Offer_Description__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Description__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Offer__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Operation_Action_Type__c</field>
+            <value>
+                <elementReference>Copy_1_of_Action_Type</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Profit_Center__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Profit_Center__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Copy_1_of_Type</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Referent__c</field>
+            <value>
+                <elementReference>Referent2.recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sales_Completion_Note__c</field>
+            <value>
+                <elementReference>SalesComment2</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sales_Representative__c</field>
+            <value>
+                <elementReference>Get_Triggered_Offer.Sales_Representative__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Life_Application__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Triggered_Offer</name>
+        <label>Update Triggered Offer</label>
+        <locationX>50</locationX>
+        <locationY>1430</locationY>
+        <connector>
+            <targetReference>New_Application</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_Records2</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Application__c</field>
+            <value>
+                <elementReference>NewRecordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Closing_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Expected_premium__c</field>
+            <value>
+                <elementReference>Actual_PremiumNum</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Insurance_Company__c</field>
+            <value>
+                <elementReference>Insurance_Company.recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Insurance_Start_Date__c</field>
+            <value>
+                <elementReference>Insurance_Start_Date</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Operation_Action_Type__c</field>
+            <value>
+                <elementReference>Action_Type</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Closed Won</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sub_Status__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <object>Offer__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Triggered_Offer2</name>
+        <label>Update Triggered Offer2</label>
+        <locationX>842</locationX>
+        <locationY>1430</locationY>
+        <connector>
+            <targetReference>New_Application</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_Records3</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Application__c</field>
+            <value>
+                <elementReference>NewRecordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Closing_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Expected_premium__c</field>
+            <value>
+                <elementReference>Copy_1_of_Actual_PremiumNum</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Insurance_Company__c</field>
+            <value>
+                <elementReference>Copy_1_of_Insurance_Company.recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Insurance_Start_Date__c</field>
+            <value>
+                <elementReference>Insurance_Start_Date2</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Operation_Action_Type__c</field>
+            <value>
+                <elementReference>Copy_1_of_Action_Type</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Closed Won</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sub_Status__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <object>Offer__c</object>
+    </recordUpdates>
+    <screens>
+        <name>Create_Application</name>
+        <label>Create Application</label>
+        <locationX>50</locationX>
+        <locationY>890</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Create_Application_Record</targetReference>
+        </connector>
+        <fields>
+            <name>Actual_PremiumNum</name>
+            <dataType>Number</dataType>
+            <defaultValue>
+                <elementReference>Get_Triggered_Offer.Expected_premium__c</elementReference>
+            </defaultValue>
+            <fieldText>Actual Premium</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+            <scale>0</scale>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Insurance_Company</name>
+            <extensionName>flowruntime:lookup</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldApiName</name>
+                <value>
+                    <stringValue>ProFin__Insurance_Company__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Insurance Company</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>objectApiName</name>
+                <value>
+                    <stringValue>ProFin__Life_Application__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>maxValues</name>
+                <value>
+                    <numberValue>1.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>recordId</name>
+                <value>
+                    <elementReference>Get_Triggered_Offer.Insurance_Company__r.Id</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>required</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>SalesCooment</name>
+            <fieldText>Sales Completion Note</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Referent</name>
+            <extensionName>flowruntime:lookup</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldApiName</name>
+                <value>
+                    <stringValue>ProFin__Referent__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Referent</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>objectApiName</name>
+                <value>
+                    <stringValue>ProFin__Life_Application__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>required</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Insurance_Start_Date</name>
+            <dataType>Date</dataType>
+            <defaultValue>
+                <elementReference>Get_Triggered_Offer.Insurance_Start_Date__c</elementReference>
+            </defaultValue>
+            <fieldText>Insurance Start Date</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Action_Type</name>
+            <choiceReferences>OperationActionType</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>Get_Triggered_Offer.Operation_Action_Type__c</elementReference>
+            </defaultValue>
+            <fieldText>Action Type</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Type</name>
+            <choiceReferences>RecordTypeCollectionSet</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>Get_Application_Record_Type.Id</elementReference>
+            </defaultValue>
+            <fieldText>Type</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Create_Application_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Create_Application_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>FileUpload</name>
+            <extensionName>forceContent:fileUpload</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <elementReference>fileUploadLabel</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>recordId</name>
+                <value>
+                    <elementReference>recordId</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>multiple</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>accept</name>
+                <value>
+                    <stringValue>.pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx,.csv</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>disabled</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Uploaded_Documents_List</name>
+            <extensionName>ProFin:flowFileUploadListView</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>recordId</name>
+                <value>
+                    <elementReference>recordId</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>showDeleteButton</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>flowStartTime</name>
+                <value>
+                    <elementReference>flowStartTime</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Create_Application2</name>
+        <label>Create Application2</label>
+        <locationX>842</locationX>
+        <locationY>890</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Create_Application_Record_2</targetReference>
+        </connector>
+        <fields>
+            <name>Copy_1_of_Actual_PremiumNum</name>
+            <dataType>Number</dataType>
+            <defaultValue>
+                <elementReference>Get_Triggered_Offer.Expected_premium__c</elementReference>
+            </defaultValue>
+            <fieldText>Actual Premium</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+            <scale>0</scale>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Copy_1_of_Insurance_Company</name>
+            <extensionName>flowruntime:lookup</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldApiName</name>
+                <value>
+                    <stringValue>ProFin__Insurance_Company__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Insurance Company</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>objectApiName</name>
+                <value>
+                    <stringValue>ProFin__Life_Application__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>maxValues</name>
+                <value>
+                    <numberValue>1.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>recordId</name>
+                <value>
+                    <elementReference>Get_Triggered_Offer.Insurance_Company__r.Id</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>required</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>SalesComment2</name>
+            <fieldText>Sales Completion Note</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Referent2</name>
+            <extensionName>flowruntime:lookup</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldApiName</name>
+                <value>
+                    <stringValue>ProFin__Referent__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Referent</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>objectApiName</name>
+                <value>
+                    <stringValue>ProFin__Life_Application__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>required</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Insurance_Start_Date2</name>
+            <dataType>Date</dataType>
+            <defaultValue>
+                <elementReference>Get_Triggered_Offer.Insurance_Start_Date__c</elementReference>
+            </defaultValue>
+            <fieldText>Insurance Start Date</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Copy_1_of_Action_Type</name>
+            <choiceReferences>OperationActionType</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>Get_Triggered_Offer.Operation_Action_Type__c</elementReference>
+            </defaultValue>
+            <fieldText>Action Type</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Copy_1_of_Type</name>
+            <choiceReferences>RecordTypeCollectionSet</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue>
+                <elementReference>Get_Application_Record_Type.Id</elementReference>
+            </defaultValue>
+            <fieldText>Type</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Create_Application2_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Create_Application2_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>FileUpload2</name>
+            <extensionName>forceContent:fileUpload</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>העלאת מסמכים</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>accept</name>
+                <value>
+                    <stringValue>.pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx,.csv</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>multiple</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>disabled</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>recordId</name>
+                <value>
+                    <elementReference>recordId</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Uploaded_Documents_List2</name>
+            <extensionName>ProFin:flowFileUploadListView</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>recordId</name>
+                <value>
+                    <elementReference>recordId</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>flowStartTime</name>
+                <value>
+                    <elementReference>flowStartTime</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>showDeleteButton</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>New_Application</name>
+        <label>New Application</label>
+        <locationX>446</locationX>
+        <locationY>1862</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>NewApplicationDisplayScreen</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;/{!NewRecordId}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;New Application Created&lt;/a&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>320</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Triggered_Offer</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>fileStagingRecordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>fileStagingRecordId2</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>flowStartTime</name>
+        <dataType>DateTime</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>NewRecordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

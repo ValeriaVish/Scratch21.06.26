@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Tax Coordination - Salary From Employment + Salary From Employment</fullName>
+        <default>false</default>
+        <label>Tax Coordination - Salary From Employment + Salary From Employment</label>
+    </customValue>
+    <customValue>
+        <fullName>Tax Coordination - Salary From Employment + Retirement Pension</fullName>
+        <default>false</default>
+        <label>Tax Coordination - Salary From Employment + Retirement Pension</label>
+    </customValue>
+    <customValue>
+        <fullName>Tax Coordination - Salary From Employment + Disability / Loss Of Working Capacity Pension</fullName>
+        <default>false</default>
+        <label>Tax Coordination - Salary From Employment + Disability / Loss Of Working Capacity Pension</label>
+    </customValue>
+    <customValue>
+        <fullName>Examination Of Old Pension Rights Freeze / Feasibility Of Continued Contributions</fullName>
+        <default>false</default>
+        <label>Examination Of Old Pension Rights Freeze / Feasibility Of Continued Contributions</label>
+    </customValue>
+    <customValue>
+        <fullName>Tax Coordination - 3 Payers / Other</fullName>
+        <default>false</default>
+        <label>Tax Coordination - 3 Payers / Other</label>
+    </customValue>
+    <masterLabel>Ongoing Taxation Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

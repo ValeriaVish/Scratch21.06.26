@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reject_Comment_Required_For_Agent_Treatm</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Sub_Status__c, &quot;Agent Treatment&quot;),
+    ISBLANK(Reject_Comment__c)
+)</errorConditionFormula>
+    <errorDisplayField>Reject_Comment__c</errorDisplayField>
+    <errorMessage>Reject Comment is required when Sub Status is Agent Treatment.</errorMessage>
+</ValidationRule>

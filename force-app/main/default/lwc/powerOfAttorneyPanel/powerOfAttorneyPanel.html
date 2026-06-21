@@ -1,0 +1,320 @@
+<template>
+    <div class="poa-container" dir="rtl">
+        <!-- Loading -->
+        <template lwc:if={isLoading}>
+            <div class="loading-wrap">
+                <lightning-spinner size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- No National ID Error -->
+        <template lwc:if={noNationalId}>
+            <div class="alert alert-error">
+                <lightning-icon
+                    icon-name="utility:warning"
+                    size="small"
+                ></lightning-icon>
+                <span>חסרה תעודת זהות. לא ניתן לשלוח ייפוי כוח.</span>
+            </div>
+        </template>
+
+        <!-- Main Content -->
+        <template lwc:if={isReady}>
+            <div class="panel fade-in">
+                <!-- Refresh button -->
+                <div class="refresh-row">
+                    <button
+                        class="btn-refresh"
+                        onclick={handleRefresh}
+                        title="רענן נתונים"
+                    >
+                        <lightning-icon
+                            icon-name="utility:refresh"
+                            size="xx-small"
+                        ></lightning-icon>
+                    </button>
+                </div>
+
+                <!-- Two Column Layout: Documents + Channels -->
+                <div class="main-grid">
+                    <!-- Right: Documents -->
+                    <div class="card">
+                        <p class="section-label">מסמכי ייפוי כוח</p>
+
+                        <label class={nispahAClass}>
+                            <input
+                                type="checkbox"
+                                checked={nispahA}
+                                onchange={handleNispahA}
+                                disabled={nispahADisabled}
+                                class="cb-input"
+                            />
+                            <span class="cb-custom"></span>
+                            <span class="doc-name"
+                                >נספח א - המסלקה הפנסיונית</span
+                            >
+                            <template lwc:if={data.nispahASent}>
+                                <span class="badge badge-sent">נשלח</span>
+                            </template>
+                            <template lwc:if={nispahAGeneratedOnly}>
+                                <span class="badge badge-generated">נוצר</span>
+                            </template>
+                        </label>
+
+                        <label class={nispahBClass}>
+                            <input
+                                type="checkbox"
+                                checked={nispahB}
+                                onchange={handleNispahB}
+                                disabled={nispahBDisabled}
+                                class="cb-input"
+                            />
+                            <span class="cb-custom"></span>
+                            <span class="doc-name">נספח ב - חברות ביטוח</span>
+                            <template lwc:if={data.nispahBSent}>
+                                <span class="badge badge-sent">נשלח</span>
+                            </template>
+                            <template lwc:if={nispahBGeneratedOnly}>
+                                <span class="badge badge-generated">נוצר</span>
+                            </template>
+                        </label>
+
+                        <label class={nispahEClass}>
+                            <input
+                                type="checkbox"
+                                checked={nispahE}
+                                onchange={handleNispahE}
+                                disabled={nispahEDisabled}
+                                class="cb-input"
+                            />
+                            <span class="cb-custom"></span>
+                            <span class="doc-name">נספח ה - הר הביטוח</span>
+                            <template lwc:if={nispahEMissingData}>
+                                <span class="badge badge-warn"
+                                    >{nispahEWarning}</span
+                                >
+                            </template>
+                            <template lwc:if={data.nispahESent}>
+                                <span class="badge badge-sent">נשלח</span>
+                            </template>
+                            <template lwc:if={nispahEGeneratedOnly}>
+                                <span class="badge badge-generated">נוצר</span>
+                            </template>
+                        </label>
+                    </div>
+
+                    <!-- Left: Channels -->
+                    <div class="card">
+                        <p class="section-label">ערוץ שליחה</p>
+
+                        <label class={whatsappClass}>
+                            <input
+                                type="checkbox"
+                                checked={channelWhatsapp}
+                                onchange={handleWhatsapp}
+                                disabled={whatsappDisabled}
+                                class="cb-input"
+                            />
+                            <span class="cb-custom"></span>
+                            <span class="channel-icon-wrap wa-bg">
+                                <lightning-icon
+                                    icon-name="utility:chat"
+                                    size="xx-small"
+                                ></lightning-icon>
+                            </span>
+                            <span class="channel-label">WhatsApp</span>
+                            <template lwc:if={missingPhone}>
+                                <span class="badge badge-warn">חסר טלפון</span>
+                            </template>
+                            <template lwc:if={isWhatsappSent}>
+                                <span class="badge badge-sent">נשלח</span>
+                            </template>
+                        </label>
+
+                        <label class={smsClass}>
+                            <input
+                                type="checkbox"
+                                checked={channelSms}
+                                onchange={handleSms}
+                                disabled={smsDisabled}
+                                class="cb-input"
+                            />
+                            <span class="cb-custom"></span>
+                            <span class="channel-icon-wrap sms-bg">
+                                <lightning-icon
+                                    icon-name="utility:sms"
+                                    size="xx-small"
+                                ></lightning-icon>
+                            </span>
+                            <span class="channel-label">SMS</span>
+                            <template lwc:if={isSmsSent}>
+                                <span class="badge badge-sent">נשלח</span>
+                            </template>
+                        </label>
+
+                        <label class={emailClass}>
+                            <input
+                                type="checkbox"
+                                checked={channelEmail}
+                                onchange={handleEmail}
+                                disabled={emailDisabled}
+                                class="cb-input"
+                            />
+                            <span class="cb-custom"></span>
+                            <span class="channel-icon-wrap email-bg">
+                                <lightning-icon
+                                    icon-name="utility:email"
+                                    size="xx-small"
+                                ></lightning-icon>
+                            </span>
+                            <span class="channel-label">Email</span>
+                            <template lwc:if={missingEmail}>
+                                <span class="badge badge-warn">חסר מייל</span>
+                            </template>
+                        </label>
+
+                        <label class={linkClass}>
+                            <input
+                                type="checkbox"
+                                checked={channelLink}
+                                onchange={handleLink}
+                                disabled={linkDisabled}
+                                class="cb-input"
+                            />
+                            <span class="cb-custom"></span>
+                            <span class="channel-icon-wrap link-bg">
+                                <lightning-icon
+                                    icon-name="utility:link"
+                                    size="xx-small"
+                                ></lightning-icon>
+                            </span>
+                            <span class="channel-label">קישור בלבד</span>
+                        </label>
+
+                        <!-- Document Link inside channel card -->
+                        <template lwc:if={documentLink}>
+                            <div class="doc-link-row">
+                                <lightning-icon
+                                    icon-name="utility:file"
+                                    size="xx-small"
+                                    class="doc-link-icon"
+                                ></lightning-icon>
+                                <a
+                                    href={documentLink}
+                                    target="_blank"
+                                    class="doc-link-url"
+                                    >{documentLink}</a
+                                >
+                                <button
+                                    class="btn-copy"
+                                    onclick={handleCopyLink}
+                                    title="העתק קישור"
+                                >
+                                    <lightning-icon
+                                        icon-name="utility:copy"
+                                        size="xx-small"
+                                    ></lightning-icon>
+                                </button>
+                                <template lwc:if={documentDateFormatted}>
+                                    <span class="doc-date"
+                                        >{documentDateFormatted}</span
+                                    >
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Approval + Send -->
+                <div class="bottom-row">
+                    <label class="approval-check">
+                        <input
+                            type="checkbox"
+                            checked={approvedByPhone}
+                            onchange={handleApproval}
+                            class="cb-input"
+                        />
+                        <span class="cb-custom"></span>
+                        <span>הלקוח אישר טלפונית</span>
+                    </label>
+
+                    <div class="send-actions">
+                        <button
+                            class="btn-send"
+                            onclick={handleSend}
+                            disabled={isSendDisabled}
+                        >
+                            <template lwc:if={isBusy}>
+                                <lightning-spinner
+                                    size="small"
+                                    variant="inverse"
+                                ></lightning-spinner>
+                            </template>
+                            <template lwc:else>
+                                <span>שלח ייפוי כוח</span>
+                            </template>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Family Members (if any) -->
+                <template lwc:if={data.hasFamilyMembers}>
+                    <div class="family-section">
+                        <p class="section-label">בני משפחה</p>
+                        <div class="family-list">
+                            <template
+                                for:each={data.familyMembers}
+                                for:item="member"
+                            >
+                                <label key={member.Id} class="family-item">
+                                    <input
+                                        type="checkbox"
+                                        value={member.Id}
+                                        onchange={handleFamilyToggle}
+                                        class="cb-input"
+                                    />
+                                    <span class="cb-custom"></span>
+                                    <span class="family-name"
+                                        >{member.Name}</span
+                                    >
+                                    <span class="family-id"
+                                        >{member.National_ID__c}</span
+                                    >
+                                </label>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+                <template lwc:if={isGeneratingLink}>
+                    <div class="toast success-toast fade-in">
+                        <lightning-spinner size="small"></lightning-spinner>
+                        <span>מייצר קישור...</span>
+                    </div>
+                </template>
+
+                <!-- Toasts -->
+                <template lwc:if={successMessage}>
+                    <div class="toast success-toast fade-in">
+                        <lightning-icon
+                            icon-name="utility:success"
+                            size="xx-small"
+                            variant="inverse"
+                        ></lightning-icon>
+                        <span>{successMessage}</span>
+                    </div>
+                </template>
+                <template lwc:if={errorMessage}>
+                    <div class="toast error-toast fade-in">
+                        <lightning-icon
+                            icon-name="utility:error"
+                            size="xx-small"
+                            variant="inverse"
+                        ></lightning-icon>
+                        <span>{errorMessage}</span>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

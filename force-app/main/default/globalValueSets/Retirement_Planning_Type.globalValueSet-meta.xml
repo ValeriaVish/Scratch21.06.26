@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Initial Meeting – Building A Personal Retirement Plan</fullName>
+        <default>false</default>
+        <label>Initial Meeting – Building A Personal Retirement Plan</label>
+    </customValue>
+    <customValue>
+        <fullName>Periodic Meeting – Update And Monitoring Of Retirement Plan</fullName>
+        <default>false</default>
+        <label>Periodic Meeting – Update And Monitoring Of Retirement Plan</label>
+    </customValue>
+    <masterLabel>Retirement Planning Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

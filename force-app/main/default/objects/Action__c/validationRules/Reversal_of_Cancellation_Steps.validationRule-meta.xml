@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reversal_of_Cancellation_Steps</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(Reversal_of_Cancellation_Steps__c),
+    OR(
+        AND(
+            ISPICKVAL(Reversal_of_Cancellation_Steps__c, &quot;Verification of Resumption of Payment Collection&quot;),
+            NOT(Has_Stage_1_Been_Completed__c)
+        ),
+        AND(
+            ISPICKVAL(Reversal_of_Cancellation_Steps__c, &quot;Confirmation that the Policy is Active and the Cancellation Work Queue is Closed&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c)
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>You must complete the previous steps before proceeding to this step!</errorMessage>
+</ValidationRule>

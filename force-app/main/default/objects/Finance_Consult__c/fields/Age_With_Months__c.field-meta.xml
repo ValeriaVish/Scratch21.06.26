@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Age_With_Months__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <formula>TEXT(
+  FLOOR(
+    (YEAR(TODAY()) - YEAR(Birth_Date__c)) +
+    (
+      ( 
+        (MONTH(TODAY()) - MONTH(Birth_Date__c)) +
+        IF(DAY(TODAY()) &gt;= DAY(Birth_Date__c), 0, -1)
+      ) / 12
+    )
+  )
+) &amp; &quot;.&quot; &amp;
+TEXT(
+  MOD(
+    (MONTH(TODAY()) - MONTH(Birth_Date__c)) +
+    IF(DAY(TODAY()) &gt;= DAY(Birth_Date__c), 0, -1) + 12,
+    12
+  )
+)</formula>
+    <label>Age</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

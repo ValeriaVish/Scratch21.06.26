@@ -1,0 +1,6 @@
+<aura:component implements="force:lightningQuickAction">
+    <aura:handler name="render" value="{!this}" action="{!c.onRender}" />
+    <c:createFinanceConsultRecordWithOffersFlow
+        onclose="{!c.onClose}"
+    ></c:createFinanceConsultRecordWithOffersFlow>
+</aura:component>

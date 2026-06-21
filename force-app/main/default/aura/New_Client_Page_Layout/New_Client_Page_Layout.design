@@ -1,0 +1,20 @@
+<design:component label="New Client Page Layout">
+    <flexipage:template>
+        <flexipage:region name="Header" defaultWidth="Large" />
+        <flexipage:region name="balances" defaultWidth="Large" />
+        <flexipage:region name="insight" defaultWidth="Large" />
+        <flexipage:region name="family" defaultWidth="Large" />
+        <flexipage:region name="status" defaultWidth="Large" />
+        <flexipage:region name="tabs" defaultWidth="Large" />
+        <flexipage:region name="details" defaultWidth="Large" />
+        <flexipage:region name="activity" defaultWidth="Large" />
+        <flexipage:region name="deposit" defaultWidth="Large" />
+        <flexipage:region name="employers" defaultWidth="Large" />
+        <flexipage:region name="files" defaultWidth="Large" />
+        <flexipage:region name="report_a" defaultWidth="Large" />
+        <flexipage:region name="report_b" defaultWidth="Large" />
+        <flexipage:region name="report_c" defaultWidth="Large" />
+        <flexipage:region name="report_d" defaultWidth="Large" />
+    </flexipage:template>
+	
+</design:component>

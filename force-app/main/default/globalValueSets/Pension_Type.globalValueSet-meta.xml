@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Budgetary Pension - Employer Budgetary</fullName>
+        <default>false</default>
+        <label>Budgetary Pension - Employer Budgetary</label>
+    </customValue>
+    <customValue>
+        <fullName>Budgetary Pension - Pension Authority Budgetary</fullName>
+        <default>false</default>
+        <label>Budgetary Pension - Pension Authority Budgetary</label>
+    </customValue>
+    <customValue>
+        <fullName>New Pension - Comprehensive</fullName>
+        <default>false</default>
+        <label>New Pension - Comprehensive</label>
+    </customValue>
+    <customValue>
+        <fullName>New Pension - Supplementary</fullName>
+        <default>false</default>
+        <label>New Pension - Supplementary</label>
+    </customValue>
+    <customValue>
+        <fullName>Old Pension - Balanced</fullName>
+        <default>false</default>
+        <label>Old Pension - Balanced</label>
+    </customValue>
+    <customValue>
+        <fullName>Old Pension - Deficit Basic</fullName>
+        <default>false</default>
+        <label>Old Pension - Deficit Basic</label>
+    </customValue>
+    <customValue>
+        <fullName>Old Pension - Deficit Comprehensive</fullName>
+        <default>false</default>
+        <label>Old Pension - Deficit Comprehensive</label>
+    </customValue>
+    <masterLabel>Pension Type</masterLabel>
+    <sorted>true</sorted>
+</GlobalValueSet>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ownership_Transfer_Steps__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Ownership Transfer - Steps</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Submission to the Company</fullName>
+                <default>true</default>
+                <label>Submission to the Company</label>
+            </value>
+            <value>
+                <fullName>Verification of Entry into Work Queue</fullName>
+                <default>false</default>
+                <label>Verification of Entry into Work Queue</label>
+            </value>
+            <value>
+                <fullName>Sending Appendix V to Employer / Employee</fullName>
+                <default>false</default>
+                <label>Sending Appendix V to Employer / Employee</label>
+            </value>
+            <value>
+                <fullName>Follow-up on First Deposit</fullName>
+                <default>false</default>
+                <label>Follow-up on First Deposit</label>
+            </value>
+            <value>
+                <fullName>Has the Task Been Completed?</fullName>
+                <default>false</default>
+                <label>Has the Task Been Completed?</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

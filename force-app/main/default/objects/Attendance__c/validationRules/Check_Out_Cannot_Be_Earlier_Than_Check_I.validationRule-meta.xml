@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_Out_Cannot_Be_Earlier_Than_Check_I</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Check_In__c)),
+    NOT(ISBLANK(Check_Out__c)),
+    Check_Out__c &lt; Check_In__c
+)</errorConditionFormula>
+    <errorMessage>Check Out time cannot be earlier than Check In time. Please enter a valid time.</errorMessage>
+</ValidationRule>

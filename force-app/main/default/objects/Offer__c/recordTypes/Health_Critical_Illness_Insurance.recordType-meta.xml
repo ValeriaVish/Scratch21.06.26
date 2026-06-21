@@ -1,0 +1,1010 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Health_Critical_Illness_Insurance</fullName>
+    <active>true</active>
+    <description>פרט</description>
+    <label>Health + Critical Illness Insurance</label>
+    <picklistValues>
+        <picklist>Accounting_Tax_Consulting_Type__c</picklist>
+        <values>
+            <fullName>Annual Income Tax Report</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Capital Gains Tax Refunds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Refunds For Employees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Agent_Recommendation__c</picklist>
+        <values>
+            <fullName>A Loan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Accepting Employer Wwnership</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Additional Deposit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Appointment of Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Appointment of Beneficiaries</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancellation of Policy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancellation of a Standing Order</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change in Plan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change of Investment Route</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Changing Covers</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exercise of Rights - File</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Expiry Policy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Freeze</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Changes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment Method Update</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Redeem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>To Merge</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>To Migrate</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Business_Insurance_Type__c</picklist>
+        <values>
+            <fullName>Professional Liability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Third-Party Liability</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Car_Insurance_Type__c</picklist>
+        <values>
+            <fullName>Mandatory %2B Third Party</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mandatory Only</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mandatory and Comprehensive</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Category__c</picklist>
+        <values>
+            <fullName>Individual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pension%2FFinancial</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Disability_Taxation_Type__c</picklist>
+        <values>
+            <fullName>Tax Benefit - Exemption For Family Member Disability Benefits</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Benefit - Exemption For Personal Disability Benefits</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Benefit - Income Exemption</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Elementary_Source__c</picklist>
+        <values>
+            <fullName>New</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Renewal</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Executive_Insurance_Type__c</picklist>
+        <values>
+            <fullName>Consolidated Pension Policy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pension Policy - Favourite</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pension Policy - Gimla</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pension Policy - Mixed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pension Policy - Profit Participating</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Final_Settlement_Type__c</picklist>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vacation Days Redemption</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Financial_And_Pension_Planning_Type__c</picklist>
+        <values>
+            <fullName>Initial Meeting %E2%80%93 Building A Pension Savings%2C Financial Management%2C And Investment Plan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Periodic Meeting %E2%80%93 Update Of Savings And Investment Plan</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Health_Type__c</picklist>
+        <values>
+            <fullName>Comprehensive Health - Collective Health Policy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Comprehensive Health - Individual Health Policy</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Home_Insurance_Type__c</picklist>
+        <values>
+            <fullName>Contents</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Structure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Structure %2B Contents</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Structure %2B Mortgage</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Independent_And_Forex_Trading_Type__c</picklist>
+        <values>
+            <fullName>Foreign Currency Deposit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foreign Currency Exchange</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Independent Trading Account</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Insurance_Planning_And_Risk_Management__c</picklist>
+        <values>
+            <fullName>Initial Meeting %E2%80%93 Analysis And Establishment Of Insurance Plan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Periodic Meeting %E2%80%93 Update And Monitoring Of Insurance Plan</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Legal_Type__c</picklist>
+        <values>
+            <fullName>Joint Enduring Power Of Attorney</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mutual Will For Both Spouses</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Personal Enduring Power Of Attorney</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Personal Will</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Long_Term_Care_Insurance_Type__c</picklist>
+        <values>
+            <fullName>Health Fund Nursing Policy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Individual Nursing Policy</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Loss_of_Working_Capacity_Type__c</picklist>
+        <values>
+            <fullName>Loss Of Working Capacity Policy - Employer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Loss Of Working Capacity Policy - Individual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Loss Of Working Capacity Policy - Pension</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Main_Sector__c</picklist>
+        <values>
+            <fullName>Finance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Income Tax</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Meetings</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Referrals For Additional %2F Complementary Services</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Mortgages_Type__c</picklist>
+        <values>
+            <fullName>Mortgage Consulting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reverse Mortgage</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>National_Insurance_Type__c</picklist>
+        <values>
+            <fullName>Senior Citizen Pension</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unemployment Benefits</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Women%27s Transition Grant</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Ongoing_Taxation_Type__c</picklist>
+        <values>
+            <fullName>Examination Of Old Pension Rights Freeze %2F Feasibility Of Continued Contributions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Coordination - 3 Payers %2F Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Coordination - Salary From Employment %2B Disability %2F Loss Of Working Capacity Pension</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Coordination - Salary From Employment %2B Retirement Pension</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Coordination - Salary From Employment %2B Salary From Employment</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Operation_Action_Type__c</picklist>
+        <values>
+            <fullName>Assignment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancellation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renewal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replacement</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Pension_Type__c</picklist>
+        <values>
+            <fullName>Budgetary Pension - Employer Budgetary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Budgetary Pension - Pension Authority Budgetary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Pension - Comprehensive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Pension - Supplementary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Old Pension - Balanced</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Old Pension - Deficit Basic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Old Pension - Deficit Comprehensive</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Personal_Accident_Insurance_Type__c</picklist>
+        <values>
+            <fullName>Accidental Death Policy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Accidental Disability Policy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Personal Accident Policy</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Priority__c</picklist>
+        <values>
+            <fullName>Critical</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medium</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Provident_Fund_Type__c</picklist>
+        <values>
+            <fullName>Provident Fund For Savings - Non-Pension Paying</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Savings For Every Child</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Realization_Of_Rights_Type__c</picklist>
+        <values>
+            <fullName>Realization Of Medical Rights</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Realization Of Senior Citizens%27 Rights</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Recommendation_for_Action__c</picklist>
+        <values>
+            <fullName>Account Consolidation %E2%80%93 Internal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Additional Deposit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Advance Employer Instructions for Pension Deposits</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Appointment of Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Appointment%2FUpdate of Beneficiaries</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Approval from Employer for Pension Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancellation of Agent Appointment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancellation of Direct Debit Instruction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancellation of Policy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancellation of Redemption %2F Withdrawal Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancellation of Risk%2FInsurance Coverage Preservation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancellation of Transfer-Out %2F Funds Movement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change of Insurance Coverage %2F Insurance Track</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change of Investment Track</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change of Meeting Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change of Payment Method</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change of Personal Details</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change of Salary %2F Deposit Rates</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Completion of Missing Documents for Tax Authority</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contribution Enrollment %E2%80%93 Employer Dues %2F Bonus %2F Compensation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contribution Enrollment %E2%80%93 One-Time Deposit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contribution Enrollment %E2%80%93 Regular Deposit via Employer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contribution Enrollment %E2%80%93 Standing Order</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Coordination of Meeting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Coverage Preservation %E2%80%93 Temporary Risk Coverage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Debt Garnishment %E2%80%93 Processing%2FRemoval</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disbursement %E2%80%93 Pension Utilization %28One-Time Deposit %2B Pension%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Employer Ownership Transfer %E2%80%93 Updating New Employer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Extension of Policy Term</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fees Update %28Management Fees%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance Claim</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance Claim %E2%80%93 Disability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance Claim %E2%80%93 Survivors</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance Enrollment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance Enrollment %2B Cancellation %E2%80%93 Policy Replacement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal Transfer %E2%80%93 Deceased Funds to Heir%2FBeneficiary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal Transfer %E2%80%93 Severance Pay to a New Account</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Loan Recycling</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Loan Repayment %2F Loan Closure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Meeting Cancellation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobility Between Providers %E2%80%93 Accumulation %2B Deposit %28Regular Employee%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobility Between Providers %E2%80%93 Accumulation %2B Deposit %28Standing Order%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mobility Between Providers %E2%80%93 Accumulation Only</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Loan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One-Time Deposit %2B Pension Utilization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Policy Redemption %2F Cash Withdrawal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Policy Surrender %E2%80%93 Cancellation of Deposits</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product%2FPolicy Cancellation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Standing Order Amount Update</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Authority Request Submission</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Theoretical Redemption %E2%80%93 Section 125D</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transfer %2B Pension Utilization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Update of Personal Details</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Report_Category_Type__c</picklist>
+        <values>
+            <fullName>Elementary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Health</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Life</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pension</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Retirement_Age_Taxation_Type__c</picklist>
+        <values>
+            <fullName>Benefit %2F Pension Capitalization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Capital Gains %2F Interest Tax Reduction For Retiree</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rights Fixation - Exemption For Qualifying Pension 9A %2F Retirement And Severance Grants %2F Benefit Capitalization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Refund For Pension Contributions To Retiree</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Retirement_Grants_Type__c</picklist>
+        <values>
+            <fullName>Adjustment %2F Encouragement %2F Organization Grant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Budgetary Excess Years Grant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Budgetary Section 22 Grant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Old Pension Excess Years Grant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Severance Completion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sick Leave Redemption</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Retirement_Planning_Disability_Type__c</picklist>
+        <values>
+            <fullName>Initial Meeting %E2%80%93 Building A Personal Retirement Plan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Periodic Meeting %E2%80%93 Update And Monitoring Of The Retirement Plan</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Retirement_Planning_Type__c</picklist>
+        <values>
+            <fullName>Initial Meeting %E2%80%93 Building A Personal Retirement Plan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Periodic Meeting %E2%80%93 Update And Monitoring Of Retirement Plan</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Risk_Type__c</picklist>
+        <values>
+            <fullName>Pure Risk Policy - Collective</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pure Risk Policy - Individual</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Saving_Plan_Type__c</picklist>
+        <values>
+            <fullName>Alternative Investment Fund</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial Savings Policy</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sector__c</picklist>
+        <values>
+            <fullName>General Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Income Tax</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Life%2C Health%2C And Accident Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Meetings</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-Pension Products %28Savings And Investments%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pension Products</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Referrals For Additional %2F Complementary Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Termination Payments</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Travel Insurance Abroad</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Source__c</picklist>
+        <values>
+            <fullName>Business</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaign</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Employee</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing Customer%2FAgent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incoming Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Returning Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WhatsApp Inquiry</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Closed Lost</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed Won</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Process</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Status__c</picklist>
+        <values>
+            <fullName>Checking Information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Get Back to the Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Answer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Schedule a Meeting with the Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waiting for Cancellation Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waiting for Customer%27s Response</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waiting for Customer%27s Signature</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waiting for Information Completion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waiting for Production Review</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Termination_Taxation_Type__c</picklist>
+        <values>
+            <fullName>Form 161 Part B Employee - Tax Settlement For Retirement And Severance Grants - Additional%2FPrevious Employer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Form 161 Part B Employee - Tax Settlement For Retirement And Severance Grants - Current Employer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mental Preparation For Retirement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Planning And Execution Of Budgetary Pension For Controlling Owners</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Settlement For Deceased Heirs - Severance Pay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Spread For Benefit %2F Pension Capitalization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Spread For Salary Differences</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Spread For Severance Pay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Withdrawal %2F Cancellation Of Pension Continuity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Withdrawal %2F Termination Of Severance Continuity</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type_of_Mortgage_Support__c</picklist>
+        <values>
+            <fullName>Mortgage Recycle</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mortgage Recycle and Additional Loans</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Mortgage %28Price for Tenant%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Taking an Additional Mortgage %28Loan for Any Purpose%29</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

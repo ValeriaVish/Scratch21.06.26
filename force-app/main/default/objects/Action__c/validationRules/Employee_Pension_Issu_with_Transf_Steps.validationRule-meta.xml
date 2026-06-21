@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Employee_Pension_Issu_with_Transf_Steps</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISCHANGED(Employee_Pension_Issu_with_Transf_Steps__c),
+OR(
+AND(
+ISPICKVAL(Employee_Pension_Issu_with_Transf_Steps__c, &quot;Verification of Issuance Accuracy for Investment Track and Management Fees&quot;),
+NOT(Has_Stage_1_Been_Completed__c)
+),
+AND(
+ISPICKVAL(Employee_Pension_Issu_with_Transf_Steps__c, &quot;Sending Data Cubes + Appendix V to Employee/Employer&quot;),
+OR(
+NOT(Has_Stage_1_Been_Completed__c),
+NOT(Has_Stage_2_Been_Completed__c)
+)
+),
+AND(
+ISPICKVAL(Employee_Pension_Issu_with_Transf_Steps__c, &quot;Ensure Receipt by the Employer&quot;),
+OR(
+NOT(Has_Stage_1_Been_Completed__c),
+NOT(Has_Stage_2_Been_Completed__c),
+NOT(Has_Stage_3_Been_Completed__c)
+)
+),
+AND(
+ISPICKVAL(Employee_Pension_Issu_with_Transf_Steps__c, &quot;Follow-up on First Deposit&quot;),
+OR(
+NOT(Has_Stage_1_Been_Completed__c),
+NOT(Has_Stage_2_Been_Completed__c),
+NOT(Has_Stage_3_Been_Completed__c),
+NOT(Has_Stage_4_Been_Completed__c)
+)
+),
+AND(
+ISPICKVAL(Employee_Pension_Issu_with_Transf_Steps__c, &quot;Monitoring Fund Transfer (If Multiple Transfers Exist, Add Manual Step Details)&quot;),
+OR(
+NOT(Has_Stage_1_Been_Completed__c),
+NOT(Has_Stage_2_Been_Completed__c),
+NOT(Has_Stage_3_Been_Completed__c),
+NOT(Has_Stage_4_Been_Completed__c),
+NOT(Has_Stage_5_Been_Completed__c)
+)
+),
+AND(
+ISPICKVAL(Employee_Pension_Issu_with_Transf_Steps__c, &quot;Monitoring Waiver of Waiting Period&quot;),
+OR(
+NOT(Has_Stage_1_Been_Completed__c),
+NOT(Has_Stage_2_Been_Completed__c),
+NOT(Has_Stage_3_Been_Completed__c),
+NOT(Has_Stage_4_Been_Completed__c),
+NOT(Has_Stage_5_Been_Completed__c),
+NOT(Has_Stage_6_Been_Completed__c)
+)
+)
+)
+)</errorConditionFormula>
+    <errorMessage>You must complete the previous steps before proceeding to this step!</errorMessage>
+</ValidationRule>

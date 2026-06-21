@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Employee_Pension_Issu_with_Transf_Steps__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Employee Pension Issu with Transf- Steps</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Submission to the Company</fullName>
+                <default>true</default>
+                <label>Submission to the Company</label>
+            </value>
+            <value>
+                <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+                <default>false</default>
+                <label>Verification of Issuance Accuracy for Investment Track and Management Fees</label>
+            </value>
+            <value>
+                <fullName>Sending Data Cubes + Appendix V to Employee/Employer</fullName>
+                <default>false</default>
+                <label>Sending Data Cubes + Appendix V to Employee/Employer</label>
+            </value>
+            <value>
+                <fullName>Ensure Receipt by the Employer</fullName>
+                <default>false</default>
+                <label>Ensure Receipt by the Employer</label>
+            </value>
+            <value>
+                <fullName>Follow-up on First Deposit</fullName>
+                <default>false</default>
+                <label>Follow-up on First Deposit</label>
+            </value>
+            <value>
+                <fullName>Monitoring Fund Transfer (If Multiple Transfers Exist, Add Manual Step Details)</fullName>
+                <default>false</default>
+                <label>Monitoring Fund Transfer (If Multiple Transfers Exist, Add Manual Step Details)</label>
+            </value>
+            <value>
+                <fullName>Monitoring Waiver of Waiting Period</fullName>
+                <default>false</default>
+                <label>Monitoring Waiver of Waiting Period</label>
+            </value>
+            <value>
+                <fullName>Has the Task Been Completed?</fullName>
+                <default>false</default>
+                <label>Has the Task Been Completed?</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

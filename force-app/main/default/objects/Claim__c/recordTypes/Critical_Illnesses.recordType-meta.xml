@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Critical_Illnesses</fullName>
+    <active>true</active>
+    <label>Critical Illnesses</label>
+    <picklistValues>
+        <picklist>Accepted_Not_Accepted__c</picklist>
+        <values>
+            <fullName>Accepted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Accepted</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Amount_Claimed_Currency__c</picklist>
+        <values>
+            <fullName>CAD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EUR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GBP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ILS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>USD</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Car_Accessories_Damage__c</picklist>
+        <values>
+            <fullName>Damage exists</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Damage not exists</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Claim_Classification__c</picklist>
+        <values>
+            <fullName>Message Only</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Policy Claim</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Third Party Claim</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Claim_Type__c</picklist>
+        <values>
+            <fullName>1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Damage_Description__c</picklist>
+        <values>
+            <fullName>Bank Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Business Burglary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Clinical Expieriment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Directors Liability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Employers Liability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medical Neglegance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Define</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product Liabilty</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Professional Liability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Third Party</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ventur Capital</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Work Accident</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Disposal_Type__c</picklist>
+        <values>
+            <fullName>Independent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Regular</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Event_Type__c</picklist>
+        <values>
+            <fullName>Compensation %E2%80%93 Cancer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Compensation %E2%80%93 Critical Illness</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medical Expenses Due to Illness</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Insured_Status__c</picklist>
+        <values>
+            <fullName>Employee</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Self-Employed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Payment_Type__c</picklist>
+        <values>
+            <fullName>1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Priority__c</picklist>
+        <values>
+            <fullName>High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medium</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Relationship__c</picklist>
+        <values>
+            <fullName>Family Member</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Father%2FMother</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insured%27s Children</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lawyer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spouse</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Replacement_Car__c</picklist>
+        <values>
+            <fullName>No replacement car</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Private garage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>With a replacement car</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Source_Of_Claim__c</picklist>
+        <values>
+            <fullName>Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Client</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact on WhatsApp</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Source__c</picklist>
+        <values>
+            <fullName>Har Habitoh</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance Company</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mislaka</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Process</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Status__c</picklist>
+        <values>
+            <fullName>A Claim Was Opened by Mistake</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Agent Treatment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>An Appeal Has Been Sent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Approved Claim Pending Assessor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Awaiting Collection of Medical File</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Awaiting Document Completion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Awaiting a Doctor%27s Examination</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Canceled by the Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancellation Due to Non-production Of Documents %2F Lack Of Cooperation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Claim Approved Awaiting Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Claim Paid%2FApproved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Collecting Bags</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exgratia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Explained Coverage And Continued Eligibility</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In customer Treatment - Waiting For Documents From A Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In the Handling of the Claims Department</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Is in a Training Period</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medical examination On Behalf Of A Company</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-Disclosure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Entitled to Insurance Benefits</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partial Approval</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sent to an insurance company</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>There is No Coverage in the Policy</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Treatment_With__c</picklist>
+        <values>
+            <fullName>In Front Of A Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Front Of An Agent</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type_of_Accident__c</picklist>
+        <values>
+            <fullName>Burns Resulting from Accident</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Compensation for Long-Term Care Condition Resulting from Accident</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Daily Compensation for Hospitalization Due to Accident</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Death Due to Accident</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disability Due to Accident</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fractures Due to Accident</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

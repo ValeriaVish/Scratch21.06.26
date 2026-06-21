@@ -1,0 +1,89 @@
+.rtl {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+.ltr {
+    direction: ltr !important;
+    text-align: left !important;
+}
+
+/* RTL Footer button alignment */
+.rtl .slds-modal__footer {
+    direction: rtl;
+    justify-content: flex-start;
+}
+
+/* Action bar — sits between the modal header and scrollable content, always visible */
+.sticky-action-bar {
+    display: flex;
+    align-items: center;
+    padding: 6px 0.75rem 8px;
+    background: var(--lwc-colorBackground, #fff);
+    border-bottom: 1px solid var(--lwc-colorBorder, #dddbda);
+}
+
+.sticky-action-bar__left,
+.sticky-action-bar__right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.sticky-action-bar__center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Policy operation type badge */
+.policy-operation-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: default;
+    user-select: none;
+}
+
+.policy-operation-badge--change {
+    background-color: #e8f4fd;
+    color: #0070d2;
+    border: 1px solid #bcd9f1;
+}
+
+.policy-operation-badge--add {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+
+.policy-operation-badge--migration {
+    background-color: #fff3e0;
+    color: #c25e0a;
+    border: 1px solid #f7c07a;
+}
+
+/* Transfer type radio group in sticky bar */
+.transfer-type-radio {
+    --slds-c-radio-color-background-checked: #c25e0a;
+    --slds-c-radio-color-border-checked: #c25e0a;
+}
+
+.transfer-type-radio ::slotted(fieldset),
+.transfer-type-radio fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.transfer-type-radio ::slotted(legend),
+.transfer-type-radio legend {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #c25e0a;
+    margin-bottom: 2px;
+}

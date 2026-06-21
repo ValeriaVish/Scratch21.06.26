@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Israel Post</fullName>
+        <default>false</default>
+        <label>Israel Post</label>
+    </customValue>
+    <customValue>
+        <fullName>Email Post</fullName>
+        <default>false</default>
+        <label>Email Post</label>
+    </customValue>
+    <customValue>
+        <fullName>Sms/WhatsApp</fullName>
+        <default>false</default>
+        <label>Sms/WhatsApp</label>
+    </customValue>
+    <masterLabel>Communication Methods For Service</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>Hierarchy</customSettingsType>
+    <description>Feature flags for the Produkzia ingestion pipeline. Hierarchy custom setting so it can be flipped per-org / per-profile / per-user during the SQS migration.</description>
+    <enableFeeds>false</enableFeeds>
+    <label>Produkzia Settings</label>
+    <visibility>Public</visibility>
+</CustomObject>

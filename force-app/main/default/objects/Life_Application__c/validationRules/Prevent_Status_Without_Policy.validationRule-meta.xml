@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Status_Without_Policy</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISBLANK(Policy__c),
+    OR(
+        ISPICKVAL(Status__c, &quot;Closed Without Conversion&quot;),
+        ISPICKVAL(Status__c, &quot;Produced&quot;)
+    )
+)</errorConditionFormula>
+    <errorMessage>Produce Application from Button &quot;Convert to Policy&quot;</errorMessage>
+</ValidationRule>

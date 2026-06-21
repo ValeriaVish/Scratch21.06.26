@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Sum_of_Total_Monthly_Premium</name>
+        <label>Assign Sum of Total Monthly Premium</label>
+        <locationX>156</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>Sum_Total_Monthly_Premium</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_Through_all_Related_Life_Policies.Monthly_Premium__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Through_all_Related_Life_Policies</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Sum_of_Total_Monthly_Premium2</name>
+        <label>Assign Sum of Total Monthly Premium2</label>
+        <locationX>156</locationX>
+        <locationY>1247</locationY>
+        <assignmentItems>
+            <assignToReference>Sum_Total_Monthly_Premium</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_Through_all_Related_Elemntry_Policies.Monthly_Premium__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Through_all_Related_Elemntry_Policies</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_if_Found_Elementary_Policies</name>
+        <label>Check if Found Elementary Policies</label>
+        <locationX>176</locationX>
+        <locationY>1031</locationY>
+        <defaultConnector>
+            <targetReference>Update_Related_Insured_Person</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Found2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Insured_Person_s_Related_Elemntry_Policies</leftValueReference>
+                <operator>IsEmpty</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_Through_all_Related_Elemntry_Policies</targetReference>
+            </connector>
+            <label>Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Found_Life_Policies</name>
+        <label>Check if Found Life Policies</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Get_Insured_Person_s_Related_Elemntry_Policies</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Insured_Person_s_Related_Life_Policies</leftValueReference>
+                <operator>IsEmpty</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_Through_all_Related_Life_Policies</targetReference>
+            </connector>
+            <label>Found</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>LIfe Policy - Sum Total Monthly Premium In Client {!$Flow.CurrentDateTime}</interviewLabel>
+    <isTemplate>true</isTemplate>
+    <label>LIfe Policy - Sum Total Monthly Premium In Client</label>
+    <loops>
+        <name>Loop_Through_all_Related_Elemntry_Policies</name>
+        <label>Loop Through all Related Elemntry Policies</label>
+        <locationX>68</locationX>
+        <locationY>1139</locationY>
+        <collectionReference>Get_Insured_Person_s_Related_Elemntry_Policies</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_Sum_of_Total_Monthly_Premium2</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Update_Related_Insured_Person</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Loop_Through_all_Related_Life_Policies</name>
+        <label>Loop Through all Related Life Policies</label>
+        <locationX>68</locationX>
+        <locationY>539</locationY>
+        <collectionReference>Get_Insured_Person_s_Related_Life_Policies</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_Sum_of_Total_Monthly_Premium</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Get_Insured_Person_s_Related_Elemntry_Policies</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Insured_Person_s_Related_Elemntry_Policies</name>
+        <label>Get Insured Person&apos;s Related Elemntry Policies</label>
+        <locationX>176</locationX>
+        <locationY>923</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_if_Found_Elementary_Policies</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Insured_Person__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Insured_Person__r.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Monthly_Premium__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Elementary_Policy__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Insured_Person_s_Related_Life_Policies</name>
+        <label>Get Insured Person&apos;s Related Life Policies</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_if_Found_Life_Policies</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Insured_Person__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Insured_Person__r.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Monthly_Premium__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Life_Policy__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Related_Insured_Person</name>
+        <label>Update Related Insured Person</label>
+        <locationX>176</locationX>
+        <locationY>1523</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Insured_Person__r.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Total_Monthly_Premium__c</field>
+            <value>
+                <elementReference>Sum_Total_Monthly_Premium</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Contact</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Insured_Person_s_Related_Life_Policies</targetReference>
+        </connector>
+        <filterFormula>(
+    ISNEW()
+    ||
+    ISCHANGED({!$Record.Monthly_Premium__c})
+)
+&amp;&amp;
+NOT(ISBLANK({!$Record.Insured_Person__c}))
+&amp;&amp;
+NOT(ISBLANK({!$Record.Insured_Person__r.National_ID__c}))
+&amp;&amp;
+NOT(ISBLANK({!$Record.Monthly_Premium__c}))
+&amp;&amp;
+{!$Record.Monthly_Premium__c} &gt; 0</filterFormula>
+        <object>Life_Policy__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Sum_Total_Monthly_Premium</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+</Flow>

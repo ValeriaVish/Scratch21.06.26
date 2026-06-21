@@ -1,0 +1,33 @@
+<template>
+    <div class="container">
+        <template lwc:if={isLoading}>
+            <div class="loading">
+                <lightning-spinner
+                    alternative-text="טוען..."
+                    size="medium"
+                ></lightning-spinner>
+                <p>מתחבר למערכת...</p>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <div class="error">
+                <lightning-icon
+                    icon-name="utility:error"
+                    variant="error"
+                    size="small"
+                ></lightning-icon>
+                <span>{errorMessage}</span>
+            </div>
+        </template>
+
+        <template lwc:if={iframeUrl}>
+            <iframe
+                src={iframeUrl}
+                style={iframeStyle}
+                title="SF-RAG AI Assistant"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+            ></iframe>
+        </template>
+    </div>
+</template>

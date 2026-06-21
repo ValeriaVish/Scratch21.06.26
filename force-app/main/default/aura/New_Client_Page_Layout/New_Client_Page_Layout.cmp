@@ -1,0 +1,87 @@
+<aura:component
+    implements="lightning:recordHomeTemplate"
+    description="New Client Page Layout"
+    access="global"
+>
+    <!-- Header -->
+    <aura:attribute name="Header" type="Aura.Component[]" access="global" />
+    <aura:attribute name="balances" type="Aura.Component[]" access="global" />
+    <aura:attribute name="insight" type="Aura.Component[]" access="global" />
+    <aura:attribute name="family" type="Aura.Component[]" access="global" />
+    <aura:attribute name="status" type="Aura.Component[]" access="global" />
+
+    <!-- Body -->
+    <aura:attribute name="tabs" type="Aura.Component[]" access="global" />
+    <aura:attribute name="details" type="Aura.Component[]" access="global" />
+    <aura:attribute name="activity" type="Aura.Component[]" access="global" />
+
+    <!-- Footer -->
+    <aura:attribute name="deposit" type="Aura.Component[]" access="global" />
+    <aura:attribute name="employers" type="Aura.Component[]" access="global" />
+    <aura:attribute name="files" type="Aura.Component[]" access="global" />
+
+    <aura:attribute name="report_a" type="Aura.Component[]" access="global" />
+    <aura:attribute name="report_b" type="Aura.Component[]" access="global" />
+    <aura:attribute name="report_c" type="Aura.Component[]" access="global" />
+    <aura:attribute name="report_d" type="Aura.Component[]" access="global" />
+
+    <div>
+        <lightning:layout>
+            <lightning:layoutItem size="12" class="wrapper-margin">
+                {!v.Header}
+            </lightning:layoutItem>
+        </lightning:layout>
+        <lightning:layout>
+            <lightning:layoutItem size="4" class="wrapper-reports">
+                {!v.balances}
+            </lightning:layoutItem>
+            <lightning:layoutItem size="3" class="wrapper-reports">
+                {!v.insight}
+            </lightning:layoutItem>
+            <lightning:layoutItem size="2" class="wrapper-reports">
+                {!v.family}
+            </lightning:layoutItem>
+            <lightning:layoutItem size="3" class="wrapper-reports">
+                {!v.status}
+            </lightning:layoutItem>
+        </lightning:layout>
+        <lightning:layout>
+            <lightning:layoutItem size="12" class="wrapper-margin">
+                {!v.tabs}
+            </lightning:layoutItem>
+        </lightning:layout>
+        <lightning:layout>
+            <lightning:layoutItem size="9" class="wrapper-margin">
+                {!v.details}
+            </lightning:layoutItem>
+            <lightning:layoutItem size="3" class="wrapper-margin">
+                {!v.activity}
+            </lightning:layoutItem>
+        </lightning:layout>
+        <lightning:layout>
+            <lightning:layoutItem size="4" class="wrapper-reports">
+                {!v.deposit}
+            </lightning:layoutItem>
+            <lightning:layoutItem size="4" class="wrapper-reports">
+                {!v.employers}
+            </lightning:layoutItem>
+            <lightning:layoutItem size="4" class="wrapper-reports">
+                {!v.files}
+            </lightning:layoutItem>
+        </lightning:layout>
+        <lightning:layout>
+            <lightning:layoutItem size="3" class="wrapper-reports">
+                {!v.report_a}
+            </lightning:layoutItem>
+            <lightning:layoutItem size="3" class="wrapper-reports">
+                {!v.report_b}
+            </lightning:layoutItem>
+            <lightning:layoutItem size="3" class="wrapper-reports">
+                {!v.report_c}
+            </lightning:layoutItem>
+            <lightning:layoutItem size="3" class="wrapper-reports">
+                {!v.report_d}
+            </lightning:layoutItem>
+        </lightning:layout>
+    </div>
+</aura:component>

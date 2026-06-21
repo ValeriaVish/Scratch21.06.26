@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Health_Cancellation_of_Policy_Steps</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(New_Health_Cancellation_of_Policy_Steps__c),
+    OR(
+        AND(
+            ISPICKVAL(New_Health_Cancellation_of_Policy_Steps__c, &quot;Verification of Issuance Accuracy for Insurance Coverages&quot;),
+            NOT(Has_Stage_1_Been_Completed__c)
+        ),
+        AND(
+            ISPICKVAL(New_Health_Cancellation_of_Policy_Steps__c, &quot;Verification of Issuance Accuracy for Discounts&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c)
+            )
+        ),
+        AND(
+            ISPICKVAL(New_Health_Cancellation_of_Policy_Steps__c, &quot;Verification of Issuance Accuracy for Insurance Start Date&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c),
+                NOT(Has_Stage_3_Been_Completed__c)
+            )
+        ),
+        AND(
+            ISPICKVAL(New_Health_Cancellation_of_Policy_Steps__c, &quot;Ensure Waiting Period Cancellation for Overlapping Coverages&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c),
+                NOT(Has_Stage_3_Been_Completed__c),
+                NOT(Has_Stage_4_Been_Completed__c)
+            )
+        ),
+        AND(
+            ISPICKVAL(New_Health_Cancellation_of_Policy_Steps__c, &quot;Ensure the Policy Was Issued Under the Agent&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c),
+                NOT(Has_Stage_3_Been_Completed__c),
+                NOT(Has_Stage_4_Been_Completed__c),
+                NOT(Has_Stage_5_Been_Completed__c)
+            )
+        ),
+        AND(
+            ISPICKVAL(New_Health_Cancellation_of_Policy_Steps__c, &quot;Sending Policy Copy to Agent/Insured&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c),
+                NOT(Has_Stage_3_Been_Completed__c),
+                NOT(Has_Stage_4_Been_Completed__c),
+                NOT(Has_Stage_5_Been_Completed__c),
+                NOT(Has_Stage_6_Been_Completed__c)
+            )
+        ),
+        AND(
+            ISPICKVAL(New_Health_Cancellation_of_Policy_Steps__c, &quot;Follow-up on First Payment Collection&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c),
+                NOT(Has_Stage_3_Been_Completed__c),
+                NOT(Has_Stage_4_Been_Completed__c),
+                NOT(Has_Stage_5_Been_Completed__c),
+                NOT(Has_Stage_6_Been_Completed__c),
+                NOT(Has_Stage_7_Been_Completed__c)
+            )
+        ),
+        AND(
+            ISPICKVAL(New_Health_Cancellation_of_Policy_Steps__c, &quot;Sending Cancellation of Old Policy (Manually Add Documentation of the Policy to Be Canceled)&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c),
+                NOT(Has_Stage_3_Been_Completed__c),
+                NOT(Has_Stage_4_Been_Completed__c),
+                NOT(Has_Stage_5_Been_Completed__c),
+                NOT(Has_Stage_6_Been_Completed__c),
+                NOT(Has_Stage_7_Been_Completed__c),
+                NOT(Has_Stage_8_Been_Completed__c)
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>You must complete the previous steps before proceeding to this step!</errorMessage>
+</ValidationRule>

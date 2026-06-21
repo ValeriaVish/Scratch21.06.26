@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source_Existing_Customer_Agent_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Source__c, &quot;Existing Customer/Agent&quot;),
+    ISBLANK(Source_Existing_Customer_Agent__c)
+)</errorConditionFormula>
+    <errorDisplayField>Source_Existing_Customer_Agent__c</errorDisplayField>
+    <errorMessage>Source Existing Customer/Agent is required when Source is Existing Customer/Agent.</errorMessage>
+</ValidationRule>

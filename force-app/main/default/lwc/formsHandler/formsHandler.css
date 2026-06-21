@@ -1,0 +1,48 @@
+/* Modal content styling */
+.slds-modal__content {
+    min-height: 200px;
+}
+
+/* Center text for Hebrew */
+.slds-text-align_center {
+    text-align: center;
+}
+
+/* Progress message styling */
+.slds-text-heading_small {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* Status text styling */
+.slds-text-body_regular {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Error box styling */
+.slds-theme_error {
+    background-color: #fededc;
+    border: 1px solid #c23934;
+    border-radius: 0.25rem;
+    padding: 0.75rem;
+}
+
+/* Spinner container */
+.slds-align_absolute-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Modal title alignment for RTL */
+.slds-modal__title {
+    text-align: center;
+    width: 100%;
+}
+
+/* Footer button alignment */
+.slds-modal__footer {
+    text-align: center;
+}

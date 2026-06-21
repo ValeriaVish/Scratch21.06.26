@@ -1,0 +1,7 @@
+<aura:component implements="force:lightningQuickAction,force:hasRecordId">
+    <aura:attribute name="recordId" type="String" />
+
+    <div style="height: 80vh; display: flex; flex-direction: column">
+        <c:sfRagChat ragUrl="https://productive-aibot.vercel.app" />
+    </div>
+</aura:component>

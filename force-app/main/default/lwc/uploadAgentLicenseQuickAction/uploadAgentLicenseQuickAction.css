@@ -1,0 +1,21 @@
+/* Inline error block — used when license upload fails (validation rule, etc.).
+   Light red background with dark readable text. SLDS theme_error renders too
+   pale in this org's SLDS version, so we style explicitly for contrast. */
+.upload-error-block {
+    background-color: #fef1f2;
+    border: 1px solid #ea001e;
+    border-left: 4px solid #ba0517;
+    border-radius: 0.25rem;
+    padding: 0.75rem 1rem;
+    color: #2e2e2e;
+}
+
+.upload-error-block .upload-error-title {
+    color: #ba0517;
+    font-weight: 700;
+}
+
+.upload-error-block p {
+    color: #2e2e2e;
+    line-height: 1.4;
+}

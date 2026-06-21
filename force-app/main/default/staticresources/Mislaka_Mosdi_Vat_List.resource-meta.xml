@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Private</cacheControl>
+    <contentType>application/json</contentType>
+    <description>Allowed carrier VAT numbers for MISLAKA 2100. MislakaController.getAllCarriers() filters Account.Vat_Number__c against this list (mosdi_list_Jan_26). To refresh: replace the JSON with the new published list.</description>
+</StaticResource>

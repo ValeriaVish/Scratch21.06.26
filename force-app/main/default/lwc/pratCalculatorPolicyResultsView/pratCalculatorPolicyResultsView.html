@@ -1,0 +1,155 @@
+<template>
+    <section
+        role="dialog"
+        tabindex="-1"
+        aria-modal="true"
+        class="slds-modal slds-modal_large slds-fade-in-open calc-result-modal"
+    >
+        <div class="slds-modal__container">
+            <header
+                class="slds-modal__header slds-theme_shade slds-text-align_center"
+            >
+                <h2 class="slds-text-heading_medium">{modalTitle}</h2>
+            </header>
+            <div
+                class="slds-modal__content slds-p-around_medium slds-modal__content_headless"
+            >
+                <!-- Two cards side by side (or single card if showExistingPolicy=false) -->
+                <div class="slds-grid slds-wrap slds-p-around_medium">
+                    <!-- Existing Policy Table (conditional) -->
+                    <template lwc:if={showExistingPolicy}>
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-p-horizontal_small"
+                        >
+                            <div class="slds-card slds-m-bottom_medium">
+                                <div
+                                    class="slds-card__header slds-theme_shade slds-text-align_center"
+                                >
+                                    <h3 class="slds-text-heading_small">
+                                        <b>{existingPolicyHeader}</b>
+                                    </h3>
+                                </div>
+                                <table
+                                    class="slds-table slds-table_bordered slds-table_cell-buffer"
+                                >
+                                    <thead>
+                                        <tr>
+                                            <th>{fieldColumnHeader}</th>
+                                            <th>{valueColumnHeader}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Summary Fields -->
+                                        <template
+                                            for:each={summaryRows}
+                                            for:item="row"
+                                        >
+                                            <tr key={row.label}>
+                                                <td><b>{row.label}</b></td>
+                                                <td>{row.oldValue}</td>
+                                            </tr>
+                                        </template>
+                                        <!-- Coverage Fields -->
+                                        <template
+                                            for:each={coverageRows}
+                                            for:item="row"
+                                        >
+                                            <template lwc:if={row.isSection}>
+                                                <tr
+                                                    key={row.label}
+                                                    class="slds-theme_shade"
+                                                >
+                                                    <td colspan="2">
+                                                        <b>{row.label}</b>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                            <template lwc:else>
+                                                <tr key={row.label}>
+                                                    <td>{row.label}</td>
+                                                    <td>{row.oldValue}</td>
+                                                </tr>
+                                            </template>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </template>
+                    <!-- New Policy Table -->
+                    <div
+                        class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-p-horizontal_small"
+                    >
+                        <div class="slds-card slds-m-bottom_medium">
+                            <div
+                                class="slds-card__header slds-theme_shade slds-text-align_center"
+                            >
+                                <h3 class="slds-text-heading_small">
+                                    <b>{newPolicyHeader}</b>
+                                </h3>
+                            </div>
+                            <table
+                                class="slds-table slds-table_bordered slds-table_cell-buffer"
+                            >
+                                <thead>
+                                    <tr>
+                                        <th>{fieldColumnHeader}</th>
+                                        <th>{valueColumnHeader}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Summary Fields -->
+                                    <template
+                                        for:each={summaryRows}
+                                        for:item="row"
+                                    >
+                                        <tr key={row.label}>
+                                            <td><b>{row.label}</b></td>
+                                            <td>{row.newValue}</td>
+                                        </tr>
+                                    </template>
+                                    <!-- Coverage Fields -->
+                                    <template
+                                        for:each={coverageRows}
+                                        for:item="row"
+                                    >
+                                        <template lwc:if={row.isSection}>
+                                            <tr
+                                                key={row.label}
+                                                class="slds-theme_shade"
+                                            >
+                                                <td colspan="2">
+                                                    <b>{row.label}</b>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                        <template lwc:else>
+                                            <tr key={row.label}>
+                                                <td>{row.label}</td>
+                                                <td>{row.newValue}</td>
+                                            </tr>
+                                        </template>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="slds-modal__footer slds-modal__footer_directional">
+                <lightning-button
+                    variant="brand"
+                    label={saveLabel}
+                    onclick={handleSave}
+                    class="slds-m-left_x-small"
+                    disabled={isOperationCreated}
+                ></lightning-button>
+                <lightning-button
+                    label={cancelLabel}
+                    onclick={handleCancel}
+                ></lightning-button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

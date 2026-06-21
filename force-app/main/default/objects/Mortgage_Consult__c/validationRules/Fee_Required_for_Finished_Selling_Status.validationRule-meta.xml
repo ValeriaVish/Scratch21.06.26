@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fee_Required_for_Finished_Selling_Status</fullName>
+    <active>true</active>
+    <description>A Mortgage Consult Total Fee must be filled in if the main status is &quot;Finished Selling&quot;</description>
+    <errorConditionFormula>AND(
+        ISPICKVAL(Status__c, &quot;Finished Selling&quot;),
+         ISBLANK( Mortgage_Consult_Total_Fee__c ) 
+    )</errorConditionFormula>
+    <errorDisplayField>Mortgage_Consult_Total_Fee__c</errorDisplayField>
+    <errorMessage>A Mortgage Consult Total Fee must be filled in if the main status is &quot;Finished Selling&quot;</errorMessage>
+</ValidationRule>

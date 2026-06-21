@@ -1,0 +1,30 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <template lwc:if={isLoading}>
+        <lightning-spinner alternative-text="טוען..." size="medium"></lightning-spinner>
+    </template>
+
+    <template lwc:elseif={error}>
+        <div class="slds-notify slds-notify_alert slds-theme_error">שגיאה בטעינת הנתונים</div>
+    </template>
+
+    <template lwc:elseif={hasMembers}>
+        <lightning-card title="בני משפחה" icon-name="standard:people">
+            <div class="slds-var-m-around_medium">
+                <lightning-datatable
+                    key-field="contactId"
+                    data={members}
+                    columns={columns}
+                    hide-checkbox-column="true"
+                    onrowaction={handleRowAction}>
+                </lightning-datatable>
+            </div>
+        </lightning-card>
+    </template>
+
+    <template lwc:else>
+        <div class="slds-text-align_center slds-var-p-around_medium slds-text-color_weak">
+            אין בני משפחה מקושרים למשק בית זה
+        </div>
+    </template>
+</template>

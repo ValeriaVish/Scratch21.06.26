@@ -1,0 +1,148 @@
+/* Container */
+.profession-search-container {
+    position: relative;
+    width: 100%;
+}
+
+/* Dropdown positioning - uses fixed positioning set dynamically via style attribute */
+.slds-dropdown {
+    z-index: 10000;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: white;
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    display: none;
+}
+
+.slds-dropdown.slds-is-open {
+    display: block;
+}
+
+/* Ensure listbox takes full width */
+.slds-dropdown .slds-listbox {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.slds-dropdown .slds-listbox__item {
+    width: 100%;
+    display: block;
+}
+
+/* Listbox items */
+.slds-listbox__item {
+    cursor: pointer;
+}
+
+.slds-listbox__option {
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+}
+
+.slds-listbox__option:hover,
+.slds-listbox__option.slds-has-focus {
+    background-color: #f3f2f2;
+    cursor: pointer;
+}
+
+/* Option text */
+.slds-listbox__option-text {
+    display: block;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Icon spacing */
+.slds-listbox__option-icon {
+    margin-right: 0.5rem;
+    opacity: 0;
+    flex-shrink: 0;
+}
+
+.slds-has-focus .slds-listbox__option-icon {
+    opacity: 1;
+}
+
+/* No results message */
+.slds-listbox__option_plain {
+    color: #706e6b;
+    font-style: italic;
+}
+
+/* Input icon */
+.slds-input__icon_right {
+    pointer-events: none;
+}
+
+/* RTL support for Hebrew */
+.profession-search-container[dir='rtl'] .slds-listbox__option-icon {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+.profession-search-container[dir='rtl'] .slds-input__icon_right {
+    left: 0.75rem;
+    right: auto;
+}
+
+/* Accessibility focus styles */
+.slds-combobox__input:focus {
+    outline: 0;
+    border-color: #1589ee;
+    box-shadow: 0 0 3px #0070d2;
+}
+
+/* Disabled state */
+.slds-combobox__input:disabled {
+    background-color: #f3f2f2;
+    border-color: #c9c7c5;
+    color: #706e6b;
+    cursor: not-allowed;
+}
+
+/* Media body for proper alignment */
+.slds-media__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.slds-media__figure {
+    margin-right: 0.5rem;
+}
+
+/* Scrollbar styling for dropdown */
+.slds-dropdown::-webkit-scrollbar {
+    width: 8px;
+}
+
+.slds-dropdown::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.slds-dropdown::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.slds-dropdown::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Load More button container */
+.load-more-container {
+    border-top: 1px solid #dddbda;
+    background-color: #fafaf9;
+}
+
+.load-more-container button {
+    font-size: 0.875rem;
+}
+
+.load-more-container button:hover {
+    background-color: #f3f2f2;
+}

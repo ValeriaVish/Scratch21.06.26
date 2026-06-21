@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ApplicationPensExpectedDateIsRequired</fullName>
+    <active>false</active>
+    <errorConditionFormula>or(
+ISBLANK(Niud_Expected_Date__c),
+ISBLANK ( Niud_Expected_Sum__c ))</errorConditionFormula>
+    <errorMessage>Niud amount and date must be provided</errorMessage>
+</ValidationRule>

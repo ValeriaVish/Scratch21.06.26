@@ -1,0 +1,62 @@
+.rtl {
+    direction: rtl !important;
+    text-align: right;
+}
+
+.ltr {
+    direction: ltr !important;
+    text-align: left;
+}
+
+/* Center all record fields in the column */
+.balances-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* center all children horizontally */
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+/* Make each output-field center its label and value as a row */
+.balances-col lightning-output-field,
+.balances-col .slds-form-element {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+}
+
+/* Label and value: keep them tight together, centered as a pair */
+.balances-col .slds-form-element__label {
+    order: 2;
+    font-size: 0.92rem;
+    font-weight: 400;
+    margin-left: 0.1em;
+    margin-right: 0;
+    text-align: left;
+}
+
+.balances-col .slds-form-element__static {
+    order: 1;
+    font-size: 0.96rem;
+    font-weight: 700;
+    margin-right: 0;
+    margin-left: 0.1em;
+    text-align: right;
+}
+
+.balances-col lightning-output-field {
+    min-width: 0;
+    width: 100%;
+}
+
+/* Optional: tiny space between rows without excess */
+.balances-col .slds-form-element {
+    margin-bottom: 0.15rem !important;
+    padding-bottom: 0 !important;
+}

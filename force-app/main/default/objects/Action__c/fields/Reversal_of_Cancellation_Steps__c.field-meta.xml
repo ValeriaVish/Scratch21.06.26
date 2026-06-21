@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reversal_of_Cancellation_Steps__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Reversal of Cancellation - Steps</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Submission to the Company</fullName>
+                <default>true</default>
+                <label>Submission to the Company</label>
+            </value>
+            <value>
+                <fullName>Verification of Resumption of Payment Collection</fullName>
+                <default>false</default>
+                <label>Verification of Resumption of Payment Collection</label>
+            </value>
+            <value>
+                <fullName>Confirmation that the Policy is Active and the Cancellation Work Queue is Closed</fullName>
+                <default>false</default>
+                <label>Confirmation that the Policy is Active and the Cancellation Work Queue is Closed</label>
+            </value>
+            <value>
+                <fullName>Has the Task Been Completed?</fullName>
+                <default>false</default>
+                <label>Has the Task Been Completed?</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,39 @@
+/* Calculator Result Modal RTL Support */
+.calc-result-modal .slds-modal__header {
+    text-align: center;
+    direction: rtl;
+}
+
+.calc-result-modal .slds-modal__header h2 {
+    text-align: center;
+}
+
+.calc-result-modal .slds-table th,
+.calc-result-modal .slds-table td {
+    text-align: right;
+}
+
+.calc-result-modal .slds-card__header {
+    text-align: center;
+    direction: rtl;
+}
+
+.calc-result-modal .slds-card__header h3 {
+    text-align: center;
+}
+
+/* Section header rows - full width, centered */
+.calc-result-modal .slds-theme_shade td {
+    text-align: center !important;
+    font-weight: 700;
+}
+
+/* RTL Grid - reverse column order */
+.calc-result-modal .slds-grid {
+    direction: rtl;
+}
+
+/* Footer buttons */
+.calc-result-modal .slds-modal__footer {
+    direction: rtl;
+}

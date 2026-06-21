@@ -1,0 +1,60 @@
+<template>
+    <!-- Simple launch button, place it where you like (e.g. above details, right side etc.) -->
+    <div class="slds-button-group" role="group">
+        <div class="slds-m-bottom_none slds-p-around_none">
+            <lightning-button
+                label={buttonLabel}
+                variant="brand-outline"
+                class="slds-button_action"
+                onclick={openCalculationModal}
+            >
+            </lightning-button>
+        </div>
+    </div>
+
+    <!-- Show the modal conditionally -->
+    <template if:true={isModalOpen}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            class="slds-modal slds-fade-in-open custom-modal"
+        >
+            <div
+                class="slds-modal__container"
+                style="max-width: 90vw; min-width: 90vw; height: 90vh"
+            >
+                <header class="slds-modal__header">
+                    <button
+                        class="slds-button slds-modal__close slds-button_icon-inverse"
+                        title="Close"
+                        onclick={closeModal}
+                    >
+                        <lightning-icon
+                            icon-name="utility:close"
+                            alternative-text="close"
+                            size="small"
+                        ></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium">{buttonLabel}</h2>
+                </header>
+
+                <div
+                    class="slds-modal__content slds-p-around_medium"
+                    style="overflow: auto; max-height: 65vh"
+                >
+                    <!-- Your ACTUAL calculation LWC. Pass the recordId. -->
+                    <c-elementary-calculation
+                        record-id={recordId}
+                        onclose={closeModal}
+                    ></c-elementary-calculation>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <!-- <lightning-button label="Close" onclick={closeModal}></lightning-button> -->
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Status__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Sub Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Status__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>New</fullName>
+                <default>true</default>
+                <label>New</label>
+            </value>
+            <value>
+                <fullName>In the Care of the Operations Department</fullName>
+                <default>false</default>
+                <label>In the Care of the Operations Department</label>
+            </value>
+            <value>
+                <fullName>Reject Treated</fullName>
+                <default>false</default>
+                <label>Reject Treated</label>
+            </value>
+            <value>
+                <fullName>In the Care of the Insurance Company</fullName>
+                <default>false</default>
+                <label>In the Care of the Insurance Company</label>
+            </value>
+            <value>
+                <fullName>In the Care of the Agent</fullName>
+                <default>false</default>
+                <label>In the Care of the Agent</label>
+            </value>
+            <value>
+                <fullName>No Answer</fullName>
+                <default>false</default>
+                <label>No Answer</label>
+            </value>
+            <value>
+                <fullName>Waiting for a Call Back</fullName>
+                <default>false</default>
+                <label>Waiting for a Call Back</label>
+            </value>
+            <value>
+                <fullName>Rejection Sent to Agent</fullName>
+                <default>false</default>
+                <label>Rejection Sent to Agent</label>
+            </value>
+            <value>
+                <fullName>A Cash Register has been Set Up Waiting for Mobility</fullName>
+                <default>false</default>
+                <label>A Cash Register has been Set Up Waiting for Mobility</label>
+            </value>
+            <value>
+                <fullName>A Cash Register was Set Up, a Faulty Sheet</fullName>
+                <default>false</default>
+                <label>A Cash Register was Set Up, a Faulty Sheet</label>
+            </value>
+            <value>
+                <fullName>A Cash Register has been Set Up, Waiting for The First Deposit</fullName>
+                <default>false</default>
+                <label>A Cash Register has been Set Up, Waiting for The First Deposit</label>
+            </value>
+            <value>
+                <fullName>A Cash Register has been Set Up, Waiting to be Moved (First Charge Made)</fullName>
+                <default>false</default>
+                <label>A Cash Register has been Set Up, Waiting to be Moved (First Charge Made)</label>
+            </value>
+            <value>
+                <fullName>A Cash Register has been Set Up, Waiting for The First Deposit(Moved Made)</fullName>
+                <default>false</default>
+                <label>A Cash Register has been Set Up, Waiting for The First Deposit(Moved Made)</label>
+            </value>
+            <value>
+                <fullName>A Cash Register has been Set Up, Waiting to be Treated as Rejected By the Agent</fullName>
+                <default>false</default>
+                <label>A Cash Register has been Set Up, Waiting to be Treated as Rejected By the Agent</label>
+            </value>
+            <value>
+                <fullName>Approved/Succeeded</fullName>
+                <default>false</default>
+                <label>Approved/Succeeded</label>
+            </value>
+            <value>
+                <fullName>Rejected/Failed</fullName>
+                <default>false</default>
+                <label>Rejected/Failed</label>
+            </value>
+            <value>
+                <fullName>A Cancellation has been Sent</fullName>
+                <default>false</default>
+                <label>A Cancellation has been Sent</label>
+            </value>
+            <value>
+                <fullName>Retention Successful</fullName>
+                <default>false</default>
+                <label>Retention Successful</label>
+            </value>
+            <value>
+                <fullName>Retention Failed</fullName>
+                <default>false</default>
+                <label>Retention Failed</label>
+            </value>
+            <value>
+                <fullName>Policy Cancelled</fullName>
+                <default>false</default>
+                <label>Policy Cancelled</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>New</controllingFieldValue>
+            <valueName>New</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>In the Care of the Operations Department</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>Reject Treated</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>In the Care of the Insurance Company</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>In the Care of the Agent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>No Answer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>Waiting for a Call Back</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>Rejection Sent to Agent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>A Cash Register has been Set Up Waiting for Mobility</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>A Cash Register was Set Up, a Faulty Sheet</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>A Cash Register has been Set Up, Waiting for The First Deposit</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>A Cash Register has been Set Up, Waiting to be Moved (First Charge Made)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>A Cash Register has been Set Up, Waiting for The First Deposit(Moved Made)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>A Cash Register has been Set Up, Waiting to be Treated as Rejected By the Agent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>Approved/Succeeded</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>Rejected/Failed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>A Cancellation has been Sent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>Policy Cancelled</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

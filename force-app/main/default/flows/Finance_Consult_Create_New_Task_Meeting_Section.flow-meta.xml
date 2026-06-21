@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_if_there_is_Event_on_the_same_time</name>
+        <label>Check if there is Event on the same time</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Create_New_Task</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>There_is_event_already</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_All_Related_Events.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Related_Event</targetReference>
+            </connector>
+            <label>There is event already</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>MeetingResult</name>
+        <dataType>String</dataType>
+        <expression>&quot;:תוצאת הפגישה&quot; &amp; BR() &amp; 
+CASE(
+    TEXT({!$Record.ProFin__Meeting_Result__c}),
+    &quot;Meeting_did_not_take_place_postponed&quot;, &quot;פגישה לא התקיימה - נדחתה&quot;,
+    &quot;meeting_did_not_take_place_the_client_is_not_interested&quot;, &quot;פגישה לא התקיימה - הלקוח לא מעוניין&quot;,
+    &quot;meeting_did_not_take_place_other&quot;, &quot;פגישה לא התקיימה - אחר&quot;,
+    &quot;meeting_was_held_and_ended_in_a_sale&quot;, &quot;פגישה התקיימה והסתיימה במכירה&quot;,
+    &quot;meeting_was_held_and_no_sale_was_made&quot;, &quot;פגישה התקיימה ולא בוצעה מכירה&quot;,
+    &quot;meeting_was_held_a_follow-up_meeting_was_scheduled&quot;, &quot;פגישה התקיימה - נקבעה פגישת המשך&quot;,
+    &quot;meeting_was_held_thinking_about_the_proposal&quot;, &quot;פגישה התקיימה - חושבים על ההצעה&quot;,
+    &quot;Meeting_did_not_take_place_returned_to_the_meeting_coordinator&quot;, &quot;פגישה לא התקיימה - הוחזר למתאם הפגישה&quot;,
+    &quot;Meeting_did_not_take_place_no_response_after_several_attempts&quot;, &quot;פגישה לא התקיימה - אין מענה לאחר מס&apos; נסיונות&quot;,
+    TEXT({!$Record.ProFin__Meeting_Result__c})
+) &amp; BR() &amp; 
+&quot; הערות פגישה: &quot; &amp; BR() &amp; 
+{!$Record.ProFin__Meeting_Remarks__c}</expression>
+    </formulas>
+    <formulas>
+        <name>MeetingSubject</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+    TEXT({!$Record.ProFin__Meeting_Type__c}),
+    &quot;phone&quot;, &quot;טלפון&quot;,
+    &quot;frontal&quot;, &quot;פרונטלי&quot;,
+    &quot;zoom&quot;, &quot;זום&quot;,
+    TEXT({!$Record.ProFin__Meeting_Type__c})
+) &amp; &quot; - &quot; &amp; 
+CASE(
+    TEXT({!$Record.ProFin__Deal_With__c}),
+    &quot;finance&quot;, &quot;פיננסי&quot;,
+    &quot;insurance&quot;, &quot;ביטוח&quot;,
+    &quot;finance + insurance&quot;, &quot;פיננסי וביטוח&quot;,
+    TEXT({!$Record.ProFin__Deal_With__c})
+) &amp; &quot; - &quot; &amp; 
+{!$Record.ProFin__First_Name__c} &amp; &quot; &quot; &amp; {!$Record.ProFin__Last_Name__c}</expression>
+    </formulas>
+    <interviewLabel>Finance Consult- Create New Task - Meeting Section {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Finance Consult- Create New Task - Meeting Section</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_New_Task</name>
+        <label>Create New Task</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>ActivityDateTime</field>
+            <value>
+                <elementReference>$Record.Meeting_Time__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Date_Time__c</field>
+            <value>
+                <elementReference>$Record.Meeting_Time__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>MeetingResult</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>DurationInMinutes</field>
+            <value>
+                <numberValue>60.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Location</field>
+            <value>
+                <elementReference>$Record.Meeting_Location__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.Meeting_Coordinator__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>MeetingSubject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhoId</field>
+            <value>
+                <elementReference>$Record.Insured_Person__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Event</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_All_Related_Events</name>
+        <label>Get All Related Events</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_if_there_is_Event_on_the_same_time</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>ActivityDateTime</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Meeting_Time__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Event</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Related_Event</name>
+        <label>Update Related Event</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_All_Related_Events.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>ActivityDateTime</field>
+            <value>
+                <elementReference>$Record.Meeting_Time__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Date_Time__c</field>
+            <value>
+                <elementReference>$Record.Meeting_Time__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>MeetingResult</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>DurationInMinutes</field>
+            <value>
+                <numberValue>60.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Location</field>
+            <value>
+                <elementReference>$Record.Meeting_Location__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.Meeting_Coordinator__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>MeetingSubject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhoId</field>
+            <value>
+                <elementReference>$Record.Insured_Person__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Event</object>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_All_Related_Events</targetReference>
+        </connector>
+        <filterLogic>((1 OR 2 OR 3 OR 4 OR 5 OR 6) AND (7 AND 8 AND 9))</filterLogic>
+        <filters>
+            <field>Meeting_Coordinator__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Meeting_Location__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Meeting_Time__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Meeting_Type__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Meeting_Result__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Meeting_Remarks__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Meeting_Time__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Meeting_Coordinator__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Meeting_Type__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Finance_Consult__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

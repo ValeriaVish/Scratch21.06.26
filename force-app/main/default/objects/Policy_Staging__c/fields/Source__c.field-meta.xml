@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Source</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Mislaka</fullName>
+                <default>false</default>
+                <label>Mislaka 9100</label>
+            </value>
+            <value>
+                <fullName>Prat</fullName>
+                <default>false</default>
+                <label>Prat</label>
+            </value>
+            <value>
+                <fullName>Mislaka_2100</fullName>
+                <default>false</default>
+                <label>Mislaka 2100</label>
+            </value>
+            <value>
+                <fullName>Elementary</fullName>
+                <default>false</default>
+                <label>Elementary</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,104 @@
+<template>
+    <div>
+        <template if:true={client}>
+            <div class={directionClass}>
+                <div
+                    class="slds-grid slds-wrap slds-gutters custom-slds-grid slds-wrap slds-gutters custom-container-up"
+                >
+                    <template if:true={status_json}>
+                        <div
+                            class="highlights slds-clearfix slds-page-header slds-page-header_record-home custom-status-components"
+                            key={status_json}
+                        >
+                            <div
+                                class="slds-box slds-m-bottom_medium custom-status-details info-box"
+                            >
+                                <div class="status-flex-box-header">
+                                    <p
+                                        class="slds-text-heading_medium slds-text-color_default"
+                                    >
+                                        <strong
+                                            >{labels.informationStatusLabel}:</strong
+                                        >
+                                    </p>
+                                </div>
+                                <div class="status-grid-box">
+                                    <div
+                                        class="slds-form-element slds-form-element_readonly"
+                                    >
+                                        <span class="slds-form-element__label"
+                                            >{labels.harHabitohLabel}</span
+                                        >
+                                        <div class="slds-form-element__control">
+                                            <div
+                                                class="slds-form-element__static"
+                                            >
+                                                {status_json.Har_Habituch.status}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="slds-form-element slds-form-element_readonly"
+                                    >
+                                        <span class="slds-form-element__label"
+                                            >{labels.powerOfAttorneyLabel}</span
+                                        >
+                                        <div class="slds-form-element__control">
+                                            <div
+                                                class="slds-form-element__static"
+                                            >
+                                                {status_json.Har_Habituch.pw}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="slds-form-element slds-form-element_readonly"
+                                    >
+                                        <span class="slds-form-element__label"
+                                            >{labels.mislakaLabel}</span
+                                        >
+                                        <div class="slds-form-element__control">
+                                            <div
+                                                class="slds-form-element__static"
+                                            >
+                                                {status_json.Mislaka.status}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="slds-form-element slds-form-element_readonly"
+                                    >
+                                        <span class="slds-form-element__label"
+                                            >{labels.powerOfAttorneyLabel}</span
+                                        >
+                                        <div class="slds-form-element__control">
+                                            <div
+                                                class="slds-form-element__static"
+                                            >
+                                                {status_json.Mislaka.pw}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="slds-form-element slds-form-element_readonly"
+                                    >
+                                        <span class="slds-form-element__label"
+                                            >{labels.produkziaLabel}</span
+                                        >
+                                        <div class="slds-form-element__control">
+                                            <div
+                                                class="slds-form-element__static"
+                                            >
+                                                {status_json.Prat.status}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

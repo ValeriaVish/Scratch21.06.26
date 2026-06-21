@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <formulas>
+        <name>BidStatus</name>
+        <dataType>String</dataType>
+        <expression>CASE(TEXT({!$Record.ProFin__Bid_Status__c}), &apos;New&apos;,&apos;חדש&apos;,&apos;Sent to the bank&apos;,&apos;נשלח לבנק&apos;, &apos;Approval in principle from the center&apos;, &apos;אישור עקרוני מהמוקד&apos;, &apos;Interest rate auction stage&apos;,&apos;מכרז ריביות&apos;,&apos;An interest rate tender was received&apos;,&apos;סופי לאחר מכרז ריביות&apos;,&apos;refuses	&apos;, &apos;סורב&apos;, &apos;won&apos;, &apos;זכה&apos;, &apos;Meeting scheduled&apos;, &apos;נקבעה פגישה&apos;, &apos;Irrelevant&apos;, &apos;לא רלוונטי&apos;, &apos;Renewed approval in principle from the branch&apos;,&apos;אישור עקרוני מחודש מהסניף&apos;,TEXT({!$Record.ProFin__Bid_Status__c}))</expression>
+    </formulas>
+    <interviewLabel>Update Morgage Submission {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Mortgage Consult Update Field</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Mortgage_Consult_Related</name>
+        <label>Mortgage Consult Related</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_Mortgage_Consult_Update_Field</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Mortgage_Consult__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Mortgage_Consult__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Mortgage_Consult_Update_Field</name>
+        <label>Update Mortgage Consult Update Field</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Mortgage_Consult_Related.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Updates__c</field>
+            <value>
+                <elementReference>NewUpdates</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Mortgage_Consult__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Mortgage_Consult_Related</targetReference>
+        </connector>
+        <filterFormula>OR (ISNEW() ,ISCHANGED({!$Record.Bank_Account__r.Id}) ,ISCHANGED({!$Record.Bid_Status__c}))</filterFormula>
+        <object>Mortgage_Submission_to_the_bank__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>NewUpdates</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;{!Mortgage_Consult_Related.Updates__c}&lt;/p&gt;&lt;p&gt;{!$Flow.CurrentDate} : {!$Record.Bank_Account__r.Name} - {!BidStatus}&lt;/p&gt;</text>
+    </textTemplates>
+</Flow>

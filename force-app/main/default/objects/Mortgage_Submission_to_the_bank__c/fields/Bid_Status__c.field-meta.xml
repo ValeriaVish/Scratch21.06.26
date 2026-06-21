@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bid_Status__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Bid Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sent to the bank</fullName>
+                <default>true</default>
+                <label>Sent to the bank</label>
+            </value>
+            <value>
+                <fullName>Approval in principle from the center</fullName>
+                <default>false</default>
+                <label>Approval in principle from the center</label>
+            </value>
+            <value>
+                <fullName>Interest rate auction stage</fullName>
+                <default>false</default>
+                <label>Interest rate auction stage</label>
+            </value>
+            <value>
+                <fullName>An interest rate tender was received</fullName>
+                <default>false</default>
+                <label>An interest rate tender was received</label>
+            </value>
+            <value>
+                <fullName>refuses</fullName>
+                <default>false</default>
+                <label>refuses</label>
+            </value>
+            <value>
+                <fullName>won</fullName>
+                <default>false</default>
+                <label>won</label>
+            </value>
+            <value>
+                <fullName>Meeting scheduled</fullName>
+                <default>false</default>
+                <label>Meeting scheduled</label>
+            </value>
+            <value>
+                <fullName>Irrelevant</fullName>
+                <default>false</default>
+                <label>Irrelevant</label>
+            </value>
+            <value>
+                <fullName>Renewed approval in principle from the branch</fullName>
+                <default>false</default>
+                <label>Renewed approval in principle from the branch</label>
+            </value>
+            <value>
+                <fullName>New</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>New</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mortgage_ContractPrice_AppraisedVal_req2</fullName>
+    <active>true</active>
+    <description>When setting status to &quot;Finished Selling&quot;,&quot;Mortgage Sum Needed&quot; field must be filled out.</description>
+    <errorConditionFormula>AND(
+
+  ISNULL(Mortgage_Sum_Needed__c ),
+  
+ISPICKVAL(Status__c, &apos;Finished Selling&apos;)
+)</errorConditionFormula>
+    <errorDisplayField>Mortgage_Sum_Needed__c</errorDisplayField>
+    <errorMessage>When setting status to &quot;Finished Selling&quot;,&quot;Mortgage Sum Needed&quot; field must be filled out.</errorMessage>
+</ValidationRule>

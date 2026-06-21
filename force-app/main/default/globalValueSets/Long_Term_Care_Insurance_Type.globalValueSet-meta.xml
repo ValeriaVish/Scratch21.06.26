@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Health Fund Nursing Policy</fullName>
+        <default>false</default>
+        <label>Health Fund Nursing Policy</label>
+    </customValue>
+    <customValue>
+        <fullName>Individual Nursing Policy</fullName>
+        <default>false</default>
+        <label>Individual Nursing Policy</label>
+    </customValue>
+    <masterLabel>Long-Term Care Insurance Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

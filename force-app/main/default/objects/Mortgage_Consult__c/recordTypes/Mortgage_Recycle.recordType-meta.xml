@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mortgage_Recycle</fullName>
+    <active>false</active>
+    <label>Mortgage Recycle</label>
+    <picklistValues>
+        <picklist>Client_Already_Applied_To_Banks__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Deal_Type__c</picklist>
+        <values>
+            <fullName>AllTarget Loan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Buying From Contractor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Else</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Opposite Mortgage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Price For The Mishtaken</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recycle</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recycle %2B Addition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Second Hand</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>extension</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Is_Contract_Signed__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not relevent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Mortgage_Asset_RishumP__c</picklist>
+        <values>
+            <fullName>Hosting company</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Minel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Taboo</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Mortgage_Asset_Status__c</picklist>
+        <values>
+            <fullName>Else</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Living</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rented</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Motgage_Asset_Type__c</picklist>
+        <values>
+            <fullName>Existing Asset</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>First Asset</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Investment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replacement</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Rented_Living_Else__c</picklist>
+        <values>
+            <fullName>Else</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Living</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rented</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Service_Type__c</picklist>
+        <values>
+            <fullName>Account opening</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Savings policies</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subscription agreement</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Source__c</picklist>
+        <values>
+            <fullName>Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaign</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Employee Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>File Manager Initiative</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Har Bituach</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incoming Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internet</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Previous Policy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Producer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Returning Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Site</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tele Meeting</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Appraiser</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Approval in Principle</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bank Chosen</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bank Interests Bid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Design</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Design Ended</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Documents Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Documents Renewal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finished Selling</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>First Signature</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Money Release</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Second Signature</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Secondary treatment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Send To Banks</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Starting Process</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waiting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waiting For Service</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Status__c</picklist>
+        <values>
+            <fullName>Asset Search</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelled Else</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contract Sign</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Regerted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Else</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Option To Move On With Conditions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NotLegit Attitude</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paying Open</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waiting For Design</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>מוכר נכס</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

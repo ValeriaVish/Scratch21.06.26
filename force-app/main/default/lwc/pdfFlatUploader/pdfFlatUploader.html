@@ -1,0 +1,39 @@
+<template>
+    <lightning-card title={label} icon-name="utility:file">
+        <div class="slds-p-around_medium">
+            <template lwc:if={isLoading}>
+                <lightning-spinner
+                    alternative-text="מעבד..."
+                    size="small"
+                ></lightning-spinner>
+                <p class="slds-text-color_weak slds-m-top_small">
+                    {statusMessage}
+                </p>
+            </template>
+            <template lwc:else>
+                <label
+                    class="slds-button slds-button_neutral"
+                    style="cursor: pointer"
+                >
+                    <lightning-icon
+                        icon-name="utility:upload"
+                        size="x-small"
+                        class="slds-m-left_x-small"
+                    ></lightning-icon>
+                    &nbsp;{label}
+                    <input
+                        type="file"
+                        accept=".pdf,application/pdf"
+                        style="display: none"
+                        onchange={handleFileChange}
+                    />
+                </label>
+                <p
+                    class="slds-text-body_small slds-text-color_weak slds-m-top_small"
+                >
+                    הקובץ יועבר אוטומטית לפני השמירה
+                </p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

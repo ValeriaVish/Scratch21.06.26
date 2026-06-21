@@ -1,0 +1,86 @@
+<template>
+    <template lwc:if={showConfirmStep}>
+        <div class="slds-var-p-around_medium">
+            <h2 class="slds-text-heading_small slds-var-m-bottom_small">
+                {labelReplaceTitle}
+            </h2>
+            <p class="slds-var-m-bottom_small">{labelReplaceText}</p>
+            <template lwc:if={existingLicenseUrl}>
+                <p class="slds-var-m-bottom_medium">
+                    <a href={existingLicenseUrl} target="_blank"
+                        >{labelViewCurrent}</a
+                    >
+                </p>
+            </template>
+            <div class="slds-grid slds-grid_align-end">
+                <lightning-button
+                    label={labelCancel}
+                    onclick={handleCancelReplace}
+                    class="slds-var-m-right_x-small"
+                ></lightning-button>
+                <lightning-button
+                    variant="brand"
+                    label={labelContinue}
+                    onclick={handleConfirmReplace}
+                ></lightning-button>
+            </div>
+        </div>
+    </template>
+
+    <template lwc:if={showUploadStep}>
+        <div class="slds-var-p-around_medium">
+            <template lwc:if={uploadErrorMessage}>
+                <div
+                    class="upload-error-block slds-var-m-bottom_medium"
+                    role="alert"
+                >
+                    <div
+                        class="slds-grid slds-grid_align-spread slds-var-m-bottom_x-small"
+                    >
+                        <div class="slds-grid slds-grid_vertical-align-center">
+                            <lightning-icon
+                                icon-name="utility:error"
+                                variant="error"
+                                size="small"
+                                alternative-text="error"
+                                class="slds-var-m-right_x-small"
+                            ></lightning-icon>
+                            <span
+                                class="slds-text-heading_small upload-error-title"
+                            >
+                                {labelErrorBlockTitle}
+                            </span>
+                        </div>
+                        <button
+                            class="slds-button slds-button_icon"
+                            onclick={dismissUploadError}
+                            title="Dismiss"
+                        >
+                            <lightning-icon
+                                icon-name="utility:close"
+                                size="x-small"
+                                alternative-text="dismiss"
+                            ></lightning-icon>
+                        </button>
+                    </div>
+                    <p>
+                        <strong>{labelErrorAgencyLabel}:</strong>
+                        {agencyName}
+                    </p>
+                    <p class="slds-var-m-top_xx-small">{uploadErrorMessage}</p>
+                    <p class="slds-var-m-top_x-small">{labelErrorAdminHint}</p>
+                </div>
+            </template>
+            <p class="slds-text-body_regular slds-var-m-bottom_medium">
+                {labelUploadHint}
+            </p>
+            <lightning-file-upload
+                record-id={recordId}
+                label={labelUpload}
+                name="licenseFile"
+                multiple="false"
+                onuploadfinished={handleLicenseUploaded}
+            ></lightning-file-upload>
+        </div>
+    </template>
+</template>

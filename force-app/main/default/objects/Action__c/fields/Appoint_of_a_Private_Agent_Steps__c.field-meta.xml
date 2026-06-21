@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Appoint_of_a_Private_Agent_Steps__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Appoint of a Private Agent - Steps</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Submission to the Company</fullName>
+                <default>true</default>
+                <label>Submission to the Company</label>
+            </value>
+            <value>
+                <fullName>Verification of Work Queue Entry and Expected Execution</fullName>
+                <default>false</default>
+                <label>Verification of Work Queue Entry and Expected Execution</label>
+            </value>
+            <value>
+                <fullName>Comparison with Insurance Mountain / List from Agent for Full Execution</fullName>
+                <default>false</default>
+                <label>Comparison with Insurance Mountain / List from Agent for Full Execution</label>
+            </value>
+            <value>
+                <fullName>Issuance of Policy Copies with Verification of Agent&apos;s Name</fullName>
+                <default>false</default>
+                <label>Issuance of Policy Copies with Verification of Agent&apos;s Name</label>
+            </value>
+            <value>
+                <fullName>Submission to the Agent</fullName>
+                <default>false</default>
+                <label>Submission to the Agent</label>
+            </value>
+            <value>
+                <fullName>Has the Task Been Completed?</fullName>
+                <default>false</default>
+                <label>Has the Task Been Completed?</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

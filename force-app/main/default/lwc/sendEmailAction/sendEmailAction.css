@@ -1,0 +1,36 @@
+/* Language toggle button styling */
+.language-toggle {
+    font-weight: 600;
+}
+
+/* RTL styling for rich text editor container */
+.rtl-editor {
+    direction: rtl;
+}
+
+.rtl-editor lightning-input-rich-text {
+    direction: rtl;
+}
+
+/* Subject input styling */
+.subject-input {
+    width: 100%;
+    padding: 0 0.75rem;
+    height: 1.875rem;
+    border: 1px solid #c9c9c9;
+    border-radius: 0.25rem;
+    background-color: #ffffff;
+    color: #080707;
+    font-size: 0.8125rem;
+    line-height: 1.375;
+    transition:
+        border 0.1s linear,
+        background-color 0.1s linear;
+}
+
+.subject-input:focus {
+    outline: 0;
+    border-color: #0176d3;
+    background-color: #ffffff;
+    box-shadow: 0 0 3px #0176d3;
+}

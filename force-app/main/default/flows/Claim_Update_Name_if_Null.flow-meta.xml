@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_if_Related_to_Fc_or_client</name>
+        <label>Check if Related to Fc or client</label>
+        <locationX>314</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Update_Triggering_Claim</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Related_to_FC</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Finance_Consult__r.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Triggering_Claim_FC</targetReference>
+            </connector>
+            <label>Related to FC</label>
+        </rules>
+        <rules>
+            <name>Related_to_Client</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Insured_Person__r.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Triggering_Claim_Client</targetReference>
+            </connector>
+            <label>Related to Client</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>ClaimName</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+  {!$Record.RecordType.Name},
+  &quot;Ambulatory Services&quot;, &quot;שירותים אמבולטוריים&quot;,
+  &quot;Apartment&quot;, &quot;דירה&quot;,
+  &quot;Business Liability&quot;, &quot;חבות עסקית&quot;,
+  &quot;Business Property&quot;, &quot;נכס חברה&quot;,
+  &quot;Car&quot;, &quot;רכב&quot;,
+  &quot;Critical Illnesses&quot;, &quot;מחלות קשות&quot;,
+  &quot;Health&quot;, &quot;בריאות&quot;,
+  &quot;Life&quot;, &quot;חיים&quot;,
+  &quot;LTC&quot;, &quot;סיעוד&quot;,
+  &quot;Pension&quot;, &quot;תביעות פנסיה&quot;,
+  &quot;Personal&quot;, &quot;אישי&quot;,
+  &quot;Personal Accidents&quot;, &quot;תאונות אישיות&quot;,
+  &quot;Special Risks&quot;, &quot;סיכונים מיוחדים&quot;,
+{!$Record.RecordType.Name}
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ClaimNameClient</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+  {!$Record.RecordType.Name},
+  &quot;Ambulatory Services&quot;, &quot;שירותים אמבולטוריים&quot;,
+  &quot;Apartment&quot;, &quot;דירה&quot;,
+  &quot;Business Liability&quot;, &quot;חבות עסקית&quot;,
+  &quot;Business Property&quot;, &quot;נכס חברה&quot;,
+  &quot;Car&quot;, &quot;רכב&quot;,
+  &quot;Critical Illnesses&quot;, &quot;מחלות קשות&quot;,
+  &quot;Health&quot;, &quot;בריאות&quot;,
+  &quot;Life&quot;, &quot;חיים&quot;,
+  &quot;LTC&quot;, &quot;סיעוד&quot;,
+  &quot;Pension&quot;, &quot;תביעות פנסיה&quot;,
+  &quot;Personal&quot;, &quot;אישי&quot;,
+  &quot;Personal Accidents&quot;, &quot;תאונות אישיות&quot;,
+  &quot;Special Risks&quot;, &quot;סיכונים מיוחדים&quot;,
+{!$Record.RecordType.Name}
+) &amp;  &apos; - &apos; &amp; {!$Record.ProFin__Insured_Person__r.FirstName} &amp; &apos; &apos; &amp; {!$Record.ProFin__Insured_Person__r.LastName}</expression>
+    </formulas>
+    <formulas>
+        <name>ClaimNameFc</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+  {!$Record.RecordType.Name},
+  &quot;Ambulatory Services&quot;, &quot;שירותים אמבולטוריים&quot;,
+  &quot;Apartment&quot;, &quot;דירה&quot;,
+  &quot;Business Liability&quot;, &quot;חבות עסקית&quot;,
+  &quot;Business Property&quot;, &quot;נכס חברה&quot;,
+  &quot;Car&quot;, &quot;רכב&quot;,
+  &quot;Critical Illnesses&quot;, &quot;מחלות קשות&quot;,
+  &quot;Health&quot;, &quot;בריאות&quot;,
+  &quot;Life&quot;, &quot;חיים&quot;,
+  &quot;LTC&quot;, &quot;סיעוד&quot;,
+  &quot;Pension&quot;, &quot;תביעות פנסיה&quot;,
+  &quot;Personal&quot;, &quot;אישי&quot;,
+  &quot;Personal Accidents&quot;, &quot;תאונות אישיות&quot;,
+  &quot;Special Risks&quot;, &quot;סיכונים מיוחדים&quot;,
+{!$Record.RecordType.Name}
+) &amp;  &apos; - &apos; &amp; {!$Record.ProFin__Finance_Consult__r.ProFin__First_Name__c} &amp; &apos; &apos; &amp; {!$Record.ProFin__Finance_Consult__r.ProFin__Last_Name__c}</expression>
+    </formulas>
+    <interviewLabel>Claim - Update Name if Null {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Claim - Update Name if Null</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Triggering_Claim</name>
+        <label>Update Triggering Claim</label>
+        <locationX>578</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>ClaimName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Triggering_Claim_Client</name>
+        <label>Update Triggering Claim - Client</label>
+        <locationX>314</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>ClaimNameClient</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Triggering_Claim_FC</name>
+        <label>Update Triggering Claim - FC</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>ClaimNameFc</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_if_Related_to_Fc_or_client</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Claim__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

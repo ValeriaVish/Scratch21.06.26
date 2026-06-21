@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Claim_Created_by_Me</fullName>
+    <columns>NAME</columns>
+    <columns>RECORDTYPE</columns>
+    <columns>Claim_Internal_Number__c</columns>
+    <columns>Agent_Number__c</columns>
+    <columns>Carrier__c</columns>
+    <columns>Claim_Type__c</columns>
+    <columns>Handling_Agent_Contact__c</columns>
+    <columns>Insured_Person__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CREATEDBY_USER</field>
+        <operation>equals</operation>
+        <value>$USER</value>
+    </filters>
+    <label>תביעות שהוקמו על ידי</label>
+</ListView>

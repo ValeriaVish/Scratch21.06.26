@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Vacation Days Redemption</fullName>
+        <default>false</default>
+        <label>Vacation Days Redemption</label>
+    </customValue>
+    <customValue>
+        <fullName>Other</fullName>
+        <default>false</default>
+        <label>Other</label>
+    </customValue>
+    <masterLabel>Final Settlement Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

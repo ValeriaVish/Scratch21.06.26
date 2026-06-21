@@ -1,0 +1,225 @@
+<template>
+    <div class="page-wrapper">
+        <!-- Status bar -->
+        <lightning-card>
+            <div slot="title" class="card-title">
+                <lightning-icon
+                    icon-name="utility:settings"
+                    size="small"
+                ></lightning-icon>
+                <span>הגדרות הודעות</span>
+            </div>
+
+            <template lwc:if={isLoading}>
+                <div class="loading-box">
+                    <lightning-spinner
+                        alternative-text="טוען..."
+                        size="medium"
+                    ></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:if={errorMsg}>
+                <div class="alert alert-error">
+                    <lightning-icon
+                        icon-name="utility:error"
+                        variant="error"
+                        size="x-small"
+                    ></lightning-icon>
+                    <span>{errorMsg}</span>
+                </div>
+            </template>
+
+            <template lwc:if={successMsg}>
+                <div class="alert alert-success">
+                    <lightning-icon
+                        icon-name="utility:success"
+                        variant="success"
+                        size="x-small"
+                    ></lightning-icon>
+                    <span>{successMsg}</span>
+                </div>
+            </template>
+
+            <template lwc:if={settings}>
+                <!-- Credit gauge -->
+                <section class="section">
+                    <h3 class="section-title">
+                        <lightning-icon
+                            icon-name="utility:activity"
+                            size="x-small"
+                        ></lightning-icon>
+                        מצב קרדיטים
+                    </h3>
+                    <div class="credit-row">
+                        <div class="credit-numbers">
+                            <span class="credit-big"
+                                >{settings.creditsRemaining}</span
+                            >
+                            <span class="credit-sep">/</span>
+                            <span class="credit-total"
+                                >{settings.creditsTotal}</span
+                            >
+                            <span class="credit-label">קרדיטים</span>
+                        </div>
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar-bg">
+                                <div
+                                    class="progress-bar-fill"
+                                    style={creditBarStyle}
+                                ></div>
+                            </div>
+                            <span class="progress-pct">{creditPercent}%</span>
+                        </div>
+                    </div>
+
+                    <div class="status-row">
+                        <template lwc:if={settings.isBlocked}>
+                            <span class="badge badge-blocked">
+                                <lightning-icon
+                                    icon-name="utility:ban"
+                                    size="x-small"
+                                ></lightning-icon>
+                                חסום
+                            </span>
+                            <lightning-button
+                                label="בטל חסימה"
+                                variant="destructive-text"
+                                onclick={handleUnblock}
+                            ></lightning-button>
+                        </template>
+                        <template lwc:else>
+                            <span class="badge badge-active">
+                                <lightning-icon
+                                    icon-name="utility:check"
+                                    size="x-small"
+                                ></lightning-icon>
+                                פעיל
+                            </span>
+                        </template>
+                    </div>
+                </section>
+
+                <!-- Add credits -->
+                <section class="section">
+                    <h3 class="section-title">
+                        <lightning-icon
+                            icon-name="utility:add"
+                            size="x-small"
+                        ></lightning-icon>
+                        הוספת קרדיטים
+                    </h3>
+                    <div class="inline-row">
+                        <lightning-input
+                            type="number"
+                            label="כמות קרדיטים להוספה"
+                            min="1"
+                            value={creditsToAdd}
+                            onchange={handleCreditsToAddChange}
+                            class="credits-input"
+                        ></lightning-input>
+                        <lightning-button
+                            label="הוסף"
+                            variant="brand"
+                            onclick={handleAddCredits}
+                            disabled={isSaving}
+                            class="add-btn"
+                        ></lightning-button>
+                    </div>
+                </section>
+
+                <div class="divider"></div>
+
+                <!-- Twilio credentials -->
+                <section class="section">
+                    <h3 class="section-title">
+                        <lightning-icon
+                            icon-name="utility:connected_apps"
+                            size="x-small"
+                        ></lightning-icon>
+                        חיבור Twilio
+                    </h3>
+                    <div class="fields-grid">
+                        <lightning-input
+                            type="text"
+                            label="Account SID"
+                            value={form.twilioAccountSid}
+                            onchange={handleFieldChange}
+                            data-field="twilioAccountSid"
+                            placeholder="ACxxxxxxxxxxxxxxxxx"
+                        ></lightning-input>
+                        <lightning-input
+                            type="password"
+                            label="Auth Token"
+                            value={form.twilioAuthToken}
+                            onchange={handleFieldChange}
+                            data-field="twilioAuthToken"
+                            placeholder="השאר ריק כדי לא לשנות"
+                        ></lightning-input>
+                    </div>
+                </section>
+
+                <!-- Phone numbers -->
+                <section class="section">
+                    <h3 class="section-title">
+                        <lightning-icon
+                            icon-name="utility:phone_portrait"
+                            size="x-small"
+                        ></lightning-icon>
+                        מספרי שליחה
+                    </h3>
+                    <div class="fields-grid">
+                        <lightning-input
+                            type="tel"
+                            label="מספר SMS (Twilio)"
+                            value={form.smsSenderNumber}
+                            onchange={handleFieldChange}
+                            data-field="smsSenderNumber"
+                            placeholder="+972XXXXXXXXX"
+                            field-level-help="מספר הטלפון שרשום ב-Twilio לשליחת SMS"
+                        ></lightning-input>
+                        <lightning-input
+                            type="tel"
+                            label="מספר WhatsApp (Twilio)"
+                            value={form.whatsappSenderNumber}
+                            onchange={handleFieldChange}
+                            data-field="whatsappSenderNumber"
+                            placeholder="+1XXXXXXXXXX"
+                            field-level-help="המספר המאושר ב-Twilio WhatsApp Business"
+                        ></lightning-input>
+                    </div>
+                </section>
+
+                <!-- Monthly report email -->
+                <section class="section">
+                    <h3 class="section-title">
+                        <lightning-icon
+                            icon-name="utility:email"
+                            size="x-small"
+                        ></lightning-icon>
+                        דוח חודשי
+                    </h3>
+                    <lightning-input
+                        type="email"
+                        label="אימייל לקבלת דוח חודשי"
+                        value={form.adminContactEmail}
+                        onchange={handleFieldChange}
+                        data-field="adminContactEmail"
+                        placeholder="admin@example.com"
+                        field-level-help="בתחילת כל חודש יישלח דוח ניצול הודעות לכתובת זו"
+                    ></lightning-input>
+                </section>
+
+                <!-- Save button -->
+                <div class="save-row">
+                    <lightning-button
+                        label="שמור הגדרות"
+                        variant="brand"
+                        onclick={handleSave}
+                        disabled={isSaving}
+                    ></lightning-button>
+                </div>
+            </template>
+        </lightning-card>
+    </div>
+</template>

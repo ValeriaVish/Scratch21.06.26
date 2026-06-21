@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Site_Required_When_Report_Type_Attendanc</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Report_Type__c, &quot;Attendance&quot;),
+    ISBLANK(TEXT(Site__c))
+)</errorConditionFormula>
+    <errorDisplayField>Site__c</errorDisplayField>
+    <errorMessage>Site is required when Report Type is Attendance.</errorMessage>
+</ValidationRule>

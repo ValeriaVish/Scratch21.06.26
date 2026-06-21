@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Appointment_of_a_Pension_Agent2_Steps__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Appointment of a Pension Agent2 - Steps</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Send in Mislaka</fullName>
+                <default>true</default>
+                <label>Send in Mislaka</label>
+            </value>
+            <value>
+                <fullName>Verification of Fund Reflection on the Bruato Website under the Dedicated Agent Number</fullName>
+                <default>false</default>
+                <label>Verification of Fund Reflection on the Bruato Website under the Dedicated Agent Number</label>
+            </value>
+            <value>
+                <fullName>Verification with the Company that the Commission was Also Processed</fullName>
+                <default>false</default>
+                <label>Verification with the Company that the Commission was Also Processed</label>
+            </value>
+            <value>
+                <fullName>Has the Task Been Completed?</fullName>
+                <default>false</default>
+                <label>Has the Task Been Completed?</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

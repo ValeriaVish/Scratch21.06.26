@@ -1,0 +1,17 @@
+:host {
+    /* ! */
+}
+
+:host:empty {
+    display: none;
+}
+
+.slds-notify_alert {
+    font-weight: 400;
+    font-size: 1rem;
+    border-radius: 3px;
+}
+
+.slds-notify_alert .slds-notify__close {
+    top: 20px;
+}

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Event_Type__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Event Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Accidental Disability</fullName>
+                <default>false</default>
+                <label>Accidental Disability</label>
+            </value>
+            <value>
+                <fullName>Death Case</fullName>
+                <default>false</default>
+                <label>Death Case</label>
+            </value>
+            <value>
+                <fullName>Loss of Working Capacity</fullName>
+                <default>false</default>
+                <label>Loss of Working Capacity</label>
+            </value>
+            <value>
+                <fullName>Future Surgery</fullName>
+                <default>false</default>
+                <label>Future Surgery</label>
+            </value>
+            <value>
+                <fullName>Financial Compensation Surgery for Policy up to 2014</fullName>
+                <default>false</default>
+                <label>Financial Compensation Surgery for Policy up to 2014</label>
+            </value>
+            <value>
+                <fullName>Transplants</fullName>
+                <default>false</default>
+                <label>Transplants</label>
+            </value>
+            <value>
+                <fullName>Medications</fullName>
+                <default>false</default>
+                <label>Medications</label>
+            </value>
+            <value>
+                <fullName>Surgery Alternatives</fullName>
+                <default>false</default>
+                <label>Surgery Alternatives</label>
+            </value>
+            <value>
+                <fullName>Surgical Procedures Abroad</fullName>
+                <default>false</default>
+                <label>Surgical Procedures Abroad</label>
+            </value>
+            <value>
+                <fullName>Doctor Consultation Before/After Surgery</fullName>
+                <default>false</default>
+                <label>Doctor Consultation Before/After Surgery</label>
+            </value>
+            <value>
+                <fullName>Compensation – Critical Illness</fullName>
+                <default>false</default>
+                <label>Compensation – Critical Illness</label>
+            </value>
+            <value>
+                <fullName>Compensation – Cancer</fullName>
+                <default>false</default>
+                <label>Compensation – Cancer</label>
+            </value>
+            <value>
+                <fullName>Medical Expenses Due to Illness</fullName>
+                <default>false</default>
+                <label>Medical Expenses Due to Illness</label>
+            </value>
+            <value>
+                <fullName>Short Waiting Period Assistance</fullName>
+                <default>false</default>
+                <label>Short Waiting Period Assistance</label>
+            </value>
+            <value>
+                <fullName>Long Waiting Period Assistance</fullName>
+                <default>false</default>
+                <label>Long Waiting Period Assistance</label>
+            </value>
+            <value>
+                <fullName>Fund Redemption Due to Death Case</fullName>
+                <default>false</default>
+                <label>Fund Redemption Due to Death Case</label>
+            </value>
+            <value>
+                <fullName>Survivors&apos; Pension Claim</fullName>
+                <default>false</default>
+                <label>Survivors&apos; Pension Claim</label>
+            </value>
+            <value>
+                <fullName>Retirement Goal for the Client</fullName>
+                <default>false</default>
+                <label>Retirement Goal for the Client</label>
+            </value>
+            <value>
+                <fullName>Disability Pension</fullName>
+                <default>false</default>
+                <label>Disability Pension</label>
+            </value>
+            <value>
+                <fullName>Consultation with Doctor</fullName>
+                <default>false</default>
+                <label>Consultation with Doctor</label>
+            </value>
+            <value>
+                <fullName>Pregnancy Tests</fullName>
+                <default>false</default>
+                <label>Pregnancy Tests</label>
+            </value>
+            <value>
+                <fullName>Diagnostic Tests</fullName>
+                <default>false</default>
+                <label>Diagnostic Tests</label>
+            </value>
+            <value>
+                <fullName>Child Development</fullName>
+                <default>false</default>
+                <label>Child Development</label>
+            </value>
+            <value>
+                <fullName>Complementary Medicine / Physiotherapy</fullName>
+                <default>false</default>
+                <label>Complementary Medicine / Physiotherapy</label>
+            </value>
+            <value>
+                <fullName>Rapid Diagnosis</fullName>
+                <default>false</default>
+                <label>Rapid Diagnosis</label>
+            </value>
+            <value>
+                <fullName>Expense Reimbursement</fullName>
+                <default>false</default>
+                <label>Expense Reimbursement</label>
+            </value>
+            <value>
+                <fullName>Additional Service Letter</fullName>
+                <default>false</default>
+                <label>Additional Service Letter</label>
+            </value>
+            <value>
+                <fullName>Disability Due to Accident</fullName>
+                <default>false</default>
+                <label>Disability Due to Accident</label>
+            </value>
+            <value>
+                <fullName>Fractures</fullName>
+                <default>false</default>
+                <label>Fractures</label>
+            </value>
+            <value>
+                <fullName>Burns</fullName>
+                <default>false</default>
+                <label>Burns</label>
+            </value>
+            <value>
+                <fullName>Death Due to Accident</fullName>
+                <default>false</default>
+                <label>Death Due to Accident</label>
+            </value>
+            <value>
+                <fullName>Compensation for Hospitalization</fullName>
+                <default>false</default>
+                <label>Compensation for Hospitalization</label>
+            </value>
+            <value>
+                <fullName>Weekly Compensation Due to Accident</fullName>
+                <default>false</default>
+                <label>Weekly Compensation Due to Accident</label>
+            </value>
+            <value>
+                <fullName>Service Letters in the Policy</fullName>
+                <default>false</default>
+                <label>Service Letters in the Policy</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact_2__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <label>Contact 2</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Mortgages Submission to the Bank (Contact 2)</relationshipLabel>
+    <relationshipName>Mortgages_Submission_to_the_Bank1</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

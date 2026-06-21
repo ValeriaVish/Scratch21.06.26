@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_building_insurance_req_Validation</fullName>
+    <active>true</active>
+    <description>If life insurance is required then it is mandatory to fill in why not structure insurance required</description>
+    <errorConditionFormula>ISPICKVAL( Are_mortgage_insurances_required__c, &quot;Life insurance required only&quot; ) &amp;&amp; ISPICKVAL( Why_Not_Structure_Insurance_Required__c,&quot;&quot;  )</errorConditionFormula>
+    <errorDisplayField>Why_Not_Structure_Insurance_Required__c</errorDisplayField>
+    <errorMessage>If life insurance is required then it is mandatory to fill in why not structure insurance required</errorMessage>
+</ValidationRule>

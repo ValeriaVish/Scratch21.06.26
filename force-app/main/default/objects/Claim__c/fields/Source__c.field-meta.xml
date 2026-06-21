@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Source</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Har Habitoh</fullName>
+                <default>false</default>
+                <label>Har Habitoh</label>
+            </value>
+            <value>
+                <fullName>Mislaka</fullName>
+                <default>false</default>
+                <label>Mislaka</label>
+            </value>
+            <value>
+                <fullName>Insurance Company</fullName>
+                <default>false</default>
+                <label>Insurance Company</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

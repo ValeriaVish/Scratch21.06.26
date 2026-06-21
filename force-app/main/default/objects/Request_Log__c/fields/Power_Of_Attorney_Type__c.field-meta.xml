@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Power_Of_Attorney_Type__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Power Of Attorney Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1</fullName>
+                <default>false</default>
+                <label>Power of attorney from the candidate for insurance - all companies</label>
+            </value>
+            <value>
+                <fullName>2</fullName>
+                <default>false</default>
+                <label>Appendix B - Power of attorney from the insurance candidate</label>
+            </value>
+            <value>
+                <fullName>3</fullName>
+                <default>false</default>
+                <label>Appendix A - One-time authorization for an agent (Mislaka)</label>
+            </value>
+            <value>
+                <fullName>4</fullName>
+                <default>false</default>
+                <label>Appendix E - Individual use authorization on the Har Habituh website - main candidate</label>
+            </value>
+            <value>
+                <fullName>5</fullName>
+                <default>false</default>
+                <label>Envelope</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

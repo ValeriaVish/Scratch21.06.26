@@ -1,0 +1,25 @@
+<template>
+    <lightning-modal-header label={modalData.title}></lightning-modal-header>
+    <lightning-modal-body>
+        <div class="confirm-text">
+            <lightning-formatted-rich-text value={modalData.text}>
+            </lightning-formatted-rich-text>
+        </div>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <button
+            class="slds-button slds-button_outline-brand"
+            onclick={declineClickHandler}
+            data-btn-decline
+        >
+            {modalData.declineLabel}
+        </button>
+        <button
+            class="slds-button slds-button_brand"
+            onclick={acceptClickHandler}
+            data-btn-accept
+        >
+            {modalData.acceptLabel}
+        </button>
+    </lightning-modal-footer>
+</template>

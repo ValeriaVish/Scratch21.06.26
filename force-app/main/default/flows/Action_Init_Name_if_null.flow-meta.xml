@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_if_There_is_Related_records</name>
+        <label>Check if There is Related records</label>
+        <locationX>314</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Update_Name_Without_Related_Record</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Insured_Person</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Insured_Person__r.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Name_By_Insured_Person</targetReference>
+            </connector>
+            <label>Insured Person</label>
+        </rules>
+        <rules>
+            <name>Finance_Consult</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Finance_Consult__r.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Name_By_Finance_Consult</targetReference>
+            </connector>
+            <label>Finance Consult</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>Action_Name_By_Finance_Consult</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+    {!$Record.RecordType.Name},
+    &quot;Appointment of a Specific Private Agent&quot;, &quot;מינוי סוכן פרט ספציפי&quot;,
+    &quot;Appointment of a Private Agent for All Policies in the Company&quot;, &quot;מינוי סוכן פרט על כל הפוליסות בחברה&quot;,
+    &quot;Appointment of a Pension Agent in 2&quot;, &quot;מינוי סוכן פנסיוני ב2&quot;,
+&quot;General&quot; , &quot;כללי&quot;,
+
+    &quot;Appointment of a Pension Agent in 1&quot;, &quot;מינוי סוכן פנסיוני ב1&quot;,
+    &quot;Redemption&quot;, &quot;פדיון&quot;,
+    &quot;Cancellation&quot;, &quot;ביטול&quot;,
+    &quot;Reversal of Cancellation&quot;, &quot;חרטה מביטול&quot;,
+    &quot;Ownership Transfer&quot;, &quot;קבלת בעלות&quot;,
+    &quot;Track Change&quot;, &quot;שינוי מסלול&quot;,
+    &quot;Deposit Allocation&quot;, &quot;שיוך הפקדה&quot;,
+    &quot;Employee Pension Issuance with Transfer&quot;, &quot;הפקה פנסיה שכיר עם ניוד&quot;,
+    &quot;New Employee Pension Issuance&quot;, &quot;הפקה פנסיה שכיר חדש&quot;,
+    &quot;Active Employee Provident Fund Issuance with Transfer&quot;, &quot;הפקה השתלמות שכיר פעיל עם ניוד&quot;,
+    &quot;New Employee Provident Fund Issuance&quot;, &quot;הפקה השתלמות שכיר חדש&quot;,
+    &quot;Active Employee Gemel Fund Issuance with Transfer&quot;, &quot;הפקה גמל שכיר פעיל עם ניוד&quot;,
+    &quot;New Employee Gemel Fund Issuance&quot;, &quot;הפקה גמל שכיר חדש&quot;,
+    &quot;Inactive Employee Gemel Fund Issuance with Transfer&quot;, &quot;הפקה גמל שכיר לא פעיל עם ניוד&quot;,
+    &quot;Inactive Employee Provident Fund Issuance with Transfer&quot;, &quot;הפקה השתלמות שכיר לא פעיל עם ניוד&quot;,
+    &quot;New Health Insurance Issuance&quot;, &quot;הפקה בריאות חדשה&quot;,
+    &quot;New Health Insurance Issuance + Cancellation of Old Policy&quot;, &quot;הפקה בריאות + ביטול מוצר ישן&quot;,
+    &quot;New Risk Insurance Issuance&quot;, &quot;הפקה ריסק חדש&quot;,
+    &quot;New Risk Insurance Issuance + Cancellation of Old Policy&quot;, &quot;הפקה ריסק + ביטול מוצר ישן&quot;,
+    &quot;Insurance Umbrella Issuance&quot;, &quot;הפקה מטריה ביטוחית&quot;,
+    &quot;SA - Disability Insurance Issuance&quot;, &quot;הפקה אכ\&quot;ע - SA&quot;,
+    &quot;Disability Insurance Issuance - SA Under Employer&quot;, &quot;הפקה אכ\&quot;ע - SA תחת מעסיק&quot;,
+    &quot;Financial Savings Issuance - One-Time Deposit&quot;, &quot;הפקה חיסכון פיננסי הפקדה ח\&quot;פ&quot;,
+    &quot;Financial Savings Issuance - Standing Order Deposit&quot;, &quot;הפקה חיסכון פיננסי הפקדה הו\&quot;ק&quot;,
+    &quot;Financial Savings Issuance - One-Time Deposit + Standing Order Deposit&quot;, &quot;הפקה חיסכון פיננסי הפקדה ח\&quot;פ + הו\&quot;ק&quot;,
+    &quot;Independent Pension Issuance with Transfer&quot;, &quot;הפקה פנסיה עצמאי עם ניוד&quot;,
+    &quot;New Independent Pension Issuance&quot;, &quot;הפקה פנסיה עצמאי חדש&quot;,
+    &quot;Independent Provident Fund Issuance with Transfer and Standing Order Deposit&quot;, &quot;הפקה השתלמות עצמאי עם ניוד והפקדה בהוק&quot;,
+    &quot;Independent Provident Fund Issuance with Transfer and One-Time Deposit&quot;, &quot;הפקה השתלמות עצמאי עם ניוד והפקדה ח\&quot;פ&quot;,
+    &quot;New Independent Provident Fund Issuance&quot;, &quot;הפקה השתלמות עצמאי חדש&quot;,
+    &quot;Issuance for Inactive Independent with Transfer / Fund Consolidation&quot;, &quot;הפקה עצמאי לא פעיל עם ניוד / איחוד קופות&quot;,
+    &quot;Investment Provident Fund Issuance with Transfer and One-Time Deposit&quot;, &quot;הפקה גמל להשקעה עם ניוד והפקדה ח\&quot;פ&quot;,
+    &quot;Investment Provident Fund Issuance with Transfer and Standing Order Deposit&quot;, &quot;הפקה גמל להשקעה עם ניוד והפקדה בהוק&quot;,
+    &quot;New Independent Investment Provident Fund Issuance&quot;, &quot;הפקה גמל להשקעה עצמאי חדש&quot;,
+    &quot;Claim&quot;, &quot;תביעה&quot;,
+    &quot;Suspension of Self-Employed Deposits&quot;, &quot;עצירת הפקדות עצמאי&quot;,
+    &quot;Deposit Amount Change&quot;, &quot;שינוי סכום הפקדה&quot;,
+    {!$Record.RecordType.Name}
+)
+&amp; &quot; - &quot; &amp; {!$Record.ProFin__Finance_Consult__r.ProFin__First_Name__c} &amp; &quot; &quot; &amp; {!$Record.ProFin__Finance_Consult__r.ProFin__Last_Name__c}</expression>
+    </formulas>
+    <formulas>
+        <name>Action_Name_By_Insured_Person</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+    {!$Record.RecordType.Name},
+&quot;General&quot; , &quot;כללי&quot;,
+    &quot;Appointment of a Specific Private Agent&quot;, &quot;מינוי סוכן פרט ספציפי&quot;,
+    &quot;Appointment of a Private Agent for All Policies in the Company&quot;, &quot;מינוי סוכן פרט על כל הפוליסות בחברה&quot;,
+    &quot;Appointment of a Pension Agent in 2&quot;, &quot;מינוי סוכן פנסיוני ב2&quot;,
+    &quot;Appointment of a Pension Agent in 1&quot;, &quot;מינוי סוכן פנסיוני ב1&quot;,
+    &quot;Redemption&quot;, &quot;פדיון&quot;,
+    &quot;Cancellation&quot;, &quot;ביטול&quot;,
+    &quot;Reversal of Cancellation&quot;, &quot;חרטה מביטול&quot;,
+    &quot;Ownership Transfer&quot;, &quot;קבלת בעלות&quot;,
+    &quot;Track Change&quot;, &quot;שינוי מסלול&quot;,
+    &quot;Deposit Allocation&quot;, &quot;שיוך הפקדה&quot;,
+    &quot;Employee Pension Issuance with Transfer&quot;, &quot;הפקה פנסיה שכיר עם ניוד&quot;,
+    &quot;New Employee Pension Issuance&quot;, &quot;הפקה פנסיה שכיר חדש&quot;,
+    &quot;Active Employee Provident Fund Issuance with Transfer&quot;, &quot;הפקה השתלמות שכיר פעיל עם ניוד&quot;,
+    &quot;New Employee Provident Fund Issuance&quot;, &quot;הפקה השתלמות שכיר חדש&quot;,
+    &quot;Active Employee Gemel Fund Issuance with Transfer&quot;, &quot;הפקה גמל שכיר פעיל עם ניוד&quot;,
+    &quot;New Employee Gemel Fund Issuance&quot;, &quot;הפקה גמל שכיר חדש&quot;,
+    &quot;Inactive Employee Gemel Fund Issuance with Transfer&quot;, &quot;הפקה גמל שכיר לא פעיל עם ניוד&quot;,
+    &quot;Inactive Employee Provident Fund Issuance with Transfer&quot;, &quot;הפקה השתלמות שכיר לא פעיל עם ניוד&quot;,
+    &quot;New Health Insurance Issuance&quot;, &quot;הפקה בריאות חדשה&quot;,
+    &quot;New Health Insurance Issuance + Cancellation of Old Policy&quot;, &quot;הפקה בריאות + ביטול מוצר ישן&quot;,
+    &quot;New Risk Insurance Issuance&quot;, &quot;הפקה ריסק חדש&quot;,
+    &quot;New Risk Insurance Issuance + Cancellation of Old Policy&quot;, &quot;הפקה ריסק + ביטול מוצר ישן&quot;,
+    &quot;Insurance Umbrella Issuance&quot;, &quot;הפקה מטריה ביטוחית&quot;,
+    &quot;SA - Disability Insurance Issuance&quot;, &quot;הפקה אכ\&quot;ע - SA&quot;,
+    &quot;Disability Insurance Issuance - SA Under Employer&quot;, &quot;הפקה אכ\&quot;ע - SA תחת מעסיק&quot;,
+    &quot;Financial Savings Issuance - One-Time Deposit&quot;, &quot;הפקה חיסכון פיננסי הפקדה ח\&quot;פ&quot;,
+    &quot;Financial Savings Issuance - Standing Order Deposit&quot;, &quot;הפקה חיסכון פיננסי הפקדה הו\&quot;ק&quot;,
+    &quot;Financial Savings Issuance - One-Time Deposit + Standing Order Deposit&quot;, &quot;הפקה חיסכון פיננסי הפקדה ח\&quot;פ + הו\&quot;ק&quot;,
+    &quot;Independent Pension Issuance with Transfer&quot;, &quot;הפקה פנסיה עצמאי עם ניוד&quot;,
+    &quot;New Independent Pension Issuance&quot;, &quot;הפקה פנסיה עצמאי חדש&quot;,
+    &quot;Independent Provident Fund Issuance with Transfer and Standing Order Deposit&quot;, &quot;הפקה השתלמות עצמאי עם ניוד והפקדה בהוק&quot;,
+    &quot;Independent Provident Fund Issuance with Transfer and One-Time Deposit&quot;, &quot;הפקה השתלמות עצמאי עם ניוד והפקדה ח\&quot;פ&quot;,
+    &quot;New Independent Provident Fund Issuance&quot;, &quot;הפקה השתלמות עצמאי חדש&quot;,
+    &quot;Issuance for Inactive Independent with Transfer / Fund Consolidation&quot;, &quot;הפקה עצמאי לא פעיל עם ניוד / איחוד קופות&quot;,
+    &quot;Investment Provident Fund Issuance with Transfer and One-Time Deposit&quot;, &quot;הפקה גמל להשקעה עם ניוד והפקדה ח\&quot;פ&quot;,
+    &quot;Investment Provident Fund Issuance with Transfer and Standing Order Deposit&quot;, &quot;הפקה גמל להשקעה עם ניוד והפקדה בהוק&quot;,
+    &quot;New Independent Investment Provident Fund Issuance&quot;, &quot;הפקה גמל להשקעה עצמאי חדש&quot;,
+    &quot;Claim&quot;, &quot;תביעה&quot;,
+    &quot;Suspension of Self-Employed Deposits&quot;, &quot;עצירת הפקדות עצמאי&quot;,
+    &quot;Deposit Amount Change&quot;, &quot;שינוי סכום הפקדה&quot;,
+    {!$Record.RecordType.Name}
+)
+&amp; &quot; - &quot; &amp; {!$Record.ProFin__Insured_Person__r.FirstName} &amp; &quot; &quot; &amp; {!$Record.ProFin__Insured_Person__r.LastName}</expression>
+    </formulas>
+    <formulas>
+        <name>Action_Name_Without_Related_Record</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+    {!$Record.RecordType.Name},
+&quot;General&quot; , &quot;כללי&quot;,
+    &quot;Appointment of a Specific Private Agent&quot;, &quot;מינוי סוכן פרט ספציפי&quot;,
+    &quot;Appointment of a Private Agent for All Policies in the Company&quot;, &quot;מינוי סוכן פרט על כל הפוליסות בחברה&quot;,
+    &quot;Appointment of a Pension Agent in 2&quot;, &quot;מינוי סוכן פנסיוני ב2&quot;,
+    &quot;Appointment of a Pension Agent in 1&quot;, &quot;מינוי סוכן פנסיוני ב1&quot;,
+    &quot;Redemption&quot;, &quot;פדיון&quot;,
+    &quot;Cancellation&quot;, &quot;ביטול&quot;,
+    &quot;Reversal of Cancellation&quot;, &quot;חרטה מביטול&quot;,
+    &quot;Ownership Transfer&quot;, &quot;קבלת בעלות&quot;,
+    &quot;Track Change&quot;, &quot;שינוי מסלול&quot;,
+    &quot;Deposit Allocation&quot;, &quot;שיוך הפקדה&quot;,
+    &quot;Employee Pension Issuance with Transfer&quot;, &quot;הפקה פנסיה שכיר עם ניוד&quot;,
+    &quot;New Employee Pension Issuance&quot;, &quot;הפקה פנסיה שכיר חדש&quot;,
+    &quot;Active Employee Provident Fund Issuance with Transfer&quot;, &quot;הפקה השתלמות שכיר פעיל עם ניוד&quot;,
+    &quot;New Employee Provident Fund Issuance&quot;, &quot;הפקה השתלמות שכיר חדש&quot;,
+    &quot;Active Employee Gemel Fund Issuance with Transfer&quot;, &quot;הפקה גמל שכיר פעיל עם ניוד&quot;,
+    &quot;New Employee Gemel Fund Issuance&quot;, &quot;הפקה גמל שכיר חדש&quot;,
+    &quot;Inactive Employee Gemel Fund Issuance with Transfer&quot;, &quot;הפקה גמל שכיר לא פעיל עם ניוד&quot;,
+    &quot;Inactive Employee Provident Fund Issuance with Transfer&quot;, &quot;הפקה השתלמות שכיר לא פעיל עם ניוד&quot;,
+    &quot;New Health Insurance Issuance&quot;, &quot;הפקה בריאות חדשה&quot;,
+    &quot;New Health Insurance Issuance + Cancellation of Old Policy&quot;, &quot;הפקה בריאות + ביטול מוצר ישן&quot;,
+    &quot;New Risk Insurance Issuance&quot;, &quot;הפקה ריסק חדש&quot;,
+    &quot;New Risk Insurance Issuance + Cancellation of Old Policy&quot;, &quot;הפקה ריסק + ביטול מוצר ישן&quot;,
+    &quot;Insurance Umbrella Issuance&quot;, &quot;הפקה מטריה ביטוחית&quot;,
+    &quot;SA - Disability Insurance Issuance&quot;, &quot;הפקה אכ\&quot;ע - SA&quot;,
+    &quot;Disability Insurance Issuance - SA Under Employer&quot;, &quot;הפקה אכ\&quot;ע - SA תחת מעסיק&quot;,
+    &quot;Financial Savings Issuance - One-Time Deposit&quot;, &quot;הפקה חיסכון פיננסי הפקדה ח\&quot;פ&quot;,
+    &quot;Financial Savings Issuance - Standing Order Deposit&quot;, &quot;הפקה חיסכון פיננסי הפקדה הו\&quot;ק&quot;,
+    &quot;Financial Savings Issuance - One-Time Deposit + Standing Order Deposit&quot;, &quot;הפקה חיסכון פיננסי הפקדה ח\&quot;פ + הו\&quot;ק&quot;,
+    &quot;Independent Pension Issuance with Transfer&quot;, &quot;הפקה פנסיה עצמאי עם ניוד&quot;,
+    &quot;New Independent Pension Issuance&quot;, &quot;הפקה פנסיה עצמאי חדש&quot;,
+    &quot;Independent Provident Fund Issuance with Transfer and Standing Order Deposit&quot;, &quot;הפקה השתלמות עצמאי עם ניוד והפקדה בהוק&quot;,
+    &quot;Independent Provident Fund Issuance with Transfer and One-Time Deposit&quot;, &quot;הפקה השתלמות עצמאי עם ניוד והפקדה ח\&quot;פ&quot;,
+    &quot;New Independent Provident Fund Issuance&quot;, &quot;הפקה השתלמות עצמאי חדש&quot;,
+    &quot;Issuance for Inactive Independent with Transfer / Fund Consolidation&quot;, &quot;הפקה עצמאי לא פעיל עם ניוד / איחוד קופות&quot;,
+    &quot;Investment Provident Fund Issuance with Transfer and One-Time Deposit&quot;, &quot;הפקה גמל להשקעה עם ניוד והפקדה ח\&quot;פ&quot;,
+    &quot;Investment Provident Fund Issuance with Transfer and Standing Order Deposit&quot;, &quot;הפקה גמל להשקעה עם ניוד והפקדה בהוק&quot;,
+    &quot;New Independent Investment Provident Fund Issuance&quot;, &quot;הפקה גמל להשקעה עצמאי חדש&quot;,
+    &quot;Claim&quot;, &quot;תביעה&quot;,
+    &quot;Suspension of Self-Employed Deposits&quot;, &quot;עצירת הפקדות עצמאי&quot;,
+    &quot;Deposit Amount Change&quot;, &quot;שינוי סכום הפקדה&quot;,
+    {!$Record.RecordType.Name}
+)</expression>
+    </formulas>
+    <interviewLabel>Action - Init Name if null {!$Flow.CurrentDateTime}</interviewLabel>
+    <isTemplate>true</isTemplate>
+    <label>Action - Init Name if null</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Name_By_Finance_Consult</name>
+        <label>Update Name By Finance Consult</label>
+        <locationX>314</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>Action_Name_By_Finance_Consult</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Name_By_Insured_Person</name>
+        <label>Update Name By Insured Person</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>Action_Name_By_Insured_Person</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Name_Without_Related_Record</name>
+        <label>Update Name Without Related Record</label>
+        <locationX>578</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>Action_Name_Without_Related_Record</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_if_There_is_Related_records</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Action__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

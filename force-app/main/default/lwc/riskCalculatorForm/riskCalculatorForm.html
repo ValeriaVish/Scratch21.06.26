@@ -1,0 +1,231 @@
+<template>
+    <div class="slds-card risk-calculator-form">
+        <!-- Form Sections -->
+        <template for:each={sections} for:item="section">
+            <div
+                key={section.id}
+                class="slds-card__body slds-card__body_inner slds-m-bottom_medium"
+            >
+                <h3 class="slds-text-heading_small slds-m-bottom_small">
+                    {section.label}
+                </h3>
+
+                <div class="slds-grid slds-wrap slds-gutters_small">
+                    <template for:each={section.fields} for:item="field">
+                        <div key={field.key} class={field.colClass}>
+                            <div
+                                class={field.wrapperClass}
+                                data-field-key={field.key}
+                            >
+                                <!-- Producer Combobox -->
+                                <template lwc:if={field.isProducerID}>
+                                    <lightning-combobox
+                                        name="ProducerID"
+                                        label={field.label}
+                                        value={field.value}
+                                        options={carriersOptions}
+                                        required={field.required}
+                                        onchange={handleInputChange}
+                                    ></lightning-combobox>
+                                </template>
+
+                                <!-- Risk Type Combobox (depends on Producer) -->
+                                <template lwc:elseif={field.isRiskType}>
+                                    <lightning-combobox
+                                        name="RiskType"
+                                        label={field.label}
+                                        value={field.value}
+                                        options={filteredRiskTypes}
+                                        required={field.required}
+                                        onchange={handleInputChange}
+                                        disabled={isRiskTypeDisabled}
+                                    ></lightning-combobox>
+                                </template>
+
+                                <!-- Gender Combobox -->
+                                <template lwc:elseif={field.isGender}>
+                                    <lightning-combobox
+                                        name="Gender"
+                                        label={field.label}
+                                        value={field.value}
+                                        options={genderOptions}
+                                        required={field.required}
+                                        onchange={handleInputChange}
+                                    ></lightning-combobox>
+                                </template>
+
+                                <!-- Marital Status Combobox -->
+                                <template lwc:elseif={field.isFamilyState}>
+                                    <lightning-combobox
+                                        name="FamilyState"
+                                        label={field.label}
+                                        value={field.value}
+                                        options={maritalStatusOptions}
+                                        required={field.required}
+                                        onchange={handleInputChange}
+                                    ></lightning-combobox>
+                                </template>
+
+                                <!-- Profession Search Component -->
+                                <template lwc:elseif={field.isProfessionSearch}>
+                                    <c-profession-search
+                                        producer-id={selectedProducer}
+                                        is-hebrew={isHebrewUI}
+                                        required={field.required}
+                                        label={field.label}
+                                        onprofessionselected={handleProfessionSelected}
+                                    ></c-profession-search>
+                                </template>
+
+                                <!-- Date Input -->
+                                <template lwc:elseif={field.isDate}>
+                                    <lightning-input
+                                        type="date"
+                                        name={field.key}
+                                        label={field.label}
+                                        value={field.value}
+                                        required={field.required}
+                                        onchange={handleInputChange}
+                                    ></lightning-input>
+                                </template>
+
+                                <!-- Number Input -->
+                                <template lwc:elseif={field.isNumber}>
+                                    <lightning-input
+                                        type="number"
+                                        name={field.key}
+                                        label={field.label}
+                                        value={field.value}
+                                        required={field.required}
+                                        max={field.max}
+                                        onchange={handleInputChange}
+                                    ></lightning-input>
+                                </template>
+
+                                <!-- Checkbox -->
+                                <template lwc:elseif={field.isCheckbox}>
+                                    <lightning-input
+                                        type="checkbox"
+                                        name={field.key}
+                                        label={field.label}
+                                        checked={field.value}
+                                        onchange={handleInputChange}
+                                    ></lightning-input>
+                                </template>
+
+                                <!-- Text Input (fallback) -->
+                                <template lwc:else>
+                                    <lightning-input
+                                        type="text"
+                                        name={field.key}
+                                        label={field.label}
+                                        value={field.value}
+                                        required={field.required}
+                                        onchange={handleInputChange}
+                                    ></lightning-input>
+                                </template>
+                                <c-prat-calculator-field-change-indicator
+                                    is-changed={field.isChanged}
+                                    original-value={field.originalDisplayValue}
+                                    field-key={field.key}
+                                    is-rtl={isHebrewUI}
+                                    onrevert={handleRevertField}
+                                ></c-prat-calculator-field-change-indicator>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- Discounts Section -->
+        <div class="slds-card__body slds-card__body_inner slds-m-bottom_medium">
+            <div class="discounts-header">
+                <h3 class="slds-text-heading_small slds-m-bottom_small">
+                    {discountLabels.title}
+                </h3>
+                <c-prat-calculator-field-change-indicator
+                    is-changed={discountsChanged}
+                    original-value={discountsOriginalSummary}
+                    field-key="Discounts"
+                    is-rtl={isHebrewUI}
+                    onrevert={handleRevertDiscounts}
+                ></c-prat-calculator-field-change-indicator>
+            </div>
+
+            <template lwc:if={discountsWithKeys.length}>
+                <template
+                    for:each={discountsWithKeys}
+                    for:item="discount"
+                    for:index="index"
+                >
+                    <div
+                        key={discount.key}
+                        class="slds-box slds-m-bottom_x-small"
+                    >
+                        <div class="slds-grid slds-wrap slds-gutters_small">
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3"
+                            >
+                                <lightning-input
+                                    type="number"
+                                    label={discountLabels.percentage}
+                                    value={discount.DiscountPercentage}
+                                    data-index={index}
+                                    data-field="DiscountPercentage"
+                                    onchange={handleDiscountChange}
+                                    step="0.1"
+                                    min="0"
+                                    max="100"
+                                ></lightning-input>
+                            </div>
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3"
+                            >
+                                <lightning-input
+                                    type="number"
+                                    label={discountLabels.fromYear}
+                                    value={discount.FromYear}
+                                    data-index={index}
+                                    data-field="FromYear"
+                                    onchange={handleDiscountChange}
+                                    min="0"
+                                ></lightning-input>
+                            </div>
+                            <div
+                                class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3"
+                            >
+                                <lightning-input
+                                    type="number"
+                                    label={discountLabels.toYear}
+                                    value={discount.ToYear}
+                                    data-index={index}
+                                    data-field="ToYear"
+                                    onchange={handleDiscountChange}
+                                    min="0"
+                                ></lightning-input>
+                            </div>
+                        </div>
+                        <div class="slds-m-top_x-small">
+                            <lightning-button
+                                label={discountLabels.remove}
+                                variant="destructive-text"
+                                icon-name="utility:delete"
+                                data-index={index}
+                                onclick={removeDiscount}
+                            ></lightning-button>
+                        </div>
+                    </div>
+                </template>
+            </template>
+
+            <lightning-button
+                label={discountLabels.add}
+                variant="brand"
+                icon-name="utility:add"
+                onclick={addDiscount}
+                class="slds-m-top_small"
+            ></lightning-button>
+        </div>
+    </div>
+</template>

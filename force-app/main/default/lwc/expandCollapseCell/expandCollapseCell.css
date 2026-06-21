@@ -1,0 +1,183 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   expandCollapseCell — unified expand/collapse cell styles
+   Every item (recommendation or insight) renders as the same chip element.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Empty placeholder ─────────────────────────────────────────────────────
+   font-size/color/alignment come from slds-text-body_small,
+   slds-text-color_weak, slds-text-align_center.                            */
+.ecc-empty {
+    font-style: italic;
+    display: block;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Chip — shared by single-item, master "N insights" toggle, and each
+   individual insight inside the expanded panel.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.ecc-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px 2px 6px;
+    border-radius: 9999px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid #bfdbfe;
+    background: #eff6ff;
+    color: #1d4ed8;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+    white-space: nowrap;
+    max-width: 220px;
+    min-width: 0;
+}
+
+.ecc-chip:hover,
+.ecc-chip--open {
+    background: #dbeafe;
+    border-color: #93c5fd;
+}
+
+.ecc-chip-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-height: 1.5em;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* When the label contains stacked prefix+body, allow wrapping — height driven by ecc-item-body */
+.ecc-chip-label:has(.ecc-item-prefix) {
+    white-space: normal;
+    overflow: visible;
+    max-height: none;
+    transition: none;
+}
+
+.ecc-chip--single {
+    align-items: flex-start;
+    white-space: normal;
+    border-radius: 12px;
+}
+
+.ecc-chip--open.ecc-chip--single {
+    max-width: 220px;
+}
+
+/* Panel item chips always show stacked content — pill shape becomes rounded rect */
+.ecc-panel .ecc-chip {
+    white-space: normal;
+    align-items: flex-start;
+    border-radius: 12px;
+    text-align: start;
+}
+
+.ecc-chip-label--expanded {
+    max-height: 20em;
+    white-space: pre-wrap;
+    text-overflow: clip;
+    word-break: break-word;
+    overflow: visible;
+}
+
+.ecc-chip-label--collapsing {
+    max-height: 1.5em;
+    animation: ecc-hold-wrap 0.35s step-end;
+}
+
+/* Chevron on chip — points down (closed) or up (open) */
+.ecc-chip-chevron {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-right: 1.5px solid #2563eb;
+    border-bottom: 1.5px solid #2563eb;
+    transform: rotate(45deg) translateY(-1px);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+    align-self: center;
+}
+
+.ecc-chip--open .ecc-chip-chevron {
+    transform: rotate(-135deg) translateY(-1px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Expanded panel — stacked insight blocks
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Panel wrapper — always in the DOM; animates open/close via max-height.
+   Closed: max-height:0 + overflow:hidden hides content without removing it.
+   Open:   max-height grows to a large cap, revealing content smoothly.     */
+.ecc-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 220px;
+    max-height: 0;
+    overflow: hidden;
+    margin-top: 0;
+    transition:
+        max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        margin-top 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ecc-panel--open {
+    max-height: 60em;
+    margin-top: 6px;
+    overflow: visible;
+}
+
+/* Gap between stacked insight chips */
+.ecc-panel > * + * {
+    margin-top: 5px;
+}
+
+/* Label prefix always visible, on its own line */
+.ecc-item-prefix {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 1px;
+}
+
+.ecc-item-prefix::after {
+    content: ':';
+}
+
+/* Body text always visible, truncated when collapsed */
+.ecc-item-body {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-height: 1.5em;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* After expand→collapse, hold pre-wrap for the animation duration so
+   multi-line text folds smoothly before nowrap+ellipsis takes over.   */
+.ecc-item-body--collapsing {
+    max-height: 1.5em;
+    animation: ecc-hold-wrap 0.35s step-end;
+}
+
+@keyframes ecc-hold-wrap {
+    from {
+        white-space: pre-wrap;
+    }
+    to {
+        white-space: pre-wrap;
+    }
+}
+
+.ecc-chip-label--expanded .ecc-item-body {
+    max-height: 20em;
+    white-space: pre-wrap;
+    text-overflow: clip;
+    word-break: break-word;
+    overflow: visible;
+}

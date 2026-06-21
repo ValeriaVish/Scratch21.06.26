@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reject_Handled_Comment_Required_For_Clai</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Sub_Status__c, &quot;In the Handling of the Claims Department&quot;),
+    ISBLANK(Reject_Handled_Comment__c)
+)</errorConditionFormula>
+    <errorDisplayField>Reject_Handled_Comment__c</errorDisplayField>
+    <errorMessage>Reject Handled Comment is required when Sub Status is In the Handling of the Claims Department.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,16 @@
+<template>
+    <template lwc:if={isChanged}>
+        <div class={revertRowClass}>
+            <lightning-button-icon
+                icon-name="utility:undo"
+                alternative-text="Revert"
+                size="small"
+                variant="bare"
+                class="revert-btn"
+                title="Revert to original"
+                onclick={handleRevert}
+            ></lightning-button-icon>
+            <span class="original-value">{originalValue}</span>
+        </div>
+    </template>
+</template>

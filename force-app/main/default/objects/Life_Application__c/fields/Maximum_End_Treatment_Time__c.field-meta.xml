@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Maximum_End_Treatment_Time__c</fullName>
+    <deprecated>false</deprecated>
+    <formula>IF(OR(TEXT(Status__c) = &quot;New&quot;, TEXT(Status__c) = &quot;In Progress&quot;),
+ CASE ( RecordType.DeveloperName,
+    &quot;Indvidual_Education_Fund_Application&quot;, DATEVALUE(CreatedDate) + 90,
+    &quot;Provident_Fund_Application&quot;, DATEVALUE(CreatedDate) + 90,
+    &quot;Individual_Executive_Insurance_Application&quot;, DATEVALUE(CreatedDate) + 90,
+    &quot;Individual_Pension_Application&quot;, DATEVALUE(CreatedDate) + 90,
+    &quot;Health_365_Application&quot;, DATEVALUE(CreatedDate) + 7,
+    &quot;Mortgage_Risk_Application&quot;, DATEVALUE(CreatedDate) + 30,
+    &quot;Individual_Disability_Application&quot;, DATEVALUE(CreatedDate) + 30,
+    &quot;Savings_Plan&quot;, DATEVALUE(CreatedDate) + 30,
+    &quot;Investment_Fund_Application&quot;, DATEVALUE(CreatedDate) + 90,
+    &quot;Funds_Unification&quot;, DATEVALUE(CreatedDate) + 90,
+    &quot;Insurance_Umbrella&quot;, DATEVALUE(CreatedDate) + 30,
+    &quot;Individual_Health_Application&quot;, DATEVALUE(CreatedDate) + 30,
+    &quot;Individual_Life_Application&quot;, DATEVALUE(CreatedDate) + 30,
+    &quot;Individual_STD_Application&quot;, DATEVALUE(CreatedDate) + 30,
+    &quot;Individual_Serious_Illness_Plan&quot;, DATEVALUE(CreatedDate) + 30,
+    &quot;Collective_Risk_Application&quot;, DATEVALUE(CreatedDate) + 30,
+    &quot;Individual_Serious_Illness_Plan&quot;, DATEVALUE(CreatedDate) + 30,
+    NULL),
+ DATEVALUE(CreatedDate) + 30)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Maximum End Treatment Time</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

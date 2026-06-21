@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Create Related Family Member Record Button</masterLabel>
+    <description
+    >This component is a button that create Related Family Member Record</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightningCommunity__Page</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property
+                label="Object name"
+                name="objectName"
+                type="String"
+                required="true"
+                datasource="Contact,Finance Consult"
+                default="Finance Consult"
+            />   
+            <objects>
+                <object>Contact</object>
+                <object>Finance_Consult__c</object>
+          </objects>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

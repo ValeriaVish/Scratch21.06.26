@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <formulas>
+        <name>AppName</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  ISPICKVAL({!$Record.ProFin__Operation_Action_Type__c}, &quot;Renewal&quot;) || 
+  ISPICKVAL({!$Record.ProFin__Operation_Action_Type__c}, &quot;מינוי סוכן&quot;),
+  
+  /* --- Renewal / מינוי סוכן branch --- */
+  &quot;מינוי סוכן - &quot; &amp; 
+  CASE(
+    {!$Record.RecordType.Name},
+    &quot;Business&quot;, &quot;עסק&quot;,
+    &quot;Car&quot;, &quot;רכב&quot;,
+    &quot;Health_Critical_Illness_Insurance&quot;, &quot;בריאות + מחלות קשות&quot;,
+    &quot;Cancer_Compensation&quot;, &quot;פיצוי סרטן&quot;,
+    &quot;Critical Illness Insurance&quot;, &quot;מחלות קשות&quot;,
+    &quot;Collateralized Risk&quot;, &quot;ריסק משועבד&quot;,
+    &quot;Education Fund&quot;, &quot;קרן השתלמות&quot;,
+    &quot;Executive Insurance&quot;, &quot;ביטוח מנהלים&quot;,
+    &quot;Fund Consolidation&quot;, &quot;איחוד קופות&quot;,
+    &quot;Health&quot;, &quot;בריאות&quot;,
+    &quot;Home&quot;, &quot;דירה&quot;,
+    &quot;Insurance Umbrella&quot;, &quot;מטריה ביטוחית&quot;,
+    &quot;Investment Provident Fund&quot;, &quot;גמל להשקעה&quot;,
+    &quot;Long-Term Care Insurance&quot;, &quot;ביטוח סיעודי&quot;,
+    &quot;Loss of Working Capacity&quot;, &quot;אובדן כושר עבודה&quot;,
+    &quot;Pension Fund&quot;, &quot;קרן פנסיה&quot;,
+    &quot;Mortgage Risk&quot;, &quot;ריסק משכנתא&quot;,
+    &quot;Personal Accident Insurance&quot;, &quot;תאונות אישיות&quot;,
+    &quot;Provident Funds&quot;, &quot;גמל&quot;,
+    &quot;Savings Policies&quot;, &quot;פוליסות חיסכון&quot;,
+    &quot;Savings Plan&quot;, &quot;תוכנית חיסכון&quot;,
+    &quot;Service Letters&quot;, &quot;כתב שירות&quot;,
+    &quot;Risk&quot;, &quot;ריסק&quot;,
+    {!$Record.RecordType.Name}
+  ) &amp; &quot; - &quot; &amp; {!$Record.ProFin__Insurance_Company__r.ProFin__Account_legal_name__c},
+  
+  /* --- ELSE branch --- */
+  {!$Record.ProFin__Insured_Person__r.FirstName} &amp; &quot; &quot; &amp; 
+  {!$Record.ProFin__Insured_Person__r.LastName} &amp; 
+  &quot; - ת.ז: &quot; &amp; 
+  {!$Record.ProFin__Insured_Person_National_ID__c} &amp; 
+  &quot; - &quot; &amp; 
+  CASE(
+    {!$Record.RecordType.Name},
+    &quot;Business&quot;, &quot;עסק&quot;,
+    &quot;Car&quot;, &quot;רכב&quot;,
+    &quot;Health_Critical_Illness_Insurance&quot;, &quot;בריאות + מחלות קשות&quot;,
+    &quot;Cancer_Compensation&quot;, &quot;פיצוי סרטן&quot;,
+    &quot;Critical Illness Insurance&quot;, &quot;מחלות קשות&quot;,
+    &quot;Collateralized Risk&quot;, &quot;ריסק משועבד&quot;,
+    &quot;Education Fund&quot;, &quot;קרן השתלמות&quot;,
+    &quot;Executive Insurance&quot;, &quot;ביטוח מנהלים&quot;,
+    &quot;Fund Consolidation&quot;, &quot;איחוד קופות&quot;,
+    &quot;Health&quot;, &quot;בריאות&quot;,
+    &quot;Home&quot;, &quot;דירה&quot;,
+    &quot;Insurance Umbrella&quot;, &quot;מטריה ביטוחית&quot;,
+    &quot;Investment Provident Fund&quot;, &quot;גמל להשקעה&quot;,
+    &quot;Long-Term Care Insurance&quot;, &quot;ביטוח סיעודי&quot;,
+    &quot;Loss of Working Capacity&quot;, &quot;אובדן כושר עבודה&quot;,
+    &quot;Pension Fund&quot;, &quot;קרן פנסיה&quot;,
+    &quot;Mortgage Risk&quot;, &quot;ריסק משכנתא&quot;,
+    &quot;Personal Accident Insurance&quot;, &quot;תאונות אישיות&quot;,
+    &quot;Provident Funds&quot;, &quot;גמל&quot;,
+    &quot;Savings Policies&quot;, &quot;פוליסות חיסכון&quot;,
+    &quot;Savings Plan&quot;, &quot;תוכנית חיסכון&quot;,
+    &quot;Service Letters&quot;, &quot;כתב שירות&quot;,
+    &quot;Risk&quot;, &quot;ריסק&quot;,
+    {!$Record.RecordType.Name}
+  ) &amp; &quot; - &quot; &amp; {!$Record.ProFin__Insurance_Company__r.ProFin__Account_legal_name__c}
+)</expression>
+    </formulas>
+    <formulas>
+        <name>RecordTypeTranslation</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+ {!Get_Record_Type_Name.DeveloperName},
+
+   &quot;Business&quot;, &quot;עסק&quot;,
+   &quot;Car&quot;, &quot;רכב&quot;,
+   &quot;Cancer_Compensation&quot;, &quot;פיצוי סרטן&quot;,
+   &quot;Critical_Illness_Insurance&quot;, &quot;מחלות קשות&quot;,
+   &quot;Critical_Illness_Insurance_Cancer_Compensation&quot;, &quot; מחלות קשות + פיצוי סרטן&quot;,
+   &quot;Collateralized_Risk&quot;, &quot;ריסק משועבד&quot;,
+   &quot;Health_Critical_Illness_Insurance&quot;, &quot;בריאות + מחלות קשות&quot;,
+   &quot;Education_Fund&quot;, &quot;קרן השתלמות&quot;,
+   &quot;Executive_Insurance&quot;, &quot;ביטוח מנהלים&quot;,
+   &quot;Fund_Consolidation&quot;, &quot;איחוד קופות&quot;,
+   &quot;Health&quot;, &quot;בריאות&quot;,
+   &quot;Home&quot;, &quot;דירה&quot;,
+   &quot;Insurance_Umbrella&quot;, &quot;מטריה ביטוחית&quot;,
+   &quot;Investment_Provident_Fund&quot;, &quot;גמל להשקעה&quot;,
+   &quot;Long_Term_Care_Insurance&quot;, &quot;ביטוח סיעודי&quot;,
+   &quot;Loss_of_Workin_Capacity&quot;, &quot;אובדן כושר עבודה&quot;,
+   &quot;Pension_Fund&quot;, &quot;קרן פנסיה&quot;,
+   &quot;Mortgage_Risk&quot;, &quot;ריסק משכנתא&quot;,
+   &quot;Personal_Accident_Insurance&quot;, &quot;תאונות אישיות&quot;,
+   &quot;Provident_Funds&quot;, &quot;גמל&quot;,
+   &quot;Savings_Policies&quot;, &quot;פוליסות חיסכון&quot;,
+   &quot;Savings_Plan&quot;, &quot;תוכנית חיסכון&quot;,
+   &quot;Service_Letters&quot;, &quot;כתב שירות&quot;,
+   &quot;Risk&quot;, &quot;ריסק&quot;,
+   &quot;Health_Cancer_Compensation&quot;, &quot;בריאות + פיצוי סרטן&quot;,
+   &quot;Health_Critical_Illness_Insurance_Cancer_Compensation&quot;, &quot;בריאות + מחלות קשות + פיצוי סרטן&quot;,
+
+  {!Get_Record_Type_Name.DeveloperName}
+)</expression>
+    </formulas>
+    <interviewLabel>Application - Update Application Name {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Application - Update Application Name</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Record_Type_Name</name>
+        <label>Get Record Type Name</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_App_Name</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.RecordType.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>DeveloperName</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_App_Name</name>
+        <label>Update App Name</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>AppName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Record_Type_Name</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Insured_Person__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Insurance_Company__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Operation_Action_Type__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Life_Application__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

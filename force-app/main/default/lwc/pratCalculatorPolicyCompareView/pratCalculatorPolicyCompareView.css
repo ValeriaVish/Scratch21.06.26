@@ -1,0 +1,19 @@
+/* Highlight changed rows */
+.highlight-changed-row {
+    background-color: #fdeaea;
+    border-right: 3px solid #e74c3c;
+}
+
+/* Investment routes section header row */
+.section-header-row td {
+    font-weight: bold;
+    background-color: #f0f4f9;
+    border-top: 2px solid #d8dde6;
+    padding-top: 0.6rem;
+}
+
+/* Compare Modal RTL Support */
+.compare-modal .slds-table th,
+.compare-modal .slds-table td {
+    text-align: right;
+}

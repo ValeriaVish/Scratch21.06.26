@@ -1,0 +1,52 @@
+.custom-container-up {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    margin: 0 auto;
+    max-height: 230px;
+}
+
+.custom-status-components {
+    flex: 1;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #ffffff;
+    max-height: 230px;
+}
+
+.custom-status-details {
+    display: flex;
+    flex-direction: column; /* Keep this for vertical stacking */
+    padding: 0;
+    border: none !important;
+    gap: 12px;
+    width: 100%;
+    background-color: #ffffff;
+}
+
+.status-grid-box {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    align-content: start;
+}
+
+.h5 {
+    font-size: medium;
+    font-weight: bold;
+}
+
+/* RTL styling */
+.rtl {
+    direction: rtl !important;
+    text-align: right;
+}
+
+/* LTR styling */
+.ltr {
+    direction: ltr !important;
+    text-align: left;
+}

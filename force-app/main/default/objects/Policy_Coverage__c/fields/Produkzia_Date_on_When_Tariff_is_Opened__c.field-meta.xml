@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Produkzia_Date_on_When_Tariff_is_Opened__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Produkzia Date on When Tariff is Opened</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

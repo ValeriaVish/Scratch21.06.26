@@ -1,0 +1,20 @@
+<template>
+    <template if:true={isMainLoading}>
+        <lightning-spinner
+            alternative-text="Loading"
+            size="medium"
+        ></lightning-spinner>
+    </template>
+    <lightning-card title={customLabels.tableTitle}>
+        <lightning-datatable
+            key-field="investmentPlanCode"
+            data={routes}
+            columns={columns}
+            hide-checkbox-column
+        >
+        </lightning-datatable>
+    </lightning-card>
+    <template if:true={error}>
+        <div class="slds-text-color_error">{error}</div>
+    </template>
+</template>

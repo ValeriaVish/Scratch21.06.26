@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cancelation_Reason__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Cancelation Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Wrong policy</fullName>
+                <default>false</default>
+                <label>Wrong policy</label>
+            </value>
+            <value>
+                <fullName>Beyond Society - Maalot</fullName>
+                <default>false</default>
+                <label>Beyond Society - Maalot</label>
+            </value>
+            <value>
+                <fullName>Loan repayment</fullName>
+                <default>false</default>
+                <label>Loan repayment</label>
+            </value>
+            <value>
+                <fullName>By the customer - price</fullName>
+                <default>false</default>
+                <label>By the customer - price</label>
+            </value>
+            <value>
+                <fullName>By the customer - service</fullName>
+                <default>false</default>
+                <label>By the customer - service</label>
+            </value>
+            <value>
+                <fullName>By the customer - coverage</fullName>
+                <default>false</default>
+                <label>By the customer - coverage</label>
+            </value>
+            <value>
+                <fullName>By the customer - without specifying a reason</fullName>
+                <default>false</default>
+                <label>By the customer - without specifying a reason</label>
+            </value>
+            <value>
+                <fullName>By the customer - personal agent / insurance exists</fullName>
+                <default>false</default>
+                <label>By the customer - personal agent / insurance exists</label>
+            </value>
+            <value>
+                <fullName>Double policy, consolidation of policies</fullName>
+                <default>false</default>
+                <label>Double policy, consolidation of policies</label>
+            </value>
+            <value>
+                <fullName>Loan not exercised</fullName>
+                <default>false</default>
+                <label>Loan not exercised</label>
+            </value>
+            <value>
+                <fullName>Non-payment</fullName>
+                <default>false</default>
+                <label>Non-payment</label>
+            </value>
+            <value>
+                <fullName>Change of premium type</fullName>
+                <default>false</default>
+                <label>Change of premium type</label>
+            </value>
+            <value>
+                <fullName>Giving a discount</fullName>
+                <default>false</default>
+                <label>Giving a discount</label>
+            </value>
+            <value>
+                <fullName>Cycle</fullName>
+                <default>false</default>
+                <label>Cycle</label>
+            </value>
+            <value>
+                <fullName>Demise</fullName>
+                <default>false</default>
+                <label>Demise</label>
+            </value>
+            <value>
+                <fullName>Monitoring</fullName>
+                <default>false</default>
+                <label>Monitoring</label>
+            </value>
+            <value>
+                <fullName>Technical</fullName>
+                <default>false</default>
+                <label>Technical</label>
+            </value>
+            <value>
+                <fullName>End of period</fullName>
+                <default>false</default>
+                <label>End of period</label>
+            </value>
+            <value>
+                <fullName>Following underwriting</fullName>
+                <default>false</default>
+                <label>Following underwriting</label>
+            </value>
+            <value>
+                <fullName>Change date (future)</fullName>
+                <default>false</default>
+                <label>Change date (future)</label>
+            </value>
+            <value>
+                <fullName>Low / Negative SB - Underwriting</fullName>
+                <default>false</default>
+                <label>Low / Negative SB - Underwriting</label>
+            </value>
+            <value>
+                <fullName>Teaching non-renewal</fullName>
+                <default>false</default>
+                <label>Teaching non-renewal</label>
+            </value>
+            <value>
+                <fullName>According to bank approval</fullName>
+                <default>false</default>
+                <label>According to bank approval</label>
+            </value>
+            <value>
+                <fullName>Sale of an apartment - opening a new policy</fullName>
+                <default>false</default>
+                <label>Sale of an apartment - opening a new policy</label>
+            </value>
+            <value>
+                <fullName>Retrograde by bank + external policy</fullName>
+                <default>false</default>
+                <label>Retrograde by bank + external policy</label>
+            </value>
+            <value>
+                <fullName>A previous underwriting year is canceled</fullName>
+                <default>false</default>
+                <label>A previous underwriting year is canceled</label>
+            </value>
+            <value>
+                <fullName>Not renewed due to debt</fullName>
+                <default>false</default>
+                <label>Not renewed due to debt</label>
+            </value>
+            <value>
+                <fullName>Dragging of loan + external policy</fullName>
+                <default>false</default>
+                <label>Dragging of loan + external policy</label>
+            </value>
+            <value>
+                <fullName>Back to full SB</fullName>
+                <default>false</default>
+                <label>Back to full SB</label>
+            </value>
+            <value>
+                <fullName>Policy has already been produced</fullName>
+                <default>false</default>
+                <label>Policy has already been produced</label>
+            </value>
+            <value>
+                <fullName>Active coverage has been canceled</fullName>
+                <default>false</default>
+                <label>Active coverage has been canceled</label>
+            </value>
+            <value>
+                <fullName>Active coverage is not valid</fullName>
+                <default>false</default>
+                <label>Active coverage is not valid</label>
+            </value>
+            <value>
+                <fullName>No active cover</fullName>
+                <default>false</default>
+                <label>No active cover</label>
+            </value>
+            <value>
+                <fullName>Invalid payment methods</fullName>
+                <default>false</default>
+                <label>Invalid payment methods</label>
+            </value>
+            <value>
+                <fullName>A loan has been repaid and there is a request for cancellation</fullName>
+                <default>false</default>
+                <label>A loan has been repaid and there is a request for cancellation</label>
+            </value>
+            <value>
+                <fullName>Cover Transferred</fullName>
+                <default>false</default>
+                <label>Cover Transferred</label>
+            </value>
+            <value>
+                <fullName>Cover No Longer Required</fullName>
+                <default>false</default>
+                <label>Cover No Longer Required</label>
+            </value>
+            <value>
+                <fullName>Incorrectly Booked</fullName>
+                <default>false</default>
+                <label>Incorrectly Booked</label>
+            </value>
+            <value>
+                <fullName>Client Loss</fullName>
+                <default>false</default>
+                <label>Client Loss</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>No Reason</fullName>
+                <default>false</default>
+                <label>No Reason</label>
+            </value>
+            <value>
+                <fullName>Vehicle Sold</fullName>
+                <default>false</default>
+                <label>Vehicle Sold</label>
+            </value>
+            <value>
+                <fullName>Total Loss</fullName>
+                <default>false</default>
+                <label>Total Loss</label>
+            </value>
+            <value>
+                <fullName>Agent Change</fullName>
+                <default>false</default>
+                <label>Agent Change</label>
+            </value>
+            <value>
+                <fullName>Else</fullName>
+                <default>false</default>
+                <label>Else</label>
+            </value>
+            <value>
+                <fullName>Cancel Due Replacement</fullName>
+                <default>false</default>
+                <label>Cancel Due Replacement</label>
+            </value>
+            <value>
+                <fullName>High Price</fullName>
+                <default>false</default>
+                <label>High Price</label>
+            </value>
+            <value>
+                <fullName>Theft</fullName>
+                <default>false</default>
+                <label>Theft</label>
+            </value>
+            <value>
+                <fullName>Cancel Due Sale</fullName>
+                <default>false</default>
+                <label>Cancel Due Sale</label>
+            </value>
+            <value>
+                <fullName>Cancel Due Claim</fullName>
+                <default>false</default>
+                <label>Cancel Due Claim</label>
+            </value>
+            <value>
+                <fullName>Cancel Due Protection</fullName>
+                <default>false</default>
+                <label>Cancel Due Protection</label>
+            </value>
+            <value>
+                <fullName>Cancel Due Underwriting</fullName>
+                <default>false</default>
+                <label>Cancel Due Underwriting</label>
+            </value>
+            <value>
+                <fullName>Cancel Due Payment</fullName>
+                <default>false</default>
+                <label>Cancel Due Payment</label>
+            </value>
+            <value>
+                <fullName>Cancel Due To Moving To Insurer</fullName>
+                <default>false</default>
+                <label>Cancel Due To Moving To Insurer</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

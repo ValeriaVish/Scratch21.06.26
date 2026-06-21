@@ -1,0 +1,17 @@
+<template>
+    <div class="filter-wrapper">
+        <span class="filter-label">{label}</span>
+        <div class="toggle-container">
+            <template for:each={filters} for:item="filter">
+                <button
+                    key={filter.value}
+                    class={filter.cssClass}
+                    data-value={filter.value}
+                    onclick={handleFilterClick}
+                >
+                    {filter.label}
+                </button>
+            </template>
+        </div>
+    </div>
+</template>

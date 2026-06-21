@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Temporary_Confirmation_Requirements2</fullName>
+    <active>true</active>
+    <description>All fields are mandatory and must be filled in before proceeding to approval in principle</description>
+    <errorConditionFormula>OR( ISNULL( Mortgage_Sum_Needed__c  ),
+ISNULL( Contract_Price__c )) &amp;&amp; ISPICKVAL( Status__c , &quot;Temporary Confirmation&quot;)</errorConditionFormula>
+    <errorDisplayField>Contract_Price__c</errorDisplayField>
+    <errorMessage>Before moving on to approval in principle, you must fill in contract price</errorMessage>
+</ValidationRule>

@@ -1,0 +1,109 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner
+            alternative-text="Loading..."
+            size="medium"
+        ></lightning-spinner>
+    </template>
+
+    <template if:true={showModeModal}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            class="slds-modal slds-fade-in-open"
+        >
+            <div class="slds-modal__container" dir="rtl">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">
+                        איך לבצע את מילוי הטפסים?
+                    </h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p>
+                        בחרו האם למלא את הטפסים פרונטלית מול הלקוח או לבצע שליחה
+                        בערוץ דיגיטלי.
+                    </p>
+                </div>
+                <footer
+                    class="slds-modal__footer slds-grid slds-grid_align-end slds-grid_vertical-align-center"
+                >
+                    <lightning-button
+                        variant="neutral"
+                        label="ביטול"
+                        onclick={handleModeCancel}
+                        class="slds-m-right_small"
+                    ></lightning-button>
+
+                    <lightning-button
+                        variant="neutral"
+                        label="שליחה"
+                        data-mode="send"
+                        onclick={handleModeSelection}
+                        class="slds-m-right_small"
+                    ></lightning-button>
+
+                    <lightning-button
+                        variant="brand"
+                        label="פרונטלי"
+                        data-mode="front"
+                        onclick={handleModeSelection}
+                    ></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={showChannelModal}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            class="slds-modal slds-fade-in-open"
+        >
+            <div class="slds-modal__container" dir="rtl">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">
+                        באיזה ערוץ לבצע שליחה?
+                    </h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p>
+                        בחרו האם לשלוח קישור למילוי הטפסים במייל או ב-WhatsApp.
+                        (כרגע הבחירה לא משנה את הלוגיקה – מתבצעת שליחה רגילה.)
+                    </p>
+                </div>
+                <footer
+                    class="slds-modal__footer slds-grid slds-grid_align-end slds-grid_vertical-align-center"
+                >
+                    <lightning-button
+                        variant="neutral"
+                        label="חזרה"
+                        onclick={handleChannelBack}
+                        class="slds-m-right_small"
+                    ></lightning-button>
+
+                    <lightning-button
+                        variant="neutral"
+                        label="Email"
+                        data-channel="email"
+                        onclick={handleChannelSelection}
+                        class="slds-m-right_small"
+                    ></lightning-button>
+
+                    <lightning-button
+                        variant="brand"
+                        label="WhatsApp"
+                        data-channel="whatsapp"
+                        onclick={handleChannelSelection}
+                    ></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Modal Component -->
+    <c-forms-modal onclose={handleModalClose}></c-forms-modal>
+</template>

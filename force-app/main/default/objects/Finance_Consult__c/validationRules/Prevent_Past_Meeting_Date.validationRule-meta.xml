@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Past_Meeting_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(Meeting_Time__c),
+    Meeting_Time__c &lt; NOW()
+)</errorConditionFormula>
+    <errorDisplayField>Meeting_Time__c</errorDisplayField>
+    <errorMessage>Meeting Time cannot be in the past. Please select a future or current date/time.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Additional_Income_Sum__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Additional Income Sum</label>
+    <summarizedField>Mortgage_employment_income__c.Additional_Income_Monthly_Sum__c</summarizedField>
+    <summaryForeignKey>Mortgage_employment_income__c.Mortgage_Consult__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

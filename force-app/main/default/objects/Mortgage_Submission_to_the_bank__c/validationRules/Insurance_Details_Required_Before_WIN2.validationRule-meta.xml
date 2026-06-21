@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Insurance_Details_Required_Before_WIN2</fullName>
+    <active>true</active>
+    <description>If building insurance is required, you must fill in a date for the insurances</description>
+    <errorConditionFormula>ISPICKVAL( Are_mortgage_insurances_required__c, &quot;Property insurance required only&quot; ) &amp;&amp; ISBLANK(TEXT(Insurance_Lead_Required_Date__c ))</errorConditionFormula>
+    <errorDisplayField>Insurance_Lead_Required_Date__c</errorDisplayField>
+    <errorMessage>If only building insurance is required, fill in the date when the insurance is required</errorMessage>
+</ValidationRule>

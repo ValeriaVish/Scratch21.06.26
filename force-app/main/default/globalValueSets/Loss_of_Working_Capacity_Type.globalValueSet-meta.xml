@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Loss Of Working Capacity Policy - Individual</fullName>
+        <default>false</default>
+        <label>Loss Of Working Capacity Policy - Individual</label>
+    </customValue>
+    <customValue>
+        <fullName>Loss Of Working Capacity Policy - Employer</fullName>
+        <default>false</default>
+        <label>Loss Of Working Capacity Policy - Employer</label>
+    </customValue>
+    <customValue>
+        <fullName>Loss Of Working Capacity Policy - Pension</fullName>
+        <default>false</default>
+        <label>Loss Of Working Capacity Policy - Pension</label>
+    </customValue>
+    <masterLabel>Loss of Working Capacity Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

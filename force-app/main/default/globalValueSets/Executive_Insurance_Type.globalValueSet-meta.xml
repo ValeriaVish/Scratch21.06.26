@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Pension Policy - Gimla</fullName>
+        <default>false</default>
+        <label>Pension Policy - Gimla</label>
+    </customValue>
+    <customValue>
+        <fullName>Pension Policy - Favourite</fullName>
+        <default>false</default>
+        <label>Pension Policy - Favourite</label>
+    </customValue>
+    <customValue>
+        <fullName>Pension Policy - Mixed</fullName>
+        <default>false</default>
+        <label>Pension Policy - Mixed</label>
+    </customValue>
+    <customValue>
+        <fullName>Pension Policy - Profit Participating</fullName>
+        <default>false</default>
+        <label>Pension Policy - Profit Participating</label>
+    </customValue>
+    <customValue>
+        <fullName>Consolidated Pension Policy</fullName>
+        <default>false</default>
+        <label>Consolidated Pension Policy</label>
+    </customValue>
+    <masterLabel>Executive Insurance Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

@@ -1,0 +1,75 @@
+<apex:page renderAs="pdf"
+    applyBodyTag="false"
+    showHeader="false"
+    sidebar="false"
+    controller="FormsDocumentController"
+    action="{!init}"
+>
+    <html dir="rtl">
+        <head>
+            <style>
+                @page {
+                    margin: 15mm;
+                }
+                body {
+                    font-family: Arial, sans-serif;
+                    direction: rtl;
+                    line-height: 1.8;
+                    color: #1a1a2e;
+                }
+                h1 {
+                    text-align: center;
+                    font-size: 20px;
+                    border-bottom: 2px solid #333;
+                    padding-bottom: 10px;
+                }
+                .field {
+                    background: #f0f0f0;
+                    padding: 3px 8px;
+                    border-radius: 3px;
+                    font-weight: bold;
+                }
+                .sig {
+                    margin-top: 30px;
+                    text-align: center;
+                }
+                .sig img {
+                    max-width: 250px;
+                    border: 1px solid #ddd;
+                    padding: 6px;
+                }
+                .footer {
+                    margin-top: 40px;
+                    text-align: center;
+                    font-size: 11px;
+                    color: #888;
+                }
+            </style>
+        </head>
+        <body>
+            <h1>הרשאה חד פעמית - מסלקה פנסיונית (נספח א)</h1>
+            <p>
+                שם: <span class="field">{!fullName}</span> | ת.ז:
+                <span class="field">{!nationalId}</span> | טלפון:
+                <span class="field">{!phone}</span>
+            </p>
+            <p>
+                מייפה כוח: <span class="field">{!agencyName}</span> | ח.פ:
+                <span class="field">{!companyId}</span>
+            </p>
+            <p>
+                אני הח"מ מייפה בזאת את כוחו של היועץ הפנסיוני לפנות בשמי לכל גוף
+                מוסדי לשם קבלת מידע אודות מוצרים פנסיוניים הרשומים על שמי. הרשאה
+                זו בתוקף למשך 3 חודשים מיום החתימה.
+            </p>
+            <div class="sig">
+                <p><strong>חתימה דיגיטלית:</strong></p>
+                <apex:image value="{!signatureDataUrl}"
+                    rendered="{!hasSignature}"
+                />
+                <p>{!signDate}</p>
+            </div>
+            <div class="footer">{!agencyName} | {!companyId}</div>
+        </body>
+    </html>
+</apex:page>

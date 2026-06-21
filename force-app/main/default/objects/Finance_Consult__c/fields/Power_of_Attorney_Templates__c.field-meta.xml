@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Power_of_Attorney_Templates__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Power of Attorney Templates</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>נספח ה - הרשאת שימוש פרטנית באתר הר הביטוח - לקוח ראשי</fullName>
+                <default>false</default>
+                <label>נספח ה - הרשאת שימוש פרטנית באתר הר הביטוח - לקוח ראשי</label>
+            </value>
+            <value>
+                <fullName>נספח ב - ייפוי כוח מאת המועמד לביטוח</fullName>
+                <default>false</default>
+                <label>נספח ב - ייפוי כוח מאת המועמד לביטוח</label>
+            </value>
+            <value>
+                <fullName>נספח א - הרשאה חד פעמית לסוכן(מסלקה)</fullName>
+                <default>false</default>
+                <label>נספח א - הרשאה חד פעמית לסוכן(מסלקה)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

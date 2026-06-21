@@ -1,0 +1,3309 @@
+<template>
+    <div
+        style="
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        "
+        dir="rtl"
+    >
+        <!-- Header - Clickable to collapse/expand -->
+        <div
+            style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1rem 1.25rem;
+                border-bottom: 1px solid #e5e7eb;
+                cursor: pointer;
+            "
+            onclick={handleToggleCollapse}
+        >
+            <div style="display: flex; align-items: center; gap: 0.75rem">
+                <lightning-button-icon
+                    icon-name={collapseIcon}
+                    alternative-text={collapseTitle}
+                    variant="bare"
+                    size="small"
+                >
+                </lightning-button-icon>
+                <span style="font-size: 1.5rem">📬</span>
+                <h2
+                    style="
+                        margin: 0;
+                        font-size: 1.1rem;
+                        font-weight: 600;
+                        color: #1e293b;
+                    "
+                >
+                    {displayTitle}
+                </h2>
+                <template if:true={hasEmails}>
+                    <span
+                        style="
+                            background: linear-gradient(
+                                135deg,
+                                #3b82f6 0%,
+                                #2563eb 100%
+                            );
+                            color: white;
+                            font-weight: 700;
+                            font-size: 0.75rem;
+                            padding: 0.2rem 0.6rem;
+                            border-radius: 9999px;
+                            box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+                        "
+                        >{emailCount}</span
+                    >
+                </template>
+            </div>
+            <div
+                style="display: flex; align-items: center; gap: 0.5rem"
+                onclick={handleStopPropagation}
+            >
+                <template if:false={isCollapsed}>
+                    <lightning-button
+                        label="הודעה חדשה"
+                        icon-name="utility:new"
+                        variant="brand"
+                        onclick={handleNewEmail}
+                    ></lightning-button>
+                    <lightning-combobox
+                        name="directionFilter"
+                        value={directionFilter}
+                        options={directionFilterOptions}
+                        onchange={handleDirectionFilterChange}
+                        variant="label-hidden"
+                    >
+                    </lightning-combobox>
+                    <lightning-combobox
+                        name="timeFilter"
+                        value={timeFilter}
+                        options={timeFilterOptions}
+                        onchange={handleTimeFilterChange}
+                        variant="label-hidden"
+                    >
+                    </lightning-combobox>
+                    <lightning-combobox
+                        name="objectFilter"
+                        value={objectFilter}
+                        options={objectFilterOptions}
+                        onchange={handleObjectFilterChange}
+                        variant="label-hidden"
+                    >
+                    </lightning-combobox>
+                </template>
+                <lightning-button-icon
+                    icon-name="utility:refresh"
+                    alternative-text="רענן"
+                    onclick={handleRefresh}
+                    variant="border-filled"
+                >
+                </lightning-button-icon>
+            </div>
+        </div>
+
+        <!-- Collapsible Content -->
+        <template if:false={isCollapsed}>
+            <template if:true={isLoading}>
+                <div style="padding: 3rem; text-align: center">
+                    <lightning-spinner
+                        alternative-text="טוען..."
+                        size="medium"
+                    ></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:false={isLoading}>
+                <!-- Empty State -->
+                <template if:false={hasEmails}>
+                    <div
+                        style="
+                            text-align: center;
+                            padding: 3rem 2rem;
+                            background: linear-gradient(
+                                135deg,
+                                #f0fdf4 0%,
+                                #dcfce7 100%
+                            );
+                            margin: 1rem;
+                            border-radius: 12px;
+                        "
+                    >
+                        <div style="font-size: 3rem; margin-bottom: 1rem">
+                            ✨
+                        </div>
+                        <h3
+                            style="
+                                margin: 0 0 0.5rem 0;
+                                font-size: 1.25rem;
+                                font-weight: 700;
+                                color: #16a34a;
+                            "
+                        >
+                            הכל מעודכן!
+                        </h3>
+                        <p style="margin: 0; color: #64748b">
+                            {emptyStateText}
+                        </p>
+                    </div>
+                </template>
+
+                <!-- Email List + Reading Pane (2-column layout) -->
+                <template if:true={hasEmails}>
+                    <div
+                        style="
+                            display: flex;
+                            height: 85vh;
+                            min-height: 600px;
+                            border-top: 1px solid #e5e7eb;
+                        "
+                    >
+                        <!-- RIGHT column — email list -->
+                        <div
+                            style="
+                                flex: 0 0 650px;
+                                overflow-y: auto;
+                                border-left: 1px solid #e5e7eb;
+                                background: #fafafa;
+                            "
+                        >
+                            <!-- Search box — sticky at top of the list -->
+                            <div
+                                style="
+                                    position: sticky;
+                                    top: 0;
+                                    z-index: 2;
+                                    background: #fafafa;
+                                    padding: 0.5rem 0.75rem;
+                                    border-bottom: 1px solid #e5e7eb;
+                                "
+                            >
+                                <lightning-input
+                                    type="search"
+                                    label="חיפוש"
+                                    variant="label-hidden"
+                                    placeholder="חיפוש בתוך תיבת המייל..."
+                                    value={searchTerm}
+                                    onchange={handleSearchChange}
+                                ></lightning-input>
+                            </div>
+                            <template
+                                for:each={filteredEmails}
+                                for:item="email"
+                            >
+                                <div
+                                    key={email.id}
+                                    data-id={email.id}
+                                    onclick={handleToggleExpand}
+                                    style={email.rowStyle}
+                                >
+                                    <!-- Row 1: Direction + Sender + paperclip (right) | Date (left) -->
+                                    <div
+                                        style="
+                                            display: flex;
+                                            align-items: center;
+                                            justify-content: space-between;
+                                            gap: 0.5rem;
+                                        "
+                                    >
+                                        <div
+                                            style="
+                                                display: flex;
+                                                align-items: center;
+                                                gap: 0.35rem;
+                                                min-width: 0;
+                                                flex: 1;
+                                            "
+                                        >
+                                            <span
+                                                title={email.directionLabel}
+                                                style={email.directionBadgeStyle}
+                                                class="direction-badge"
+                                                >{email.directionLabel}</span
+                                            >
+                                            <lightning-button-icon
+                                                icon-name="utility:edit"
+                                                size="x-small"
+                                                variant="bare"
+                                                alternative-text={email.noteButtonTitle}
+                                                title={email.noteButtonTitle}
+                                                data-id={email.id}
+                                                onclick={handleOpenNoteEditor}
+                                            ></lightning-button-icon>
+                                            <template if:true={email.isFlagged}>
+                                                <lightning-icon
+                                                    icon-name="utility:priority"
+                                                    size="xx-small"
+                                                    title="מסומן כדחוף"
+                                                    style="color: #dc2626"
+                                                ></lightning-icon>
+                                            </template>
+                                            <span
+                                                style="
+                                                    font-weight: 600;
+                                                    color: #1e293b;
+                                                    font-size: 0.9rem;
+                                                    overflow: hidden;
+                                                    text-overflow: ellipsis;
+                                                    white-space: nowrap;
+                                                "
+                                                >{email.displayName}</span
+                                            >
+                                            <template
+                                                if:true={email.hasAttachment}
+                                            >
+                                                <lightning-icon
+                                                    icon-name="utility:attach"
+                                                    size="xx-small"
+                                                    alternative-text="קובץ מצורף"
+                                                ></lightning-icon>
+                                            </template>
+                                        </div>
+                                        <div
+                                            style="
+                                                display: flex;
+                                                flex-direction: column;
+                                                align-items: flex-end;
+                                                flex-shrink: 0;
+                                                line-height: 1.1;
+                                            "
+                                        >
+                                            <span
+                                                style="
+                                                    font-size: 0.72rem;
+                                                    color: #94a3b8;
+                                                "
+                                                >{email.formattedDate}</span
+                                            >
+                                            <span
+                                                style="
+                                                    font-size: 0.7rem;
+                                                    color: #cbd5e1;
+                                                "
+                                                >{email.formattedTime}</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <!-- Row 2: Subject (up to 2 lines) -->
+                                    <div style="margin-top: 0.25rem">
+                                        <span
+                                            style="
+                                                font-size: 0.85rem;
+                                                color: #475569;
+                                                display: -webkit-box;
+                                                -webkit-line-clamp: 2;
+                                                -webkit-box-orient: vertical;
+                                                overflow: hidden;
+                                                line-height: 1.35;
+                                                word-break: break-word;
+                                            "
+                                            >{email.subject}</span
+                                        >
+                                    </div>
+                                    <!-- Row 3: read-by attribution on its own single line at
+                                         the bottom of the card. Only shown when the email
+                                         already has read metadata. -->
+                                    <template if:true={email.readBadgeText}>
+                                        <div
+                                            style="
+                                                margin-top: 0.35rem;
+                                                display: flex;
+                                                justify-content: flex-end;
+                                            "
+                                        >
+                                            <span
+                                                style={email.readBadgeStyle}
+                                                title={email.readBadgeText}
+                                                >{email.readBadgeText}</span
+                                            >
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- LEFT column — reading pane -->
+                        <div
+                            style="flex: 1; overflow-y: auto; background: white"
+                        >
+                            <template if:false={hasSelectedEmail}>
+                                <div
+                                    style="
+                                        padding: 4rem 2rem;
+                                        text-align: center;
+                                        color: #94a3b8;
+                                    "
+                                >
+                                    <div
+                                        style="
+                                            font-size: 3rem;
+                                            margin-bottom: 0.75rem;
+                                        "
+                                    >
+                                        📧
+                                    </div>
+                                    <p style="margin: 0; font-size: 0.95rem">
+                                        בחר אימייל מהרשימה כדי להציג
+                                    </p>
+                                </div>
+                            </template>
+                            <template if:true={hasSelectedEmail}>
+                                <!-- Toolbar -->
+                                <div
+                                    style="
+                                        display: flex;
+                                        flex-wrap: wrap;
+                                        gap: 0.25rem;
+                                        padding: 0.75rem 1rem;
+                                        border-bottom: 1px solid #e5e7eb;
+                                        background: #f9fafb;
+                                        position: sticky;
+                                        top: 0;
+                                        z-index: 1;
+                                    "
+                                >
+                                    <lightning-button
+                                        label="השב"
+                                        variant="brand"
+                                        icon-name="utility:reply"
+                                        onclick={handleReply}
+                                        data-id={selectedEmailRecord.id}
+                                    ></lightning-button>
+                                    <lightning-button
+                                        label="השב לכולם"
+                                        variant="neutral"
+                                        icon-name="utility:reply_all"
+                                        onclick={handleReplyAll}
+                                        data-id={selectedEmailRecord.id}
+                                    ></lightning-button>
+                                    <lightning-button
+                                        label="העבר"
+                                        variant="neutral"
+                                        icon-name="utility:forward"
+                                        onclick={handleForward}
+                                        data-id={selectedEmailRecord.id}
+                                    ></lightning-button>
+                                    <lightning-button
+                                        label="קשר לרשומה"
+                                        variant="neutral"
+                                        icon-name="utility:link"
+                                        onclick={handleLinkClick}
+                                        data-id={selectedEmailRecord.id}
+                                    ></lightning-button>
+                                    <lightning-button
+                                        label="צור משימה"
+                                        variant="neutral"
+                                        icon-name="utility:task"
+                                        onclick={handleCreateTaskClick}
+                                        data-id={selectedEmailRecord.id}
+                                    ></lightning-button>
+                                    <lightning-button
+                                        label="צפה ברשומה"
+                                        variant="base"
+                                        icon-name="utility:new_window"
+                                        onclick={handleEmailRecordClick}
+                                        data-id={selectedEmailRecord.id}
+                                    ></lightning-button>
+                                    <lightning-button
+                                        label={flagButtonLabel}
+                                        variant={flagButtonVariant}
+                                        icon-name="utility:priority"
+                                        onclick={handleToggleFlag}
+                                        data-id={selectedEmailRecord.id}
+                                    ></lightning-button>
+                                    <lightning-button
+                                        label="הסר מהרשימה"
+                                        variant="success"
+                                        icon-name="utility:check"
+                                        onclick={handleDismissClick}
+                                        data-id={selectedEmailRecord.id}
+                                    ></lightning-button>
+                                </div>
+
+                                <!-- Subject -->
+                                <div
+                                    style="
+                                        padding: 1.25rem 1.5rem 0.5rem 1.5rem;
+                                    "
+                                >
+                                    <h3
+                                        style="
+                                            margin: 0;
+                                            font-size: 1.15rem;
+                                            font-weight: 700;
+                                            color: #1e293b;
+                                            line-height: 1.4;
+                                            display: flex;
+                                            align-items: center;
+                                            gap: 0.5rem;
+                                        "
+                                    >
+                                        <template
+                                            if:true={selectedEmailRecord.hasAttachment}
+                                        >
+                                            <lightning-icon
+                                                icon-name="utility:attach"
+                                                size="x-small"
+                                                alternative-text="מצורף"
+                                            ></lightning-icon>
+                                        </template>
+                                        <span
+                                            >{selectedEmailRecord.subject}</span
+                                        >
+                                    </h3>
+                                </div>
+
+                                <!-- Linked Records Chips -->
+                                <template
+                                    if:true={selectedEmailRecord.hasOtherLinks}
+                                >
+                                    <div
+                                        style="
+                                            padding: 0 1.5rem 0.75rem 1.5rem;
+                                            display: flex;
+                                            flex-wrap: wrap;
+                                            gap: 0.5rem;
+                                        "
+                                    >
+                                        <template
+                                            for:each={selectedEmailRecord.otherLinkedRecords}
+                                            for:item="link"
+                                        >
+                                            <a
+                                                key={link.linkKey}
+                                                href={link.recordUrl}
+                                                style="
+                                                    display: inline-flex;
+                                                    align-items: center;
+                                                    gap: 0.5rem;
+                                                    background: white;
+                                                    border: 1px solid #86efac;
+                                                    border-radius: 6px;
+                                                    padding: 0.4rem 0.75rem;
+                                                    font-size: 0.85rem;
+                                                    text-decoration: none;
+                                                    color: #1e293b;
+                                                "
+                                            >
+                                                <span
+                                                    style="
+                                                        background: #dcfce7;
+                                                        color: #15803d;
+                                                        font-size: 0.65rem;
+                                                        font-weight: 600;
+                                                        padding: 0.15rem 0.4rem;
+                                                        border-radius: 4px;
+                                                    "
+                                                    >{link.objectLabel}</span
+                                                >
+                                                <span style="font-weight: 500"
+                                                    >{link.name}</span
+                                                >
+                                            </a>
+                                        </template>
+                                    </div>
+                                </template>
+
+                                <!-- Attachments at the top -->
+                                <template if:true={hasSelectedEmailFiles}>
+                                    <!-- Selection toolbar for files -->
+                                    <div
+                                        style="
+                                            padding: 0.5rem 1.5rem 0 1.5rem;
+                                            display: flex;
+                                            flex-wrap: wrap;
+                                            align-items: center;
+                                            gap: 0.5rem;
+                                        "
+                                    >
+                                        <lightning-button
+                                            label={selectAllLabel}
+                                            variant="neutral"
+                                            icon-name="utility:multi_select_checkbox"
+                                            onclick={handleToggleSelectAllFiles}
+                                        ></lightning-button>
+                                        <lightning-button
+                                            label={bulkLinkLabel}
+                                            variant="brand"
+                                            icon-name="utility:link"
+                                            onclick={handleLinkSelectedFiles}
+                                            disabled={fileLinkDisabledByNoSelection}
+                                        ></lightning-button>
+                                    </div>
+                                    <div
+                                        style="
+                                            padding: 0.5rem 1.5rem;
+                                            display: flex;
+                                            flex-wrap: wrap;
+                                            gap: 0.5rem;
+                                        "
+                                    >
+                                        <template
+                                            for:each={displayedSelectedEmailFiles}
+                                            for:item="file"
+                                        >
+                                            <div
+                                                key={file.contentDocumentId}
+                                                style={file.fileChipStyle}
+                                            >
+                                                <input
+                                                    type="checkbox"
+                                                    data-id={file.contentDocumentId}
+                                                    checked={file.isFileSelected}
+                                                    onchange={handleToggleFileSelected}
+                                                    onclick={handleStopPropagation}
+                                                    title="בחר קובץ"
+                                                    style="cursor: pointer"
+                                                />
+                                                <button
+                                                    type="button"
+                                                    data-id={file.contentDocumentId}
+                                                    onclick={handleFilePreview}
+                                                    style="
+                                                        display: flex;
+                                                        align-items: center;
+                                                        gap: 0.5rem;
+                                                        color: #1e293b;
+                                                        flex: 1;
+                                                        min-width: 0;
+                                                        background: none;
+                                                        border: none;
+                                                        padding: 0;
+                                                        cursor: pointer;
+                                                        text-align: right;
+                                                    "
+                                                >
+                                                    <lightning-icon
+                                                        icon-name="doctype:attachment"
+                                                        size="x-small"
+                                                    ></lightning-icon>
+                                                    <span
+                                                        style="
+                                                            overflow: hidden;
+                                                            text-overflow: ellipsis;
+                                                            white-space: nowrap;
+                                                            flex: 1;
+                                                        "
+                                                        >{file.fullName}</span
+                                                    >
+                                                    <span
+                                                        style="
+                                                            font-size: 0.7rem;
+                                                            color: #64748b;
+                                                        "
+                                                        >{file.formattedSize}</span
+                                                    >
+                                                </button>
+                                                <lightning-button-icon
+                                                    icon-name="utility:link"
+                                                    variant="bare"
+                                                    size="small"
+                                                    alternative-text="שייך לרשומה"
+                                                    title="שייך לרשומה"
+                                                    data-id={file.contentDocumentId}
+                                                    onclick={handleLinkSingleFile}
+                                                ></lightning-button-icon>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+
+                                <!-- Metadata -->
+                                <div
+                                    style="
+                                        padding: 0.5rem 1.5rem 1rem 1.5rem;
+                                        font-size: 0.85rem;
+                                        color: #475569;
+                                        line-height: 1.7;
+                                    "
+                                >
+                                    <div>
+                                        <span
+                                            style="
+                                                font-weight: 600;
+                                                color: #0f172a;
+                                            "
+                                            >מאת:</span
+                                        >
+                                        {selectedEmailRecord.displayName}
+                                        &lt;{selectedEmailRecord.fromAddress}&gt;
+                                    </div>
+                                    <template
+                                        if:true={selectedEmailRecord.toAddress}
+                                    >
+                                        <div>
+                                            <span
+                                                style="
+                                                    font-weight: 600;
+                                                    color: #0f172a;
+                                                "
+                                                >אל:</span
+                                            >
+                                            {selectedEmailRecord.toAddress}
+                                        </div>
+                                    </template>
+                                    <template
+                                        if:true={selectedEmailRecord.hasCcAddress}
+                                    >
+                                        <div>
+                                            <span
+                                                style="
+                                                    font-weight: 600;
+                                                    color: #0f172a;
+                                                "
+                                                >עותק:</span
+                                            >
+                                            {selectedEmailRecord.ccAddress}
+                                        </div>
+                                    </template>
+                                    <template
+                                        if:true={selectedEmailRecord.hasBccAddress}
+                                    >
+                                        <div>
+                                            <span
+                                                style="
+                                                    font-weight: 600;
+                                                    color: #0f172a;
+                                                "
+                                                >העתק מוסתר:</span
+                                            >
+                                            {selectedEmailRecord.bccAddress}
+                                        </div>
+                                    </template>
+                                    <div>
+                                        <span
+                                            style="
+                                                font-weight: 600;
+                                                color: #0f172a;
+                                            "
+                                            >ב-</span
+                                        >
+                                        {selectedEmailRecord.formattedDateTime}
+                                    </div>
+                                </div>
+
+                                <!-- Inline note display — surfaced inside the reading pane
+                                     so the operator can see the internal note alongside the
+                                     email body without opening the editor. Click to edit. -->
+                                <template if:true={selectedEmailRecord.hasNote}>
+                                    <div
+                                        data-id={selectedEmailRecord.id}
+                                        onclick={handleOpenNoteEditor}
+                                        title="לחץ לעריכת הערה"
+                                        style="
+                                            margin: 1rem 2rem 0 2rem;
+                                            background: #fefce8;
+                                            border: 1px solid #fde68a;
+                                            border-radius: 6px;
+                                            padding: 0.5rem 0.75rem;
+                                            font-size: 0.85rem;
+                                            color: #713f12;
+                                            line-height: 1.5;
+                                            white-space: pre-wrap;
+                                            word-break: break-word;
+                                            cursor: pointer;
+                                        "
+                                    >
+                                        <span
+                                            style="
+                                                font-weight: 700;
+                                                margin-inline-end: 0.25rem;
+                                            "
+                                            >📝 הערה:</span
+                                        >{selectedEmailRecord.note}
+                                    </div>
+                                </template>
+
+                                <!-- Body -->
+                                <div
+                                    class="email-html-body"
+                                    style="
+                                        padding: 1.5rem 2rem;
+                                        border-top: 1px solid #e5e7eb;
+                                        font-size: 0.95rem;
+                                        line-height: 1.75;
+                                        color: #1e293b;
+                                    "
+                                    lwc:dom="manual"
+                                ></div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </template>
+        </template>
+    </div>
+
+    <!-- Email Reply/Forward Modal with Rich Text Editor -->
+    <template if:true={showEmailModal}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            class="slds-modal slds-fade-in-open slds-modal_large"
+            dir="rtl"
+        >
+            <div class="slds-modal__container">
+                <header
+                    class="slds-modal__header"
+                    style="
+                        background: linear-gradient(
+                            135deg,
+                            #dbeafe 0%,
+                            #bfdbfe 100%
+                        );
+                        border-bottom: 2px solid #3b82f6;
+                    "
+                >
+                    <button
+                        class="slds-button slds-button_icon slds-modal__close"
+                        title="סגור"
+                        onclick={handleCloseModal}
+                        style="color: #1e40af"
+                    >
+                        <svg
+                            class="slds-button__icon slds-button__icon_large"
+                            aria-hidden="true"
+                        >
+                            <use
+                                xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#close"
+                            ></use>
+                        </svg>
+                        <span class="slds-assistive-text">סגור</span>
+                    </button>
+                    <h2 class="slds-modal__title" style="color: #1e40af">
+                        {modalTitle}
+                    </h2>
+                </header>
+                <div
+                    class="slds-modal__content slds-p-around_medium modal-content-wrapper"
+                    style="max-height: 70vh; overflow-y: auto; position: relative;"
+                    ondragover={handleDragOver}
+                    ondragleave={handleDragLeave}
+                    ondrop={handleDrop}
+                >
+                    <!-- Drag-and-drop overlay -->
+                    <template if:true={isDragOver}>
+                        <div class="drop-overlay">
+                            <lightning-icon icon-name="utility:attach" size="large"></lightning-icon>
+                            <p>שחרר לצירוף הקובץ</p>
+                        </div>
+                    </template>
+                    <template if:true={isUploadingDrop}>
+                        <div class="uploading-spinner">
+                            <lightning-spinner alternative-text="מעלה..." size="x-small"></lightning-spinner>
+                            <span>מעלה קבצים...</span>
+                        </div>
+                    </template>
+
+                    <lightning-combobox
+                        name="fromAddress"
+                        label="מאת"
+                        value={modalFromAddress}
+                        options={fromAddressOptions}
+                        onchange={handleModalFromChange}
+                        class="slds-m-bottom_small"
+                        required
+                    >
+                    </lightning-combobox>
+
+                    <!-- To Field with Global Contact Search (Option C) -->
+                    <div class="slds-form-element slds-m-bottom_small">
+                        <label
+                            class="slds-form-element__label"
+                            style="
+                                font-size: 0.75rem;
+                                font-weight: 700;
+                                color: #444;
+                            "
+                        >
+                            <abbr class="slds-required" title="required"
+                                >*</abbr
+                            >
+                            אל
+                        </label>
+                        <div
+                            style="
+                                display: flex;
+                                align-items: center;
+                                gap: 0.5rem;
+                            "
+                        >
+                            <div style="flex: 1">
+                                <lightning-input
+                                    type="text"
+                                    value={modalToAddress}
+                                    onchange={handleModalToChange}
+                                    placeholder="הפרד מספר כתובות בפסיקים"
+                                    variant="label-hidden"
+                                >
+                                </lightning-input>
+                            </div>
+                            <button
+                                type="button"
+                                onclick={handleToggleToContactSearch}
+                                title="חפש אנשי קשר"
+                                style="
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 0.4rem;
+                                    padding: 0.5rem 0.75rem;
+                                    background: linear-gradient(
+                                        135deg,
+                                        #3b82f6 0%,
+                                        #2563eb 100%
+                                    );
+                                    color: white;
+                                    border: none;
+                                    border-radius: 6px;
+                                    font-size: 0.8rem;
+                                    font-weight: 600;
+                                    cursor: pointer;
+                                    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.3);
+                                "
+                            >
+                                <lightning-icon
+                                    icon-name="utility:search"
+                                    size="xx-small"
+                                    style="fill: white"
+                                ></lightning-icon>
+                                <span>חפש</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Global Contact Search for To Field -->
+                    <template if:true={showToContactSearch}>
+                        <div
+                            style="
+                                background: #eff6ff;
+                                border: 1px solid #bfdbfe;
+                                border-radius: 8px;
+                                padding: 0.75rem;
+                                margin-bottom: 0.75rem;
+                            "
+                        >
+                            <lightning-input
+                                type="text"
+                                value={contactSearchTerm}
+                                onchange={handleContactSearchChange}
+                                placeholder="הזן שם או אימייל..."
+                                variant="label-hidden"
+                                class="slds-m-bottom_x-small"
+                            >
+                            </lightning-input>
+                            <template if:true={isSearchingContacts}>
+                                <lightning-spinner
+                                    alternative-text="מחפש..."
+                                    size="small"
+                                ></lightning-spinner>
+                            </template>
+                            <template if:false={isSearchingContacts}>
+                                <template if:true={hasContactSearchResults}>
+                                    <div
+                                        style="
+                                            max-height: 150px;
+                                            overflow-y: auto;
+                                            background: white;
+                                            border: 1px solid #e5e7eb;
+                                            border-radius: 4px;
+                                        "
+                                    >
+                                        <template
+                                            for:each={contactSearchResults}
+                                            for:item="contact"
+                                        >
+                                            <div
+                                                key={contact.contactId}
+                                                data-id={contact.contactId}
+                                                onclick={handleSelectContactForTo}
+                                                style="
+                                                    display: flex;
+                                                    align-items: center;
+                                                    padding: 0.5rem;
+                                                    border-bottom: 1px solid
+                                                        #e5e7eb;
+                                                    cursor: pointer;
+                                                "
+                                            >
+                                                <lightning-icon
+                                                    icon-name="utility:user"
+                                                    size="xx-small"
+                                                    class="slds-m-left_x-small"
+                                                ></lightning-icon>
+                                                <span
+                                                    style="
+                                                        flex: 1;
+                                                        font-size: 0.85rem;
+                                                    "
+                                                    >{contact.displayLabel}</span
+                                                >
+                                                <span
+                                                    style="
+                                                        font-size: 0.7rem;
+                                                        color: #64748b;
+                                                    "
+                                                    >{contact.accountInfo}</span
+                                                >
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </template>
+                        </div>
+                    </template>
+
+                    <!-- CC Field with Global Contact Search -->
+                    <div class="slds-form-element slds-m-bottom_small">
+                        <label
+                            class="slds-form-element__label"
+                            style="
+                                font-size: 0.75rem;
+                                font-weight: 700;
+                                color: #444;
+                            "
+                            >העתק</label
+                        >
+                        <div
+                            style="
+                                display: flex;
+                                align-items: center;
+                                gap: 0.5rem;
+                            "
+                        >
+                            <div style="flex: 1">
+                                <lightning-input
+                                    type="text"
+                                    value={modalCcAddress}
+                                    onchange={handleModalCcChange}
+                                    placeholder="הפרד מספר כתובות בפסיקים"
+                                    variant="label-hidden"
+                                >
+                                </lightning-input>
+                            </div>
+                            <button
+                                type="button"
+                                onclick={handleToggleCcContactSearch}
+                                title="חפש אנשי קשר"
+                                style="
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 0.4rem;
+                                    padding: 0.5rem 0.75rem;
+                                    background: linear-gradient(
+                                        135deg,
+                                        #3b82f6 0%,
+                                        #2563eb 100%
+                                    );
+                                    color: white;
+                                    border: none;
+                                    border-radius: 6px;
+                                    font-size: 0.8rem;
+                                    font-weight: 600;
+                                    cursor: pointer;
+                                    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.3);
+                                "
+                            >
+                                <lightning-icon
+                                    icon-name="utility:search"
+                                    size="xx-small"
+                                    style="fill: white"
+                                ></lightning-icon>
+                                <span>חפש</span>
+                            </button>
+                            <template if:true={hasRelatedContacts}>
+                                <button
+                                    type="button"
+                                    onclick={handleToggleContactsPicker}
+                                    title="אנשי קשר מהרשומה"
+                                    style="
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 0.4rem;
+                                        padding: 0.5rem 0.75rem;
+                                        background: linear-gradient(
+                                            135deg,
+                                            #10b981 0%,
+                                            #059669 100%
+                                        );
+                                        color: white;
+                                        border: none;
+                                        border-radius: 6px;
+                                        font-size: 0.8rem;
+                                        font-weight: 600;
+                                        cursor: pointer;
+                                        box-shadow: 0 2px 4px
+                                            rgba(5, 150, 105, 0.3);
+                                    "
+                                >
+                                    <lightning-icon
+                                        icon-name="utility:user"
+                                        size="xx-small"
+                                        style="fill: white"
+                                    ></lightning-icon>
+                                    <span>קשורים</span>
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Global Contact Search for CC Field -->
+                    <template if:true={showCcContactSearch}>
+                        <div
+                            style="
+                                background: #eff6ff;
+                                border: 1px solid #bfdbfe;
+                                border-radius: 8px;
+                                padding: 0.75rem;
+                                margin-bottom: 0.75rem;
+                            "
+                        >
+                            <lightning-input
+                                type="text"
+                                value={contactSearchTerm}
+                                onchange={handleContactSearchChange}
+                                placeholder="הזן שם או אימייל..."
+                                variant="label-hidden"
+                                class="slds-m-bottom_x-small"
+                            >
+                            </lightning-input>
+                            <template if:true={isSearchingContacts}>
+                                <lightning-spinner
+                                    alternative-text="מחפש..."
+                                    size="small"
+                                ></lightning-spinner>
+                            </template>
+                            <template if:false={isSearchingContacts}>
+                                <template if:true={hasContactSearchResults}>
+                                    <div
+                                        style="
+                                            max-height: 150px;
+                                            overflow-y: auto;
+                                            background: white;
+                                            border: 1px solid #e5e7eb;
+                                            border-radius: 4px;
+                                        "
+                                    >
+                                        <template
+                                            for:each={contactSearchResults}
+                                            for:item="contact"
+                                        >
+                                            <div
+                                                key={contact.contactId}
+                                                data-id={contact.contactId}
+                                                onclick={handleSelectContactForCc}
+                                                style="
+                                                    display: flex;
+                                                    align-items: center;
+                                                    padding: 0.5rem;
+                                                    border-bottom: 1px solid
+                                                        #e5e7eb;
+                                                    cursor: pointer;
+                                                "
+                                            >
+                                                <lightning-icon
+                                                    icon-name="utility:user"
+                                                    size="xx-small"
+                                                    class="slds-m-left_x-small"
+                                                ></lightning-icon>
+                                                <span
+                                                    style="
+                                                        flex: 1;
+                                                        font-size: 0.85rem;
+                                                    "
+                                                    >{contact.displayLabel}</span
+                                                >
+                                                <span
+                                                    style="
+                                                        font-size: 0.7rem;
+                                                        color: #64748b;
+                                                    "
+                                                    >{contact.accountInfo}</span
+                                                >
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </template>
+                        </div>
+                    </template>
+
+                    <!-- Related Contacts Picker (from record) -->
+                    <template if:true={showContactsPicker}>
+                        <div
+                            style="
+                                background: #f0fdf4;
+                                border: 1px solid #86efac;
+                                border-radius: 8px;
+                                padding: 0.75rem;
+                                margin-bottom: 0.75rem;
+                            "
+                        >
+                            <p
+                                style="
+                                    font-size: 0.7rem;
+                                    font-weight: 700;
+                                    color: #15803d;
+                                    text-transform: uppercase;
+                                    margin: 0 0 0.5rem 0;
+                                "
+                            >
+                                אנשי קשר קשורים לרשומה
+                            </p>
+                            <template if:true={isLoadingContacts}>
+                                <lightning-spinner
+                                    alternative-text="טוען..."
+                                    size="small"
+                                ></lightning-spinner>
+                            </template>
+                            <template if:false={isLoadingContacts}>
+                                <div
+                                    style="
+                                        display: flex;
+                                        flex-wrap: wrap;
+                                        gap: 0.5rem;
+                                    "
+                                >
+                                    <template
+                                        for:each={relatedContacts}
+                                        for:item="contact"
+                                    >
+                                        <button
+                                            key={contact.contactId}
+                                            data-id={contact.contactId}
+                                            onclick={handleSelectContact}
+                                            style="
+                                                background: white;
+                                                border: 1px solid #86efac;
+                                                border-radius: 6px;
+                                                padding: 0.4rem 0.75rem;
+                                                font-size: 0.8rem;
+                                                cursor: pointer;
+                                                display: flex;
+                                                align-items: center;
+                                                gap: 0.5rem;
+                                            "
+                                        >
+                                            <lightning-icon
+                                                icon-name="utility:user"
+                                                size="xx-small"
+                                            ></lightning-icon>
+                                            <span>{contact.name}</span>
+                                            <span
+                                                style="
+                                                    color: #64748b;
+                                                    font-size: 0.7rem;
+                                                "
+                                                >({contact.email})</span
+                                            >
+                                        </button>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+
+                    <!-- BCC Address -->
+                    <div class="slds-form-element slds-m-bottom_small">
+                        <label
+                            class="slds-form-element__label"
+                            style="
+                                font-size: 0.75rem;
+                                font-weight: 700;
+                                color: #444;
+                            "
+                            >העתק מוסתר</label
+                        >
+                        <div
+                            style="
+                                display: flex;
+                                align-items: center;
+                                gap: 0.5rem;
+                            "
+                        >
+                            <div style="flex: 1">
+                                <lightning-input
+                                    type="text"
+                                    value={modalBccAddress}
+                                    onchange={handleModalBccChange}
+                                    placeholder="הפרד מספר כתובות בפסיקים"
+                                    variant="label-hidden"
+                                >
+                                </lightning-input>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Template Picker -->
+                    <div class="slds-form-element slds-m-bottom_small">
+                        <div
+                            style="
+                                display: flex;
+                                align-items: center;
+                                gap: 0.5rem;
+                            "
+                        >
+                            <div style="flex: 1">
+                                <lightning-combobox
+                                    name="emailTemplate"
+                                    label="תבנית אימייל"
+                                    value={selectedTemplateId}
+                                    options={templateOptions}
+                                    onchange={handleTemplateChange}
+                                    placeholder="בחר תבנית..."
+                                    disabled={isLoadingTemplates}
+                                >
+                                </lightning-combobox>
+                            </div>
+                            <template if:true={isMergingTemplate}>
+                                <lightning-spinner
+                                    alternative-text="מחיל תבנית..."
+                                    size="small"
+                                    style="margin-top: 1.25rem"
+                                ></lightning-spinner>
+                            </template>
+                        </div>
+                        <template if:true={isLoadingTemplates}>
+                            <p
+                                style="
+                                    font-size: 0.75rem;
+                                    color: #64748b;
+                                    margin-top: 0.25rem;
+                                "
+                            >
+                                טוען תבניות...
+                            </p>
+                        </template>
+                    </div>
+
+                    <!-- Template Record Picker (shown when template has merge fields but no record context) -->
+                    <template if:true={showTemplateRecordPicker}>
+                        <div
+                            style="
+                                background: linear-gradient(
+                                    135deg,
+                                    #fef3c7 0%,
+                                    #fde68a 100%
+                                );
+                                border: 2px solid #f59e0b;
+                                border-radius: 12px;
+                                padding: 1rem;
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            <div
+                                style="
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 0.5rem;
+                                    margin-bottom: 0.75rem;
+                                "
+                            >
+                                <span style="font-size: 1.25rem">📋</span>
+                                <p
+                                    style="
+                                        font-size: 0.85rem;
+                                        font-weight: 700;
+                                        color: #92400e;
+                                        margin: 0;
+                                    "
+                                >
+                                    התבנית מכילה שדות מיזוג - בחר רשומה למילוי
+                                    הערכים
+                                </p>
+                            </div>
+
+                            <!-- Object Type Selection -->
+                            <lightning-combobox
+                                name="templateMergeObjectType"
+                                label="סוג רשומה"
+                                value={templateMergeObjectType}
+                                options={templateMergeObjectOptions}
+                                onchange={handleTemplateMergeObjectChange}
+                                required
+                                class="slds-m-bottom_small"
+                            >
+                            </lightning-combobox>
+
+                            <!-- Search Input -->
+                            <lightning-input
+                                type="text"
+                                label="חיפוש"
+                                value={templateMergeSearchTerm}
+                                onchange={handleTemplateMergeSearchChange}
+                                placeholder="הזן לפחות 2 תווים לחיפוש..."
+                                class="slds-m-bottom_small"
+                                disabled={templateRecordPickerDisabled}
+                            >
+                            </lightning-input>
+
+                            <!-- Search Loading -->
+                            <template if:true={isSearchingTemplateRecords}>
+                                <div
+                                    style="text-align: center; padding: 0.75rem"
+                                >
+                                    <lightning-spinner
+                                        alternative-text="מחפש..."
+                                        size="small"
+                                    ></lightning-spinner>
+                                </div>
+                            </template>
+
+                            <!-- Search Results -->
+                            <template if:false={isSearchingTemplateRecords}>
+                                <template if:true={hasTemplateSearchResults}>
+                                    <div
+                                        style="
+                                            border: 1px solid #e5e7eb;
+                                            border-radius: 8px;
+                                            max-height: 150px;
+                                            overflow-y: auto;
+                                            background: white;
+                                        "
+                                    >
+                                        <template
+                                            for:each={templateMergeSearchResults}
+                                            for:item="result"
+                                        >
+                                            <div
+                                                key={result.recordId}
+                                                data-id={result.recordId}
+                                                onclick={handleSelectTemplateRecord}
+                                                style={result.rowStyle}
+                                            >
+                                                <div
+                                                    style="
+                                                        font-weight: 600;
+                                                        color: #1e293b;
+                                                        font-size: 0.85rem;
+                                                    "
+                                                >
+                                                    {result.name}
+                                                </div>
+                                                <div
+                                                    style="
+                                                        font-size: 0.75rem;
+                                                        color: #64748b;
+                                                    "
+                                                >
+                                                    {result.subtitle}
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+
+                                <!-- No Results -->
+                                <template if:false={hasTemplateSearchResults}>
+                                    <template
+                                        if:true={canSearchTemplateRecords}
+                                    >
+                                        <div
+                                            style="
+                                                text-align: center;
+                                                padding: 1rem;
+                                                color: #64748b;
+                                                font-size: 0.85rem;
+                                            "
+                                        >
+                                            לא נמצאו רשומות.
+                                        </div>
+                                    </template>
+                                </template>
+                            </template>
+
+                            <!-- Selected Record -->
+                            <template if:true={selectedTemplateRecord}>
+                                <div
+                                    style="
+                                        margin-top: 0.75rem;
+                                        padding: 0.75rem;
+                                        background: #dcfce7;
+                                        border: 1px solid #86efac;
+                                        border-radius: 8px;
+                                    "
+                                >
+                                    <p
+                                        style="
+                                            font-size: 0.7rem;
+                                            font-weight: 700;
+                                            color: #15803d;
+                                            text-transform: uppercase;
+                                            margin: 0 0 0.25rem 0;
+                                        "
+                                    >
+                                        רשומה נבחרה
+                                    </p>
+                                    <p
+                                        style="
+                                            font-weight: 600;
+                                            color: #1e293b;
+                                            margin: 0;
+                                            font-size: 0.9rem;
+                                        "
+                                    >
+                                        {selectedTemplateRecord.name}
+                                    </p>
+                                </div>
+                            </template>
+
+                            <!-- Action Buttons -->
+                            <div
+                                style="
+                                    display: flex;
+                                    justify-content: flex-end;
+                                    gap: 0.5rem;
+                                    margin-top: 1rem;
+                                    padding-top: 0.75rem;
+                                    border-top: 1px solid #fcd34d;
+                                "
+                            >
+                                <lightning-button
+                                    label="ביטול"
+                                    onclick={handleCancelTemplateRecordPicker}
+                                >
+                                </lightning-button>
+                                <lightning-button
+                                    label="החל תבנית"
+                                    variant="brand"
+                                    onclick={handleApplyTemplateWithRecord}
+                                    disabled={applyTemplateButtonDisabled}
+                                >
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </template>
+
+                    <lightning-input
+                        type="text"
+                        label="נושא"
+                        value={modalSubject}
+                        onchange={handleModalSubjectChange}
+                        required
+                        class="slds-m-bottom_small"
+                    >
+                    </lightning-input>
+
+                    <!-- Rich Text Editor for Email Body -->
+                    <div class="slds-form-element slds-m-bottom_small">
+                        <label
+                            class="slds-form-element__label"
+                            style="
+                                font-size: 0.75rem;
+                                font-weight: 700;
+                                color: #444;
+                            "
+                        >
+                            <abbr class="slds-required" title="required"
+                                >*</abbr
+                            >
+                            גוף המייל
+                        </label>
+                        <div class="slds-form-element__control">
+                            <lightning-input-rich-text
+                                value={modalBody}
+                                onchange={handleRichTextChange}
+                                formats={richTextFormats}
+                                share-with-entity-id={shareWithEntityId}
+                                disabled-categories=""
+                                placeholder="הקלד את הודעתך כאן..."
+                                style="min-height: 200px"
+                            >
+                            </lightning-input-rich-text>
+                        </div>
+                    </div>
+
+                    <template if:true={hasQuotedText}>
+                        <div
+                            style="
+                                background: #f8fafc;
+                                border: 1px solid #e2e8f0;
+                                border-radius: 8px;
+                                padding: 1rem;
+                                margin-top: 1rem;
+                            "
+                        >
+                            <p
+                                style="
+                                    font-size: 0.7rem;
+                                    font-weight: 700;
+                                    color: #64748b;
+                                    text-transform: uppercase;
+                                    margin: 0 0 0.5rem 0;
+                                "
+                            >
+                                הודעה מקורית (תיכלל)
+                            </p>
+                            <div
+                                class="quoted-text-container"
+                                style="
+                                    font-size: 0.8rem;
+                                    color: #475569;
+                                    max-height: 150px;
+                                    overflow-y: auto;
+                                    border-right: 3px solid #cbd5e1;
+                                    padding-right: 0.75rem;
+                                "
+                            ></div>
+                        </div>
+                    </template>
+
+                    <!-- File Upload with Related Files Picker - Always show -->
+                    <div class="slds-form-element slds-m-top_small">
+                        <label class="slds-form-element__label"
+                            >קבצים מצורפים</label
+                        >
+                        <div
+                            style="
+                                display: flex;
+                                align-items: center;
+                                gap: 0.75rem;
+                                margin-bottom: 0.5rem;
+                            "
+                        >
+                            <template if:true={hasRelatedFiles}>
+                                <button
+                                    type="button"
+                                    onclick={handleToggleFilesPicker}
+                                    title="בחר קובץ מהרשומה"
+                                    style="
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 0.4rem;
+                                        padding: 0.5rem 0.75rem;
+                                        background: linear-gradient(
+                                            135deg,
+                                            #f59e0b 0%,
+                                            #d97706 100%
+                                        );
+                                        color: white;
+                                        border: none;
+                                        border-radius: 6px;
+                                        font-size: 0.8rem;
+                                        font-weight: 600;
+                                        cursor: pointer;
+                                        box-shadow: 0 2px 4px
+                                            rgba(217, 119, 6, 0.3);
+                                    "
+                                >
+                                    <lightning-icon
+                                        icon-name="utility:attach"
+                                        size="xx-small"
+                                        style="fill: white"
+                                    ></lightning-icon>
+                                    <span>📂 קבצים מהרשומה</span>
+                                </button>
+                            </template>
+                            <template if:true={showPickFilesSourceButton}>
+                                <button
+                                    type="button"
+                                    onclick={handleToggleFilesSourcePicker}
+                                    title="חפש רשומה כדי להציג את קבציה"
+                                    style="
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 0.4rem;
+                                        padding: 0.5rem 0.75rem;
+                                        background: linear-gradient(
+                                            135deg,
+                                            #6366f1 0%,
+                                            #4f46e5 100%
+                                        );
+                                        color: white;
+                                        border: none;
+                                        border-radius: 6px;
+                                        font-size: 0.8rem;
+                                        font-weight: 600;
+                                        cursor: pointer;
+                                        box-shadow: 0 2px 4px
+                                            rgba(79, 70, 229, 0.3);
+                                    "
+                                >
+                                    <lightning-icon
+                                        icon-name="utility:search"
+                                        size="xx-small"
+                                        style="fill: white"
+                                    ></lightning-icon>
+                                    <span>🔍 קבצים מרשומה</span>
+                                </button>
+                            </template>
+                        </div>
+
+                        <!-- Files-source Record Picker (new-email mode) -->
+                        <template if:true={showFilesSourcePicker}>
+                            <div
+                                style="
+                                    background: #eef2ff;
+                                    border: 1px solid #c7d2fe;
+                                    border-radius: 8px;
+                                    padding: 0.75rem;
+                                    margin-bottom: 0.75rem;
+                                "
+                            >
+                                <p
+                                    style="
+                                        font-size: 0.7rem;
+                                        font-weight: 700;
+                                        color: #4338ca;
+                                        text-transform: uppercase;
+                                        margin: 0 0 0.5rem 0;
+                                    "
+                                >
+                                    🔍 בחר רשומה כדי להציג את קבציה
+                                </p>
+
+                                <lightning-combobox
+                                    name="filesSourceObjectType"
+                                    label="סוג רשומה"
+                                    value={filesSourceObjectType}
+                                    options={templateMergeObjectOptions}
+                                    onchange={handleFilesSourceObjectChange}
+                                    required
+                                    class="slds-m-bottom_small"
+                                ></lightning-combobox>
+
+                                <lightning-input
+                                    type="text"
+                                    label="חיפוש"
+                                    value={filesSourceSearchTerm}
+                                    onchange={handleFilesSourceSearchChange}
+                                    placeholder="הזן לפחות 2 תווים לחיפוש..."
+                                    class="slds-m-bottom_small"
+                                    disabled={filesSourcePickerDisabled}
+                                ></lightning-input>
+
+                                <template if:true={isSearchingFilesSource}>
+                                    <div
+                                        style="
+                                            text-align: center;
+                                            padding: 0.75rem;
+                                        "
+                                    >
+                                        <lightning-spinner
+                                            alternative-text="מחפש..."
+                                            size="small"
+                                        ></lightning-spinner>
+                                    </div>
+                                </template>
+
+                                <template if:false={isSearchingFilesSource}>
+                                    <template
+                                        if:true={hasFilesSourceSearchResults}
+                                    >
+                                        <div
+                                            style="
+                                                border: 1px solid #e5e7eb;
+                                                border-radius: 8px;
+                                                max-height: 150px;
+                                                overflow-y: auto;
+                                                background: white;
+                                            "
+                                        >
+                                            <template
+                                                for:each={filesSourceSearchResults}
+                                                for:item="result"
+                                            >
+                                                <div
+                                                    key={result.recordId}
+                                                    data-id={result.recordId}
+                                                    onclick={handleSelectFilesSourceRecord}
+                                                    style={result.rowStyle}
+                                                >
+                                                    <div
+                                                        style="
+                                                            font-weight: 600;
+                                                            color: #1e293b;
+                                                            font-size: 0.85rem;
+                                                        "
+                                                    >
+                                                        {result.name}
+                                                    </div>
+                                                    <div
+                                                        style="
+                                                            font-size: 0.75rem;
+                                                            color: #64748b;
+                                                        "
+                                                    >
+                                                        {result.subtitle}
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+
+                                    <template
+                                        if:false={hasFilesSourceSearchResults}
+                                    >
+                                        <template
+                                            if:true={canSearchFilesSource}
+                                        >
+                                            <div
+                                                style="
+                                                    text-align: center;
+                                                    padding: 1rem;
+                                                    color: #64748b;
+                                                    font-size: 0.85rem;
+                                                "
+                                            >
+                                                לא נמצאו רשומות.
+                                            </div>
+                                        </template>
+                                    </template>
+                                </template>
+
+                                <template if:true={selectedFilesSourceRecord}>
+                                    <div
+                                        style="
+                                            margin-top: 0.75rem;
+                                            padding: 0.75rem;
+                                            background: #dcfce7;
+                                            border: 1px solid #86efac;
+                                            border-radius: 8px;
+                                        "
+                                    >
+                                        <p
+                                            style="
+                                                font-size: 0.7rem;
+                                                font-weight: 700;
+                                                color: #15803d;
+                                                text-transform: uppercase;
+                                                margin: 0 0 0.25rem 0;
+                                            "
+                                        >
+                                            רשומה נבחרה
+                                        </p>
+                                        <p
+                                            style="
+                                                font-weight: 600;
+                                                color: #1e293b;
+                                                margin: 0;
+                                                font-size: 0.9rem;
+                                            "
+                                        >
+                                            {selectedFilesSourceRecord.name}
+                                        </p>
+                                    </div>
+                                </template>
+
+                                <div
+                                    style="
+                                        display: flex;
+                                        justify-content: flex-end;
+                                        gap: 0.5rem;
+                                        margin-top: 0.75rem;
+                                        padding-top: 0.75rem;
+                                        border-top: 1px solid #c7d2fe;
+                                    "
+                                >
+                                    <lightning-button
+                                        label="ביטול"
+                                        onclick={handleCancelFilesSourcePicker}
+                                    ></lightning-button>
+                                    <lightning-button
+                                        label="טען קבצים"
+                                        variant="brand"
+                                        onclick={handleApplyFilesSourceRecord}
+                                        disabled={applyFilesSourceButtonDisabled}
+                                    ></lightning-button>
+                                </div>
+                            </div>
+                        </template>
+
+                        <template if:true={fileUploadRecordId}>
+                            <lightning-file-upload
+                                label=""
+                                name="attachments"
+                                accept={acceptedFormats}
+                                record-id={fileUploadRecordId}
+                                onuploadfinished={handleUploadFinished}
+                                multiple
+                            >
+                            </lightning-file-upload>
+                        </template>
+                    </div>
+
+                    <!-- Related Files Picker -->
+                    <template if:true={showFilesPicker}>
+                        <div
+                            style="
+                                background: #fef3c7;
+                                border: 1px solid #fcd34d;
+                                border-radius: 8px;
+                                padding: 0.75rem;
+                                margin-top: 0.75rem;
+                            "
+                        >
+                            <p
+                                style="
+                                    font-size: 0.7rem;
+                                    font-weight: 700;
+                                    color: #92400e;
+                                    text-transform: uppercase;
+                                    margin: 0 0 0.5rem 0;
+                                "
+                            >
+                                📂 קבצים מהרשומה
+                            </p>
+                            <template if:true={isLoadingFiles}>
+                                <lightning-spinner
+                                    alternative-text="טוען..."
+                                    size="small"
+                                ></lightning-spinner>
+                            </template>
+                            <template if:false={isLoadingFiles}>
+                                <div
+                                    style="max-height: 150px; overflow-y: auto"
+                                >
+                                    <template
+                                        for:each={displayedRelatedFiles}
+                                        for:item="file"
+                                    >
+                                        <div
+                                            key={file.contentDocumentId}
+                                            data-id={file.contentDocumentId}
+                                            onclick={handleSelectRelatedFile}
+                                            title={file.actionTitle}
+                                            style={file.rowStyle}
+                                        >
+                                            <lightning-icon
+                                                icon-name="doctype:attachment"
+                                                size="x-small"
+                                                class="slds-m-left_x-small"
+                                            ></lightning-icon>
+                                            <span
+                                                style="
+                                                    flex: 1;
+                                                    font-size: 0.85rem;
+                                                "
+                                                >{file.fullName}</span
+                                            >
+                                            <span
+                                                style="
+                                                    font-size: 0.7rem;
+                                                    color: #64748b;
+                                                    margin: 0 0.5rem;
+                                                "
+                                                >{file.formattedSize}</span
+                                            >
+                                            <lightning-icon
+                                                icon-name={file.actionIconName}
+                                                size="xx-small"
+                                            ></lightning-icon>
+                                            <lightning-button-icon
+                                                icon-name="utility:close"
+                                                variant="bare"
+                                                size="small"
+                                                alternative-text="הסר מהרשימה"
+                                                title="הסר מהרשימה"
+                                                data-id={file.contentDocumentId}
+                                                onclick={handleHideRelatedFile}
+                                                class="slds-m-right_xx-small"
+                                            ></lightning-button-icon>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+
+                    <template if:true={hasAttachments}>
+                        <div
+                            style="
+                                background: #f0fdf4;
+                                border: 1px solid #86efac;
+                                border-radius: 8px;
+                                padding: 1rem;
+                                margin-top: 1rem;
+                            "
+                        >
+                            <p
+                                style="
+                                    font-size: 0.7rem;
+                                    font-weight: 700;
+                                    color: #15803d;
+                                    text-transform: uppercase;
+                                    margin: 0 0 0.5rem 0;
+                                "
+                            >
+                                קבצים מצורפים
+                            </p>
+                            <template for:each={attachedFiles} for:item="file">
+                                <div
+                                    key={file.documentId}
+                                    style="
+                                        display: flex;
+                                        align-items: center;
+                                        padding: 0.5rem 0;
+                                        border-bottom: 1px solid #bbf7d0;
+                                    "
+                                >
+                                    <button
+                                        type="button"
+                                        data-id={file.documentId}
+                                        onclick={handleFilePreview}
+                                        style="display:flex;align-items:center;gap:0.4rem;flex:1;background:none;border:none;padding:0;cursor:pointer;text-align:right;min-width:0;"
+                                    >
+                                        <lightning-icon
+                                            icon-name="doctype:attachment"
+                                            size="x-small"
+                                            class="slds-m-left_x-small"
+                                        ></lightning-icon>
+                                        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;color:#15803d;">{file.name}</span>
+                                    </button>
+                                    <lightning-button-icon
+                                        icon-name="utility:close"
+                                        variant="bare"
+                                        size="small"
+                                        data-id={file.documentId}
+                                        onclick={handleRemoveFile}
+                                        class="slds-m-right_x-small"
+                                    >
+                                    </lightning-button-icon>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer" style="background: #f8fafc">
+                    <lightning-button
+                        label="ביטול"
+                        onclick={handleCloseModal}
+                        disabled={isSending}
+                    ></lightning-button>
+                    <lightning-button
+                        label={sendButtonLabel}
+                        variant="brand"
+                        onclick={handleSendEmail}
+                        disabled={isSending}
+                        class="slds-m-right_x-small"
+                    >
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Link to Record Modal -->
+    <template if:true={showLinkModal}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            class="slds-modal slds-fade-in-open slds-modal_medium"
+            dir="rtl"
+        >
+            <div class="slds-modal__container">
+                <header
+                    class="slds-modal__header"
+                    style="
+                        background: linear-gradient(
+                            90deg,
+                            #7c3aed 0%,
+                            #6d28d9 100%
+                        );
+                    "
+                >
+                    <button
+                        class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        onclick={handleCloseLinkModal}
+                    >
+                        <lightning-icon
+                            icon-name="utility:close"
+                            size="small"
+                        ></lightning-icon>
+                    </button>
+                    <h2 class="slds-modal__title" style="color: white">
+                        🔗 קשר אימייל לרשומה
+                    </h2>
+                </header>
+                <div
+                    class="slds-modal__content slds-p-around_medium"
+                    style="min-height: 300px"
+                >
+                    <!-- Existing Links Section -->
+                    <template if:true={isLoadingLinks}>
+                        <div
+                            style="
+                                text-align: center;
+                                padding: 1rem;
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            <lightning-spinner
+                                alternative-text="טוען קישורים..."
+                                size="small"
+                            ></lightning-spinner>
+                        </div>
+                    </template>
+
+                    <template if:false={isLoadingLinks}>
+                        <template if:true={hasExistingLinks}>
+                            <div
+                                style="
+                                    background: #f0fdf4;
+                                    border: 1px solid #86efac;
+                                    border-radius: 8px;
+                                    padding: 1rem;
+                                    margin-bottom: 1rem;
+                                "
+                            >
+                                <p
+                                    style="
+                                        font-size: 0.75rem;
+                                        font-weight: 700;
+                                        color: #15803d;
+                                        text-transform: uppercase;
+                                        margin: 0 0 0.75rem 0;
+                                    "
+                                >
+                                    🔗 רשומות מקושרות קיימות
+                                </p>
+                                <div
+                                    style="
+                                        display: flex;
+                                        flex-wrap: wrap;
+                                        gap: 0.5rem;
+                                    "
+                                >
+                                    <template
+                                        for:each={existingLinks}
+                                        for:item="link"
+                                    >
+                                        <span
+                                            key={link.recordId}
+                                            style="
+                                                display: inline-flex;
+                                                align-items: center;
+                                                gap: 0.5rem;
+                                                background: white;
+                                                border: 1px solid #86efac;
+                                                border-radius: 6px;
+                                                padding: 0.5rem 0.75rem;
+                                                font-size: 0.85rem;
+                                            "
+                                        >
+                                            <a
+                                                href={link.recordUrl}
+                                                style="
+                                                    display: flex;
+                                                    align-items: center;
+                                                    gap: 0.5rem;
+                                                    text-decoration: none;
+                                                    color: #1e293b;
+                                                "
+                                            >
+                                                <span
+                                                    style="
+                                                        background: #dcfce7;
+                                                        color: #15803d;
+                                                        font-size: 0.65rem;
+                                                        font-weight: 600;
+                                                        padding: 0.15rem 0.4rem;
+                                                        border-radius: 4px;
+                                                    "
+                                                    >{link.objectLabel}</span
+                                                >
+                                                <span style="font-weight: 500"
+                                                    >{link.name}</span
+                                                >
+                                            </a>
+                                            <lightning-button-icon
+                                                icon-name="utility:close"
+                                                variant="bare"
+                                                size="small"
+                                                data-objecttype={link.objectType}
+                                                onclick={handleUnlinkRecord}
+                                                alternative-text="הסר קישור"
+                                                title="הסר קישור"
+                                            >
+                                            </lightning-button-icon>
+                                        </span>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+
+                    <!-- Add New Link Section -->
+                    <div
+                        style="
+                            background: #f8fafc;
+                            border: 1px solid #e2e8f0;
+                            border-radius: 8px;
+                            padding: 1rem;
+                        "
+                    >
+                        <p
+                            style="
+                                font-size: 0.75rem;
+                                font-weight: 700;
+                                color: #64748b;
+                                text-transform: uppercase;
+                                margin: 0 0 0.75rem 0;
+                            "
+                        >
+                            ➕ הוסף קישור חדש
+                        </p>
+
+                        <lightning-combobox
+                            name="linkObjectType"
+                            label="סוג רשומה"
+                            value={linkObjectType}
+                            options={linkObjectTypeOptions}
+                            onchange={handleLinkObjectTypeChange}
+                            class="slds-m-bottom_small"
+                            required
+                        >
+                        </lightning-combobox>
+
+                        <lightning-input
+                            type="text"
+                            label="חפש רשומות"
+                            value={linkSearchTerm}
+                            onchange={handleLinkSearchTermChange}
+                            placeholder="חפש לפי שם, אימייל או ת״ז..."
+                            class="slds-m-bottom_small"
+                            disabled={disabledLinkObjectType}
+                        >
+                        </lightning-input>
+
+                        <template if:true={canCreateNew}>
+                            <template lwc:if={showInlineCreate}>
+                                <div
+                                    style="
+                                        margin-top: 0.75rem;
+                                        padding: 0.75rem;
+                                        background: #ffffff;
+                                        border: 1px solid #cbd5e1;
+                                        border-radius: 6px;
+                                    "
+                                >
+                                    <p
+                                        style="
+                                            font-size: 0.75rem;
+                                            font-weight: 700;
+                                            color: #0f172a;
+                                            margin: 0 0 0.5rem 0;
+                                        "
+                                    >
+                                        {inlineCreateTitle}
+                                    </p>
+
+                                    <template lwc:if={isLoadingRecordTypes}>
+                                        <div
+                                            style="
+                                                text-align: center;
+                                                padding: 0.75rem;
+                                            "
+                                        >
+                                            <lightning-spinner
+                                                alternative-text="טוען..."
+                                                size="small"
+                                            ></lightning-spinner>
+                                        </div>
+                                    </template>
+
+                                    <template lwc:else>
+                                        <lightning-combobox
+                                            name="inlineRecordType"
+                                            label={inlineRecordTypeLabel}
+                                            value={inlineRecordTypeId}
+                                            options={inlineRecordTypeOptions}
+                                            onchange={handleInlineRecordTypeChange}
+                                            class="slds-m-bottom_small"
+                                            required
+                                        ></lightning-combobox>
+
+                                        <template lwc:if={inlineRecordTypeId}>
+                                            <template
+                                                lwc:if={isLifeApplicationCreate}
+                                            >
+                                                <lightning-record-edit-form
+                                                    class="inline-create-form"
+                                                    object-api-name="ProFin__Life_Application__c"
+                                                    record-type-id={inlineRecordTypeId}
+                                                    onsubmit={handleInlineFormSubmit}
+                                                    onsuccess={handleInlineFormSuccess}
+                                                    onerror={handleInlineFormError}
+                                                >
+                                                    <lightning-messages></lightning-messages>
+
+                                                    <div
+                                                        style="
+                                                            display: grid;
+                                                            grid-template-columns: 1fr 1fr;
+                                                            gap: 0.5rem;
+                                                        "
+                                                    >
+                                                        <lightning-input-field
+                                                            field-name="ProFin__Account__c"
+                                                            value={emailDefaultAccountId}
+                                                        ></lightning-input-field>
+                                                        <lightning-input-field
+                                                            field-name="ProFin__Insured_Person__c"
+                                                            value={emailDefaultContactId}
+                                                        ></lightning-input-field>
+                                                        <lightning-input-field
+                                                            field-name="ProFin__Insurance_Company__c"
+                                                        ></lightning-input-field>
+                                                        <lightning-input-field
+                                                            field-name="ProFin__Status__c"
+                                                        ></lightning-input-field>
+                                                        <lightning-input-field
+                                                            field-name="ProFin__Insurance_Start_Date__c"
+                                                        ></lightning-input-field>
+                                                    </div>
+
+                                                    <div
+                                                        class={additionalFieldsClass}
+                                                    >
+                                                        <hr
+                                                            style="
+                                                                margin: 0.75rem
+                                                                    0;
+                                                                border: 0;
+                                                                border-top: 1px
+                                                                    solid
+                                                                    #e2e8f0;
+                                                            "
+                                                        />
+                                                        <div
+                                                            style="
+                                                                display: grid;
+                                                                grid-template-columns: 1fr 1fr;
+                                                                gap: 0.5rem;
+                                                            "
+                                                        >
+                                                            <lightning-input-field
+                                                                field-name="Name"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="OwnerId"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Sub_Status__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Treatment_Prioritization__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Referent__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Sales_Representative__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Lead__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Policy__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Household_Profit_Center__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Agent_Number__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Agent_Name__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Application_Number__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Offer_Description__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Agent_Comments__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Premium_After_Issuance__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Sales_Completion_Note__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Profit_Center__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Expected_Niud_Sum__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Expected_Ongoing_Deposit__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Actual_Ongoing_Deposit__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Actual_Pension_Transfers__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Expected_Pension_Transfers__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Expected_Date_Of_Funds_Receipt__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Insurance_Continuity__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Service_Agreement_Complementary_Medici__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Expected_One_Time_Deposit__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Archive_Reason__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Archived_Application_Replaced_By__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Date_To_Follow__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Description__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Effective_Date__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Operation_Action_Type__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Cancellation_Transfer_During_Sale__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Maximum_End_Treatment_Time__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Agent_number_from_Cancellation_Policy__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Insured_Person_Mobile_Phone__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Insured_Person_National_ID__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Insured_Person_Birthday__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Secondary_Insured__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Secondary_Insured_National_Id__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Secondary_Insured_Birthday__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Childrens_And_Insured_IDs__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Expected_Monthly_Premium__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Discount_First_Year__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Discount_Second_Year__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Discount_Third_Year__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Discount_Forth_Year__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Discount_Fifth_Year__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Discount_Sixth_Year__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Discount_Remarks__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Application_Stage_After_Refl_Reject__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Expected_Annual_Premium__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Sum_Insured__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Direct_Debit__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Rejection_Note_for_the_Agent__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Reject_Type__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Rejection_Reflection_Note__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Rejection_Handling_Note__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Rejection_Handling_Reflection_Note__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Policy_Number_To_Update__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Will_Additional_Policies_Be_Issued_from__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Mortgage_Bank__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Monthly_Premium__c"
+                                                            ></lightning-input-field>
+                                                        </div>
+                                                    </div>
+
+                                                    <div
+                                                        style="
+                                                            display: flex;
+                                                            justify-content: space-between;
+                                                            gap: 0.5rem;
+                                                            margin-top: 0.75rem;
+                                                            flex-wrap: wrap;
+                                                        "
+                                                    >
+                                                        <lightning-button
+                                                            label={inlineToggleLabel}
+                                                            icon-name="utility:expand_alt"
+                                                            variant="neutral"
+                                                            onclick={toggleInlineFields}
+                                                        ></lightning-button>
+
+                                                        <div
+                                                            style="
+                                                                display: flex;
+                                                                gap: 0.5rem;
+                                                            "
+                                                        >
+                                                            <lightning-button
+                                                                label="ביטול"
+                                                                variant="neutral"
+                                                                onclick={handleCancelInlineCreate}
+                                                                disabled={isCreatingNewRecord}
+                                                            ></lightning-button>
+                                                            <lightning-button
+                                                                label="צור וקשר"
+                                                                variant="brand"
+                                                                icon-name="utility:save"
+                                                                type="submit"
+                                                                disabled={isCreatingNewRecord}
+                                                            ></lightning-button>
+                                                        </div>
+                                                    </div>
+
+                                                    <template
+                                                        lwc:if={isCreatingNewRecord}
+                                                    >
+                                                        <div
+                                                            style="
+                                                                text-align: center;
+                                                                margin-top: 0.5rem;
+                                                            "
+                                                        >
+                                                            <lightning-spinner
+                                                                alternative-text="יוצר..."
+                                                                size="small"
+                                                            ></lightning-spinner>
+                                                        </div>
+                                                    </template>
+                                                </lightning-record-edit-form>
+                                            </template>
+
+                                            <template lwc:if={isContactCreate}>
+                                                <lightning-record-edit-form
+                                                    class="inline-create-form"
+                                                    object-api-name="Contact"
+                                                    record-type-id={inlineRecordTypeId}
+                                                    onsubmit={handleInlineFormSubmit}
+                                                    onsuccess={handleInlineFormSuccess}
+                                                    onerror={handleInlineFormError}
+                                                >
+                                                    <lightning-messages></lightning-messages>
+
+                                                    <div
+                                                        style="
+                                                            display: grid;
+                                                            grid-template-columns: 1fr 1fr;
+                                                            gap: 0.5rem;
+                                                        "
+                                                    >
+                                                        <lightning-input-field
+                                                            field-name="FirstName"
+                                                        ></lightning-input-field>
+                                                        <lightning-input-field
+                                                            field-name="LastName"
+                                                        ></lightning-input-field>
+                                                        <lightning-input-field
+                                                            field-name="AccountId"
+                                                            value={emailDefaultAccountId}
+                                                        ></lightning-input-field>
+                                                        <lightning-input-field
+                                                            field-name="Email"
+                                                        ></lightning-input-field>
+                                                        <lightning-input-field
+                                                            field-name="MobilePhone"
+                                                        ></lightning-input-field>
+                                                    </div>
+
+                                                    <div
+                                                        class={additionalFieldsClass}
+                                                    >
+                                                        <hr
+                                                            style="
+                                                                margin: 0.75rem
+                                                                    0;
+                                                                border: 0;
+                                                                border-top: 1px
+                                                                    solid
+                                                                    #e2e8f0;
+                                                            "
+                                                        />
+                                                        <div
+                                                            style="
+                                                                display: grid;
+                                                                grid-template-columns: 1fr 1fr;
+                                                                gap: 0.5rem;
+                                                            "
+                                                        >
+                                                            <lightning-input-field
+                                                                field-name="Birthdate"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="GenderIdentity"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="Phone"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Contact_Date__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Agent__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Agent_Number__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Profit_Center__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Id_Type__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__National_ID__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__ID_Issue_Date__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Employment_Status__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Marital_Status__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Household__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Client_Status__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="MailingAddress"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="LeadSource"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Source_Lead_Of_Contact__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Contact_Origin_Source_Account__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Contact_Origin_Source_Campaign__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Contact_Origin_Source_Contact__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="ProFin__Contact_Origin_Source_Employee__c"
+                                                            ></lightning-input-field>
+                                                            <lightning-input-field
+                                                                field-name="OwnerId"
+                                                            ></lightning-input-field>
+                                                        </div>
+                                                    </div>
+
+                                                    <div
+                                                        style="
+                                                            display: flex;
+                                                            justify-content: space-between;
+                                                            gap: 0.5rem;
+                                                            margin-top: 0.75rem;
+                                                            flex-wrap: wrap;
+                                                        "
+                                                    >
+                                                        <lightning-button
+                                                            label={inlineToggleLabel}
+                                                            icon-name="utility:expand_alt"
+                                                            variant="neutral"
+                                                            onclick={toggleInlineFields}
+                                                        ></lightning-button>
+
+                                                        <div
+                                                            style="
+                                                                display: flex;
+                                                                gap: 0.5rem;
+                                                            "
+                                                        >
+                                                            <lightning-button
+                                                                label="ביטול"
+                                                                variant="neutral"
+                                                                onclick={handleCancelInlineCreate}
+                                                                disabled={isCreatingNewRecord}
+                                                            ></lightning-button>
+                                                            <lightning-button
+                                                                label="צור וקשר"
+                                                                variant="brand"
+                                                                icon-name="utility:save"
+                                                                type="submit"
+                                                                disabled={isCreatingNewRecord}
+                                                            ></lightning-button>
+                                                        </div>
+                                                    </div>
+
+                                                    <template
+                                                        lwc:if={isCreatingNewRecord}
+                                                    >
+                                                        <div
+                                                            style="
+                                                                text-align: center;
+                                                                margin-top: 0.5rem;
+                                                            "
+                                                        >
+                                                            <lightning-spinner
+                                                                alternative-text="יוצר..."
+                                                                size="small"
+                                                            ></lightning-spinner>
+                                                        </div>
+                                                    </template>
+                                                </lightning-record-edit-form>
+                                            </template>
+                                        </template>
+
+                                        <template lwc:else>
+                                            <div
+                                                style="
+                                                    display: flex;
+                                                    justify-content: flex-end;
+                                                    gap: 0.5rem;
+                                                    margin-top: 0.5rem;
+                                                "
+                                            >
+                                                <lightning-button
+                                                    label="ביטול"
+                                                    variant="neutral"
+                                                    onclick={handleCancelInlineCreate}
+                                                ></lightning-button>
+                                            </div>
+                                        </template>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <template lwc:else>
+                                <div
+                                    style="
+                                        display: flex;
+                                        justify-content: flex-end;
+                                    "
+                                >
+                                    <lightning-button
+                                        label={createNewLabel}
+                                        icon-name="utility:add"
+                                        variant="neutral"
+                                        onclick={handleCreateNewLinkRecord}
+                                    ></lightning-button>
+                                </div>
+                            </template>
+                        </template>
+                    </div>
+
+                    <!-- Search results area (fixed min-height to prevent layout jumps while typing) -->
+                    <div
+                        style="
+                            min-height: 220px;
+                            margin-top: 1rem;
+                            position: relative;
+                        "
+                    >
+                        <template if:true={isSearching}>
+                            <div style="text-align: center; padding: 1rem">
+                                <lightning-spinner
+                                    alternative-text="מחפש..."
+                                    size="small"
+                                ></lightning-spinner>
+                            </div>
+                        </template>
+                        <template if:false={isSearching}>
+                            <template if:true={hasLinkSearchResults}>
+                                <div
+                                    style="
+                                        border: 1px solid #e5e7eb;
+                                        border-radius: 8px;
+                                        max-height: 220px;
+                                        overflow-y: auto;
+                                    "
+                                >
+                                    <template
+                                        for:each={linkSearchResults}
+                                        for:item="result"
+                                    >
+                                        <div
+                                            key={result.recordId}
+                                            data-id={result.recordId}
+                                            onclick={handleSelectLinkRecord}
+                                            style={result.rowStyle}
+                                        >
+                                            <div
+                                                style="
+                                                    font-weight: 600;
+                                                    color: #1e293b;
+                                                "
+                                            >
+                                                {result.name}
+                                            </div>
+                                            <div
+                                                style="
+                                                    font-size: 0.8rem;
+                                                    color: #64748b;
+                                                "
+                                            >
+                                                {result.subtitle}
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                            <template if:false={hasLinkSearchResults}>
+                                <template if:true={canSearch}>
+                                    <div
+                                        style="
+                                            text-align: center;
+                                            padding: 2rem;
+                                            color: #64748b;
+                                        "
+                                    >
+                                        <p>לא נמצאו רשומות התואמות לחיפוש.</p>
+                                    </div>
+                                </template>
+                            </template>
+                        </template>
+                    </div>
+
+                    <!-- Selected Record Display -->
+                    <template if:true={selectedLinkRecord}>
+                        <div
+                            style="
+                                margin-top: 1rem;
+                                padding: 1rem;
+                                background: #dbeafe;
+                                border: 1px solid #93c5fd;
+                                border-radius: 8px;
+                            "
+                        >
+                            <p
+                                style="
+                                    font-size: 0.7rem;
+                                    font-weight: 700;
+                                    color: #1d4ed8;
+                                    text-transform: uppercase;
+                                    margin: 0 0 0.25rem 0;
+                                "
+                            >
+                                רשומה נבחרה להוספה
+                            </p>
+                            <p
+                                style="
+                                    font-weight: 600;
+                                    color: #1e293b;
+                                    margin: 0;
+                                "
+                            >
+                                {selectedLinkRecord.name}
+                            </p>
+                            <p
+                                style="
+                                    font-size: 0.8rem;
+                                    color: #64748b;
+                                    margin: 0;
+                                "
+                            >
+                                {selectedLinkRecord.subtitle}
+                            </p>
+                        </div>
+                    </template>
+
+                    <!-- Notes Field (only when linking to הצעה / Life Application) -->
+                    <template if:true={showLinkNotesField}>
+                        <div
+                            style="
+                                margin-top: 1rem;
+                                padding: 1rem;
+                                background: #fef9c3;
+                                border: 1px solid #fde047;
+                                border-radius: 8px;
+                            "
+                        >
+                            <p
+                                style="
+                                    font-size: 0.7rem;
+                                    font-weight: 700;
+                                    color: #854d0e;
+                                    text-transform: uppercase;
+                                    margin: 0 0 0.5rem 0;
+                                "
+                            >
+                                ✏️ הוספת הערות לאימייל
+                            </p>
+                            <p
+                                style="
+                                    font-size: 0.75rem;
+                                    color: #78350f;
+                                    margin: 0 0 0.5rem 0;
+                                "
+                            >
+                                ההערות יישמרו על רשומת האימייל.
+                            </p>
+                            <lightning-textarea
+                                label="הערות"
+                                variant="label-hidden"
+                                value={linkNotesText}
+                                onchange={handleLinkNotesChange}
+                                placeholder="הזן הערות (לא חובה)..."
+                                max-length="32768"
+                            >
+                            </lightning-textarea>
+                        </div>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer" style="background: #f8fafc">
+                    <lightning-button
+                        label="סגור"
+                        onclick={handleCloseLinkModal}
+                        disabled={isLinking}
+                    ></lightning-button>
+                    <lightning-button
+                        label={linkButtonLabel}
+                        variant="brand"
+                        onclick={handleConfirmLink}
+                        disabled={linkButtonDisabled}
+                        class="slds-m-right_x-small"
+                    >
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Link Files to Record Modal -->
+    <template if:true={showFileLinkModal}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            class="slds-modal slds-fade-in-open slds-modal_medium"
+            dir="rtl"
+        >
+            <div class="slds-modal__container">
+                <header
+                    class="slds-modal__header"
+                    style="
+                        background: linear-gradient(
+                            90deg,
+                            #f59e0b 0%,
+                            #d97706 100%
+                        );
+                    "
+                >
+                    <button
+                        class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        onclick={handleCloseFileLinkModal}
+                    >
+                        <lightning-icon
+                            icon-name="utility:close"
+                            size="small"
+                        ></lightning-icon>
+                    </button>
+                    <h2 class="slds-modal__title" style="color: white">
+                        {fileLinkModalTitle}
+                    </h2>
+                </header>
+                <div
+                    class="slds-modal__content slds-p-around_medium"
+                    style="min-height: 300px"
+                >
+                    <div
+                        style="
+                            background: #fef3c7;
+                            border: 1px solid #fcd34d;
+                            border-radius: 8px;
+                            padding: 1rem;
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        <p
+                            style="
+                                font-size: 0.85rem;
+                                color: #92400e;
+                                margin: 0;
+                            "
+                        >
+                            בחר את הרשומה שאליה יישמרו הקבצים שנבחרו. הקבצים
+                            ימשיכו להיות זמינים גם דרך האימייל המקורי.
+                        </p>
+                    </div>
+
+                    <div
+                        style="
+                            background: #f8fafc;
+                            border: 1px solid #e2e8f0;
+                            border-radius: 8px;
+                            padding: 1rem;
+                        "
+                    >
+                        <p
+                            style="
+                                font-size: 0.75rem;
+                                font-weight: 700;
+                                color: #64748b;
+                                text-transform: uppercase;
+                                margin: 0 0 0.75rem 0;
+                            "
+                        >
+                            ➕ בחר רשומת יעד
+                        </p>
+
+                        <lightning-combobox
+                            name="fileLinkObjectType"
+                            label="סוג רשומה"
+                            value={fileLinkObjectType}
+                            options={fileLinkObjectTypeOptions}
+                            onchange={handleFileLinkObjectTypeChange}
+                            class="slds-m-bottom_small"
+                            required
+                        >
+                        </lightning-combobox>
+
+                        <lightning-input
+                            type="text"
+                            label="חפש רשומות"
+                            value={fileLinkSearchTerm}
+                            onchange={handleFileLinkSearchTermChange}
+                            placeholder="חפש לפי שם, אימייל או ת״ז..."
+                            class="slds-m-bottom_small"
+                            disabled={fileLinkDisabledObjectType}
+                        >
+                        </lightning-input>
+                    </div>
+
+                    <div
+                        style="
+                            min-height: 220px;
+                            margin-top: 1rem;
+                            position: relative;
+                        "
+                    >
+                        <template if:true={isSearchingFileLink}>
+                            <div style="text-align: center; padding: 1rem">
+                                <lightning-spinner
+                                    alternative-text="מחפש..."
+                                    size="small"
+                                ></lightning-spinner>
+                            </div>
+                        </template>
+                        <template if:false={isSearchingFileLink}>
+                            <template if:true={hasFileLinkSearchResults}>
+                                <div
+                                    style="
+                                        border: 1px solid #e5e7eb;
+                                        border-radius: 8px;
+                                        max-height: 220px;
+                                        overflow-y: auto;
+                                    "
+                                >
+                                    <template
+                                        for:each={fileLinkSearchResults}
+                                        for:item="result"
+                                    >
+                                        <div
+                                            key={result.recordId}
+                                            data-id={result.recordId}
+                                            onclick={handleSelectFileLinkRecord}
+                                            style={result.rowStyle}
+                                        >
+                                            <div
+                                                style="
+                                                    font-weight: 600;
+                                                    color: #1e293b;
+                                                "
+                                            >
+                                                {result.name}
+                                            </div>
+                                            <div
+                                                style="
+                                                    font-size: 0.8rem;
+                                                    color: #64748b;
+                                                "
+                                            >
+                                                {result.subtitle}
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                            <template if:false={hasFileLinkSearchResults}>
+                                <template if:true={canSearchFileLink}>
+                                    <div
+                                        style="
+                                            text-align: center;
+                                            padding: 2rem;
+                                            color: #64748b;
+                                        "
+                                    >
+                                        <p>לא נמצאו רשומות התואמות לחיפוש.</p>
+                                    </div>
+                                </template>
+                            </template>
+                        </template>
+                    </div>
+
+                    <template if:true={selectedFileLinkRecord}>
+                        <div
+                            style="
+                                margin-top: 1rem;
+                                padding: 1rem;
+                                background: #dbeafe;
+                                border: 1px solid #93c5fd;
+                                border-radius: 8px;
+                            "
+                        >
+                            <p
+                                style="
+                                    font-size: 0.7rem;
+                                    font-weight: 700;
+                                    color: #1d4ed8;
+                                    text-transform: uppercase;
+                                    margin: 0 0 0.25rem 0;
+                                "
+                            >
+                                רשומה נבחרה לשיוך
+                            </p>
+                            <p
+                                style="
+                                    font-weight: 600;
+                                    color: #1e293b;
+                                    margin: 0;
+                                "
+                            >
+                                {selectedFileLinkRecord.name}
+                            </p>
+                            <p
+                                style="
+                                    font-size: 0.8rem;
+                                    color: #64748b;
+                                    margin: 0;
+                                "
+                            >
+                                {selectedFileLinkRecord.subtitle}
+                            </p>
+                        </div>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer" style="background: #f8fafc">
+                    <lightning-button
+                        label="ביטול"
+                        onclick={handleCloseFileLinkModal}
+                        disabled={isLinkingFiles}
+                    ></lightning-button>
+                    <lightning-button
+                        label={fileLinkButtonLabel}
+                        variant="brand"
+                        onclick={handleConfirmFileLink}
+                        disabled={fileLinkButtonDisabled}
+                        class="slds-m-right_x-small"
+                    >
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Create Task Modal -->
+    <template if:true={showTaskModal}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            class="slds-modal slds-fade-in-open slds-modal_medium"
+            dir="rtl"
+        >
+            <div class="slds-modal__container">
+                <header
+                    class="slds-modal__header"
+                    style="
+                        background: linear-gradient(
+                            135deg,
+                            #dbeafe 0%,
+                            #bfdbfe 100%
+                        );
+                        border-bottom: 2px solid #3b82f6;
+                    "
+                >
+                    <button
+                        class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="סגור"
+                        onclick={handleCloseTaskModal}
+                    >
+                        <svg
+                            class="slds-button__icon slds-button__icon_large"
+                            aria-hidden="true"
+                            style="fill: #1e40af"
+                        >
+                            <use
+                                xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#close"
+                            ></use>
+                        </svg>
+                        <span class="slds-assistive-text">סגור</span>
+                    </button>
+                    <h2 class="slds-modal__title" style="color: #1e40af">
+                        📋 צור משימה מאימייל
+                    </h2>
+                </header>
+                <div
+                    class="slds-modal__content slds-p-around_medium"
+                    style="min-height: 200px"
+                >
+                    <div
+                        style="
+                            background: #eff6ff;
+                            border: 1px solid #bfdbfe;
+                            border-radius: 8px;
+                            padding: 1rem;
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        <p
+                            style="
+                                margin: 0;
+                                font-size: 0.85rem;
+                                color: #1e40af;
+                            "
+                        >
+                            <strong>פרטי משימה:</strong><br />
+                            נושא:
+                            <span style="font-weight: 600">אימייל נכנס</span
+                            ><br />
+                            תאריך יעד: <span style="font-weight: 600">היום</span
+                            ><br />
+                            סטטוס: <span style="font-weight: 600">פתוח</span>
+                        </p>
+                    </div>
+
+                    <template if:true={isLoadingUsers}>
+                        <div style="text-align: center; padding: 2rem">
+                            <lightning-spinner
+                                alternative-text="טוען משתמשים..."
+                                size="small"
+                            ></lightning-spinner>
+                        </div>
+                    </template>
+
+                    <template if:false={isLoadingUsers}>
+                        <lightning-combobox
+                            name="assignedTo"
+                            label="הקצה ל"
+                            value={taskAssignedTo}
+                            options={userOptions}
+                            onchange={handleTaskAssignedToChange}
+                            required
+                            placeholder="בחר משתמש..."
+                        >
+                        </lightning-combobox>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer" style="background: #f8fafc">
+                    <lightning-button
+                        label="ביטול"
+                        onclick={handleCloseTaskModal}
+                        disabled={isCreatingTask}
+                    ></lightning-button>
+                    <lightning-button
+                        label={taskButtonLabel}
+                        variant="brand"
+                        onclick={handleConfirmCreateTask}
+                        disabled={taskButtonDisabled}
+                        class="slds-m-right_x-small"
+                    >
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Note editor modal — opens when the pencil icon next to an email
+         is clicked. Saves to ProFin__Email_Correspondence__c.Note__c. -->
+    <template if:true={noteEditorOpen}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            class="slds-modal slds-fade-in-open slds-modal_small"
+        >
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-modal__title">הערה למייל</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-textarea
+                        name="note"
+                        label="הערה"
+                        value={noteDraft}
+                        max-length="32000"
+                        onchange={handleNoteDraftChange}
+                        placeholder="הוסף הערה פנימית למייל זה (לא נשלחת למקבל)"
+                    ></lightning-textarea>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        label="ביטול"
+                        variant="neutral"
+                        onclick={handleCloseNoteEditor}
+                        class="slds-m-right_x-small"
+                    ></lightning-button>
+                    <lightning-button
+                        label="שמור"
+                        variant="brand"
+                        onclick={handleSaveNote}
+                        disabled={noteSaving}
+                    ></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deposit_Allocation_Steps</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(Deposit_Allocation_Steps__c),
+    OR(
+        AND(
+            ISPICKVAL(Deposit_Allocation_Steps__c, &quot;Monitoring Allocation on the Website Based on Amount Accuracy and Value Date&quot;),
+            NOT(Has_Stage_1_Been_Completed__c)
+        ),
+        AND(
+            ISPICKVAL(Deposit_Allocation_Steps__c, &quot;Sending an Updated Deposit Report to the Agent/Client&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c)
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>You must complete the previous steps before proceeding to this step!</errorMessage>
+</ValidationRule>

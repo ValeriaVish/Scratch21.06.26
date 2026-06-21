@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Load_Status__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Load Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Processing</fullName>
+                <default>false</default>
+                <label>Processing</label>
+            </value>
+            <value>
+                <fullName>Waiting For Data</fullName>
+                <default>false</default>
+                <label>Waiting For Data</label>
+            </value>
+            <value>
+                <fullName>Partial Data Received</fullName>
+                <default>false</default>
+                <label>Partial Data Received</label>
+            </value>
+            <value>
+                <fullName>Failed</fullName>
+                <default>false</default>
+                <label>Failed</label>
+            </value>
+            <value>
+                <fullName>Completed</fullName>
+                <default>false</default>
+                <label>Completed</label>
+            </value>
+            <value>
+                <fullName>Completed with errors</fullName>
+                <default>false</default>
+                <label>Completed with errors</label>
+            </value>
+            <value>
+                <fullName>All Carriers Responded (More May Arrive)</fullName>
+                <default>false</default>
+                <label>All Carriers Responded (More May Arrive)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Flow File List Viewer</masterLabel>
+    <description
+    >Displays a list of files linked to a record with refresh and delete capabilities.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property
+                name="recordId"
+                type="String"
+                label="Record ID"
+                required="true"
+                description="ID of the record to show files for (e.g., {!recordId})"
+            />
+            <property
+                name="title"
+                type="String"
+                label="Title"
+                description="Header text displayed above the file list. Defaults to translated 'Uploaded documents'"
+            />
+            <property
+                name="showDeleteButton"
+                type="Boolean"
+                label="Show Delete Button"
+                default="true"
+                description="Whether to show delete action on each file row"
+            />
+            <property
+                name="refreshButtonLabel"
+                type="String"
+                label="Refresh Button Label"
+                description="Label for the refresh button. Defaults to translated 'Check uploaded files'"
+            />
+            <property
+                name="flowStartTime"
+                type="DateTime"
+                label="Flow Start Time"
+                description="Only show files uploaded after this time (e.g., {!flowStartTime})"
+            />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

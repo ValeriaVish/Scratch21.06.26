@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mortgage_Sum_Needed__c</fullName>
+    <deprecated>false</deprecated>
+    <description>סכום משכנתא נדרשת מתהליך ייעוץ משכנתא המקושר להגשה לבנק הזו</description>
+    <externalId>false</externalId>
+    <formula>Mortgage_Consult__r.Mortgage_Sum_Needed__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Mortgage Sum Needed</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

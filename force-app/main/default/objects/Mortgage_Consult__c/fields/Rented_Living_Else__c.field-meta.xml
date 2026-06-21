@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rented_Living_Else__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Rented Living Else</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Rented</fullName>
+                <default>false</default>
+                <label>Rented</label>
+            </value>
+            <value>
+                <fullName>Living</fullName>
+                <default>false</default>
+                <label>Living</label>
+            </value>
+            <value>
+                <fullName>Else</fullName>
+                <default>false</default>
+                <label>Else</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Independent_Investment_Provident_Fu2</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISPICKVAL(New_Independent_Investment_Provident_Fun__c, &quot;Has the Task Been Completed?&quot;),
+ISCHANGED(New_Independent_Investment_Provident_Fun__c),
+OR(
+NOT(Has_Stage_1_Been_Completed__c),
+NOT(Has_Stage_2_Been_Completed__c),
+NOT(Has_Stage_3_Been_Completed__c),
+NOT(Has_Stage_4_Been_Completed__c),
+NOT(Has_the_Task_Been_Completed__c)
+)
+)</errorConditionFormula>
+    <errorMessage>Cannot Proceed to This Stage Until All Steps and the Task Are Completed.</errorMessage>
+</ValidationRule>

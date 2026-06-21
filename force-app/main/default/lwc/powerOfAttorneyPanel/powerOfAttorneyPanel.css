@@ -1,0 +1,494 @@
+:host {
+    --c-primary: #4f6ef7;
+    --c-primary-dark: #3b53d9;
+    --c-primary-light: #f0f3ff;
+    --c-success: #10b981;
+    --c-success-light: #ecfdf5;
+    --c-error: #ef4444;
+    --c-error-light: #fef2f2;
+    --c-warn: #f59e0b;
+    --c-warn-light: #fffbeb;
+    --c-text: #0f172a;
+    --c-text-sec: #64748b;
+    --c-text-muted: #94a3b8;
+    --c-border: #e2e8f0;
+    --c-bg: #f8fafc;
+    --c-surface: #ffffff;
+}
+
+.poa-container {
+    direction: rtl;
+}
+.loading-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 48px;
+}
+.panel {
+    padding: 0;
+}
+
+/* ─── Refresh ─── */
+.refresh-row {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 10px;
+}
+.btn-refresh {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--c-text-sec);
+}
+.btn-refresh:hover {
+    background: var(--c-primary-light);
+    border-color: var(--c-primary);
+    color: var(--c-primary);
+}
+
+/* ─── Grid ─── */
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+/* ─── Cards ─── */
+.card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--c-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--c-primary-light);
+}
+
+/* ─── Rows ─── */
+.doc-row,
+.channel-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    margin-bottom: 4px;
+    border: 1px solid transparent;
+    transition:
+        background 0.15s,
+        border-color 0.15s;
+}
+.doc-row:hover,
+.channel-row:hover {
+    background: var(--c-primary-light);
+    border-color: rgba(79, 110, 247, 0.12);
+}
+
+/* ── Sent state – bold & prominent ── */
+.doc-row.is-sent,
+.channel-row.is-sent {
+    background: var(--c-success-light);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    cursor: default;
+}
+.doc-row.is-sent .doc-name {
+    color: var(--c-text);
+    font-weight: 600;
+}
+.channel-row.is-sent .channel-label {
+    color: var(--c-text);
+    font-weight: 600;
+}
+.doc-row.is-sent .cb-custom,
+.channel-row.is-sent .cb-custom {
+    display: none;
+}
+
+/* ── Blocked state – muted ── */
+.doc-row.is-blocked,
+.channel-row.is-blocked {
+    background: var(--c-bg);
+    border: 1px solid var(--c-border);
+    cursor: default;
+}
+.doc-row.is-blocked .doc-name,
+.channel-row.is-blocked .channel-label {
+    color: var(--c-text-muted);
+}
+.doc-row.is-blocked .cb-custom,
+.channel-row.is-blocked .cb-custom {
+    display: none;
+}
+.channel-row.is-blocked .channel-icon-wrap {
+    opacity: 0.35;
+}
+
+.doc-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--c-text);
+    flex: 1;
+}
+
+/* ─── Channel Icon ─── */
+.channel-icon-wrap {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.wa-bg {
+    background: #dcfce7;
+    color: #16a34a;
+}
+.sms-bg {
+    background: #e0e7ff;
+    color: #4f46e5;
+}
+.email-bg {
+    background: #fef3c7;
+    color: #d97706;
+}
+.link-bg {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.channel-label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--c-text);
+    flex: 1;
+}
+
+/* ─── Checkbox ─── */
+.cb-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.cb-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--c-border);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--c-surface);
+}
+
+.cb-custom::after {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 10px;
+    border: solid transparent;
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+    margin-top: -2px;
+}
+
+/* Checked */
+.cb-input:checked + .cb-custom {
+    background: var(--c-primary);
+    border-color: var(--c-primary);
+}
+.cb-input:checked + .cb-custom::after {
+    border-color: #fff;
+}
+
+/* Disabled checkbox */
+.cb-input:disabled + .cb-custom {
+    opacity: 0.35;
+    background: var(--c-bg);
+}
+
+/* ─── Badges ─── */
+.badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    margin-right: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.badge-sent {
+    background: var(--c-success-light);
+    color: var(--c-success);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+.badge-warn {
+    background: var(--c-warn-light);
+    color: #b45309;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+.badge-generated {
+    background: var(--c-primary-light);
+    color: var(--c-primary-dark);
+    border: 1px solid rgba(79, 110, 247, 0.2);
+}
+
+/* ─── Bottom Row ─── */
+.bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--c-border);
+    margin-top: 4px;
+}
+
+.approval-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--c-text);
+    position: relative;
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+.approval-check:hover {
+    background: var(--c-primary-light);
+}
+
+.send-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 28px;
+    background: var(--c-primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    min-height: 42px;
+    min-width: 140px;
+    box-shadow: 0 2px 8px rgba(79, 110, 247, 0.3);
+    transition: all 0.15s;
+}
+.btn-send:hover:not([disabled]) {
+    background: var(--c-primary-dark);
+    box-shadow: 0 4px 16px rgba(79, 110, 247, 0.4);
+    transform: translateY(-1px);
+}
+.btn-send[disabled] {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.btn-forms {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--c-surface);
+    color: var(--c-primary);
+    border: 2px solid var(--c-primary);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    min-height: 42px;
+    white-space: nowrap;
+    transition: all 0.15s;
+}
+.btn-forms:hover:not([disabled]) {
+    background: var(--c-primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(79, 110, 247, 0.3);
+    transform: translateY(-1px);
+}
+.btn-forms[disabled] {
+    opacity: 0.4;
+    cursor: wait;
+}
+
+/* ─── Family Members ─── */
+.family-section {
+    padding-top: 14px;
+    border-top: 1px solid var(--c-border);
+    margin-top: 4px;
+}
+.family-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.family-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.family-item:hover {
+    background: var(--c-primary-light);
+    border-color: rgba(79, 110, 247, 0.15);
+}
+.family-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--c-text);
+}
+.family-id {
+    font-size: 11px;
+    color: var(--c-text-muted);
+    direction: ltr;
+}
+
+/* ─── Document Link ─── */
+.doc-link-row {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--c-border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.doc-link-icon {
+    color: var(--c-text-muted);
+    flex-shrink: 0;
+}
+.doc-link-url {
+    font-size: 11.5px;
+    color: var(--c-primary);
+    text-decoration: none;
+    font-weight: 500;
+    direction: ltr;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+}
+.doc-link-url:hover {
+    text-decoration: underline;
+}
+.btn-copy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--c-text-sec);
+    flex-shrink: 0;
+}
+.btn-copy:hover {
+    background: var(--c-primary-light);
+    border-color: var(--c-primary);
+    color: var(--c-primary);
+}
+.doc-date {
+    font-size: 11px;
+    color: var(--c-text-muted);
+    direction: ltr;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+/* ─── Toasts ─── */
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+.success-toast {
+    background: var(--c-success-light);
+    color: var(--c-success);
+    border: 1px solid rgba(16, 185, 129, 0.15);
+}
+.error-toast {
+    background: var(--c-error-light);
+    color: var(--c-error);
+    border: 1px solid rgba(239, 68, 68, 0.15);
+}
+
+/* ─── Alert ─── */
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 500;
+}
+.alert-error {
+    background: var(--c-error-light);
+    color: var(--c-error);
+    border: 1px solid rgba(239, 68, 68, 0.15);
+}
+
+/* ─── Animation ─── */
+.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Template_Id__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Stores the Salesforce Id of the last EmailTemplate the user selected, so it can be auto-applied as the default in future email composer sessions.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>מזהה התבנית האחרונה שהמשתמש בחר; משמש כברירת מחדל בעת פתיחת חלונית שליחה/מענה/העברה.</inlineHelpText>
+    <label>Last Template Id</label>
+    <length>18</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Realization Of Senior Citizens&apos; Rights</fullName>
+        <default>false</default>
+        <label>Realization Of Senior Citizens&apos; Rights</label>
+    </customValue>
+    <customValue>
+        <fullName>Realization Of Medical Rights</fullName>
+        <default>false</default>
+        <label>Realization Of Medical Rights</label>
+    </customValue>
+    <masterLabel>Realization Of Rights Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

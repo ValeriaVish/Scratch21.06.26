@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <formulas>
+        <name>OfferNameFormula</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+    {!$Record.RecordType.DeveloperName},
+    &quot;Accounting_Tax_Consulting&quot;, &quot;ראיית חשבון/ייעוץ מס&quot;,
+    &quot;Bank_Deposits&quot;, &quot;פקדונות&quot;,
+    &quot;Business&quot;, &quot;עסק&quot;,
+    &quot;Cancer_Compensation&quot;, &quot;פיצוי סרטן&quot;,
+    &quot;Car&quot;, &quot;רכב&quot;,
+    &quot;Collateralized_Risk&quot;, &quot;ריסק משועבד&quot;,
+    &quot;Critical_Illness_Insurance&quot;, &quot;מחלות קשות&quot;,
+    &quot;Disability_Taxation&quot;, &quot;מיסוי נכות&quot;,
+    &quot;Education_Fund&quot;, &quot;קרן השתלמות&quot;,
+    &quot;Executive_Insurance&quot;, &quot;ביטוח מנהלים&quot;,
+    &quot;Final_Settlement&quot;, &quot;גמר חשבון&quot;,
+    &quot;Financial_And_Pension_Planning&quot;, &quot;תכנון פיננסי ופנסיוני&quot;,
+    &quot;Fund_Consolidation&quot;, &quot;איחוד קופות&quot;,
+    &quot;General&quot;, &quot;כללי&quot;,
+    &quot;Health&quot;, &quot;בריאות&quot;,
+    &quot;Health_Critical_Illness_Insurance&quot;, &quot;בריאות + מחלות קשות&quot;,
+    &quot;Home&quot;, &quot;דירה&quot;,
+    &quot;Independent_And_Forex_Trading&quot;, &quot;מסחר עצמאי ומט״ח&quot;,
+    &quot;Insurance_Planning_And_Risk_Management&quot;, &quot;תכנון ביטוח וניהול סיכונים&quot;,
+    &quot;Insurance_Umbrella&quot;, &quot;מטריה ביטוחית&quot;,
+    &quot;Investment_Portfolio&quot;, &quot;תיק השקעות&quot;,
+    &quot;Investment_Provident_Fund&quot;, &quot;גמל להשקעה&quot;,
+    &quot;Legal&quot;, &quot;משפטי&quot;,
+    &quot;Loans&quot;, &quot;הלוואות&quot;,
+    &quot;Long_Term_Care_Insurance&quot;, &quot;ביטוח סיעודי&quot;,
+    &quot;Loss_of_Working_Capacity&quot;, &quot;אובדן כושר עבודה&quot;,
+    &quot;Mortgage_Risk&quot;, &quot;ריסק משכנתא&quot;,
+    &quot;Mortgages&quot;, &quot;ליווי משכנתא&quot;,
+    &quot;National_Insurance&quot;, &quot;ביטוח לאומי&quot;,
+    &quot;Ongoing_Taxation&quot;, &quot;מיסוי שוטף&quot;,
+    &quot;Pension_Fund&quot;, &quot;קרן פנסיה&quot;,
+    &quot;Personal_Accident_Insurance&quot;, &quot;תאונות אישיות&quot;,
+    &quot;Provident_Funds&quot;, &quot;גמל&quot;,
+    &quot;Realization_Of_Rights&quot;, &quot;מיצוי זכויות&quot;,
+    &quot;Retirement_Age_Taxation&quot;, &quot;מיסוי גיל פרישה&quot;,
+    &quot;Retirement_Grants&quot;, &quot;מענקי פרישה&quot;,
+    &quot;Retirement_Planning&quot;, &quot;תכנון פרישה&quot;,
+    &quot;Retirement_Planning_Disability&quot;, &quot;תכנון פרישה - נכות&quot;,
+    &quot;Risk&quot;, &quot;ריסק&quot;,
+    &quot;Savings_Plan&quot;, &quot;תוכנית חיסכון&quot;,
+    &quot;Service_Letters&quot;, &quot;כתב שירות&quot;,
+    &quot;Tax_Refunds&quot;, &quot;החזרי מס&quot;,
+    &quot;Termination_Taxation&quot;, &quot;מיסוי סיום העסקה&quot;,
+    &quot;Travel_Insurance&quot;, &quot;ביטוח נסיעות לחו״ל&quot;,
+    {!$Record.RecordType.Name}
+)
+
+&amp; &quot; - &quot; &amp; {!$Record.ProFin__Lead__r.ProFin__First_Name__c} &amp; &quot; &quot; &amp; {!$Record.ProFin__Lead__r.ProFin__Last_Name__c}</expression>
+    </formulas>
+    <interviewLabel>Offer - Update Name if Record type Changed {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Offer - Update Name if Record type Changed</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Offer_s_Name</name>
+        <label>Update Offer&apos;s Name</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>OfferNameFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Offer_s_Name</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Offer__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

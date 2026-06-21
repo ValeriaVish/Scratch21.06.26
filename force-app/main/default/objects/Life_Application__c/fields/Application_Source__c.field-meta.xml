@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Application_Source__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Application Source</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Call</fullName>
+                <default>false</default>
+                <label>Call</label>
+            </value>
+            <value>
+                <fullName>Customer Reference</fullName>
+                <default>false</default>
+                <label>Customer Reference</label>
+            </value>
+            <value>
+                <fullName>Employee Reference</fullName>
+                <default>false</default>
+                <label>Employee Reference</label>
+            </value>
+            <value>
+                <fullName>Campaign</fullName>
+                <default>false</default>
+                <label>Campaign</label>
+            </value>
+            <value>
+                <fullName>Lead Company</fullName>
+                <default>false</default>
+                <label>Lead Company</label>
+            </value>
+            <value>
+                <fullName>Another Department</fullName>
+                <default>false</default>
+                <label>Another Department</label>
+            </value>
+            <value>
+                <fullName>Previous Policy</fullName>
+                <default>false</default>
+                <label>Previous Policy</label>
+            </value>
+            <value>
+                <fullName>Har Bituach</fullName>
+                <default>false</default>
+                <label>Har Bituach</label>
+            </value>
+            <value>
+                <fullName>Producer</fullName>
+                <default>false</default>
+                <label>Producer</label>
+            </value>
+            <value>
+                <fullName>Returning Customer</fullName>
+                <default>false</default>
+                <label>Returning Customer</label>
+            </value>
+            <value>
+                <fullName>Offer</fullName>
+                <default>false</default>
+                <label>Offer</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

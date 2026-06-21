@@ -1,0 +1,54 @@
+<template>
+    <lightning-modal-header
+        label={labels.EditFileDetails}
+    ></lightning-modal-header>
+    <lightning-modal-body>
+        <c-errors-alert
+            errors={errors}
+            closeable
+            onclose={closeErrorsHandler}
+        ></c-errors-alert>
+        <div
+            class="slds-grid slds-gutters slds-wrap slds-p-bottom_large form-wrapper"
+        >
+            <div class="slds-col slds-size_1-of-1 slds-p-bottom_small">
+                <lightning-input
+                    data-form-field
+                    label={labels.Title}
+                    name={fieldNames.title}
+                    value={editData.title}
+                    onchange={fieldChangedHandler}
+                    autocomplete="off"
+                    max-length="255"
+                >
+                </lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-textarea
+                    data-form-field
+                    label={labels.Description}
+                    name={fieldNames.description}
+                    value={editData.description}
+                    onchange={fieldChangedHandler}
+                    autocomplete="off"
+                >
+                </lightning-textarea>
+            </div>
+        </div>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <button
+            class="slds-button slds-button_outline-brand"
+            onclick={cancelClickHandler}
+        >
+            {labels.Cancel}
+        </button>
+        <button
+            class="slds-button slds-button_brand"
+            onclick={submitClickHandler}
+            disabled={isLoading}
+        >
+            {labels.Submit}
+        </button>
+    </lightning-modal-footer>
+</template>

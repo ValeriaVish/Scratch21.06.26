@@ -1,0 +1,3 @@
+<aura:component implements="force:lightningQuickAction">
+    <c:createFinanceConsultRecordWithOffersAndProfitCenterFlow></c:createFinanceConsultRecordWithOffersAndProfitCenterFlow>
+</aura:component>

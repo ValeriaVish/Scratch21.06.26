@@ -1,0 +1,546 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <actionCalls>
+        <name>Get_Record_Types_With_Translation</name>
+        <label>Get Record Types With Translation</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <actionName>RecordTypesWithTranslation</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Create_Application</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>objectName</name>
+            <value>
+                <stringValue>ProFin__Life_Application__c</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>RecordTypesWithTranslation</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <dynamicChoiceSets>
+        <name>OperationActionType</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Operation_Action_Type__c</picklistField>
+        <picklistObject>Life_Application__c</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>RecordTypeCollectionSet</name>
+        <collectionReference>Get_Record_Types_With_Translation</collectionReference>
+        <dataType>String</dataType>
+        <displayField>Name</displayField>
+        <object>RecordType</object>
+        <valueField>Id</valueField>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>RecordTypeValue</name>
+        <collectionReference>Get_Record_Types_With_Translation</collectionReference>
+        <dataType>String</dataType>
+        <displayField>DeveloperName</displayField>
+        <object>RecordType</object>
+        <valueField>Id</valueField>
+    </dynamicChoiceSets>
+    <environments>Default</environments>
+    <formulas>
+        <name>AppName</name>
+        <dataType>String</dataType>
+        <expression>{!Get_Triggered_Finance_consult.First_Name__c} &amp; &quot; &quot; &amp; {!Get_Triggered_Finance_consult.Last_Name__c} &amp; &apos; - &apos; &amp; &apos;ת.ז: &apos;&amp; {!Get_Triggered_Finance_consult.National_ID_VAT_Number__c} 
+&amp; &quot; - &quot;&amp; 
+CASE(
+    {!Type},
+    &quot;Business&quot;, &quot;עסק&quot;,
+    &quot;Car&quot;, &quot;רכב&quot;,
+    &quot;Critical Illness Insurance&quot;, &quot;מחלות קשות&quot;,
+    &quot;Health_Critical_Illness_Insurance&quot;, &quot;בריאות + מחלות קשות&quot;,
+    &quot;Cancer_Compensation&quot;, &quot;פיצוי סרטן&quot;,
+    &quot;Collateralized Risk&quot;, &quot;ריסק משועבד&quot;,
+    &quot;Education Fund&quot;, &quot;קרן השתלמות&quot;,
+    &quot;Executive Insurance&quot;, &quot;ביטוח מנהלים&quot;,
+    &quot;Fund Consolidation&quot;, &quot;איחוד קופות&quot;,
+    &quot;Health&quot;, &quot;בריאות&quot;,
+    &quot;Home&quot;, &quot;דירה&quot;,
+    &quot;Insurance Umbrella&quot;, &quot;מטריה ביטוחית&quot;,
+    &quot;Investment Provident Fund&quot;, &quot;גמל להשקעה&quot;,
+    &quot;Loans&quot;, &quot;הלוואות&quot;,
+    &quot;Long-Term Care Insurance&quot;, &quot;ביטוח סיעודי&quot;,
+    &quot;Loss of Working Capacity&quot;, &quot;אובדן כושר עבודה&quot;,
+    &quot;Pension Fund&quot;, &quot;קרן פנסיה&quot;,
+    &quot;Mortgage Risk&quot;, &quot;ריסק משכנתא&quot;,
+    &quot;Personal Accident Insurance&quot;, &quot;תאונות אישיות&quot;,
+    &quot;Provident Funds&quot;, &quot;גמל&quot;,
+    &quot;Savings Policies&quot;, &quot;פוליסות חיסכון&quot;,
+    &quot;Savings Plan&quot;, &quot;תוכנית חיסכון&quot;,
+    &quot;Service Letters&quot;, &quot;כתב שירות&quot;, 
+    &quot;Risk&quot;, &quot;ריסק&quot;,
+   {!Type}
+)
+&amp; &quot; - &quot;&amp;{!Insurance_Company.recordName}</expression>
+    </formulas>
+    <formulas>
+        <name>CategoryValue</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    OR(
+        {!Get_Selected_record_type.DeveloperName} = &quot;Collateralized_Risk&quot;,
+        {!Get_Selected_record_type.DeveloperName} = &quot;Critical_Illness_Insurance&quot;,
+        {!Get_Selected_record_type.DeveloperName} = &quot;Health&quot;,
+        {!Get_Selected_record_type.DeveloperName} = &quot;Long_Term_Care_Insurance&quot;,
+        {!Get_Selected_record_type.DeveloperName} = &quot;Mortgage_Risk&quot;,
+        {!Get_Selected_record_type.DeveloperName} = &quot;Personal_Accident_Insurance&quot;,
+        {!Get_Selected_record_type.DeveloperName} = &quot;Risk&quot;,
+        {!Get_Selected_record_type.DeveloperName} = &quot;Service_Letters&quot;
+    ),
+    &quot;Individual&quot;,
+    IF(
+        OR(
+            {!Get_Selected_record_type.DeveloperName} = &quot;Education_Fund&quot;,
+            {!Get_Selected_record_type.DeveloperName} = &quot;Executive_Insurance&quot;,
+            {!Get_Selected_record_type.DeveloperName} = &quot;Fund_Consolidation&quot;,
+            {!Get_Selected_record_type.DeveloperName} = &quot;Insurance_Umbrella&quot;,
+            {!Get_Selected_record_type.DeveloperName} = &quot;Investment_Provident_Fund&quot;,
+            {!Get_Selected_record_type.DeveloperName} = &quot;Loss_of_Working_Capacity&quot;,
+            {!Get_Selected_record_type.DeveloperName} = &quot;Pension_Fund&quot;,
+            {!Get_Selected_record_type.DeveloperName} = &quot;Provident_Funds&quot;,
+            {!Get_Selected_record_type.DeveloperName} = &quot;Savings_Plan&quot;
+        ),
+        &quot;Pension/Financial&quot;,
+        null
+    )
+)</expression>
+    </formulas>
+    <interviewLabel>Finance Consult - New Application Screen {!$Flow.CurrentDateTime}</interviewLabel>
+    <isTemplate>true</isTemplate>
+    <label>Finance Consult - New Application Screen</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>Create_New_Application</name>
+        <label>Create New Application</label>
+        <locationX>176</locationX>
+        <locationY>566</locationY>
+        <assignRecordIdToReference>NewRecordId</assignRecordIdToReference>
+        <connector>
+            <targetReference>New_Application</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Account__c</field>
+            <value>
+                <elementReference>Get_Triggered_Finance_consult.Client__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Actual_Premium__c</field>
+            <value>
+                <elementReference>Actual_PremiumNum</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Agent_Number__c</field>
+            <value>
+                <elementReference>Get_Triggered_Finance_consult.Agent_Number__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Agent__c</field>
+            <value>
+                <elementReference>Get_Triggered_Finance_consult.Agent__r.Agent__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Category__c</field>
+            <value>
+                <elementReference>CategoryValue</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Insurance_Company__c</field>
+            <value>
+                <elementReference>Insurance_Company.recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Insurance_Start_Date__c</field>
+            <value>
+                <elementReference>Insurance_Start_Date</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Insured_Person__c</field>
+            <value>
+                <elementReference>Get_Triggered_Finance_consult.Insured_Person__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Lead__c</field>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>AppName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Operation_Action_Type__c</field>
+            <value>
+                <elementReference>Action_Type</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Profit_Center__c</field>
+            <value>
+                <elementReference>Get_Triggered_Finance_consult.Profit_Center__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Type</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Referent__c</field>
+            <value>
+                <elementReference>Referent.recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sales_Representative__c</field>
+            <value>
+                <elementReference>Get_Triggered_Finance_consult.Sell_Rep__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Life_Application__c</object>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Selected_record_type</name>
+        <label>Get Selected record type</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_New_Application</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Type</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ProFin__Life_Application__c</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Triggered_Finance_consult</name>
+        <label>Get Triggered Finance consult</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Record_Types_With_Translation</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Finance_Consult__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Create_Application</name>
+        <label>Create Application</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Get_Selected_record_type</targetReference>
+        </connector>
+        <fields>
+            <name>Actual_PremiumNum</name>
+            <dataType>Number</dataType>
+            <fieldText>Actual Premium</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+            <scale>0</scale>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Insurance_Company</name>
+            <extensionName>flowruntime:lookup</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldApiName</name>
+                <value>
+                    <stringValue>ProFin__Insurance_Company__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Insurance Company</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>objectApiName</name>
+                <value>
+                    <stringValue>ProFin__Life_Application__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>maxValues</name>
+                <value>
+                    <numberValue>1.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>required</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Referent</name>
+            <extensionName>flowruntime:lookup</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>fieldApiName</name>
+                <value>
+                    <stringValue>ProFin__Referent__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Referent</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>objectApiName</name>
+                <value>
+                    <stringValue>ProFin__Life_Application__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>required</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Insurance_Start_Date</name>
+            <dataType>Date</dataType>
+            <fieldText>Insurance Start Date</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Action_Type</name>
+            <choiceReferences>OperationActionType</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Action Type</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Type</name>
+            <choiceReferences>RecordTypeCollectionSet</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Type</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Error_Screen</name>
+        <label>Error Screen</label>
+        <locationX>704</locationX>
+        <locationY>242</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>displayError</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;{!$Flow.FaultMessage}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>New_Application</name>
+        <label>New Application</label>
+        <locationX>176</locationX>
+        <locationY>674</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>NewApplicationDisplayScreen</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;/{!NewRecordId}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;הצעה חדשה נוצרה בהצלחה!&lt;/a&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Triggered_Finance_consult</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>NewRecordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

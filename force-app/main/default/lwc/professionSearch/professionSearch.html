@@ -1,0 +1,148 @@
+<template>
+    <div
+        class="profession-search-container slds-form-element"
+        onclick={handleInsideClick}
+    >
+        <!-- Label -->
+        <label class="slds-form-element__label" for="profession-input">
+            <template lwc:if={required}>
+                <abbr class="slds-required" title="required">*</abbr>
+            </template>
+            {computedLabel}
+        </label>
+
+        <!-- Search Input with Dropdown -->
+        <div class="slds-form-element__control">
+            <div class="slds-combobox_container">
+                <div
+                    class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click"
+                    aria-expanded={isDropdownOpen}
+                    aria-haspopup="listbox"
+                    role="combobox"
+                >
+                    <!-- Input Field -->
+                    <div
+                        class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                        role="none"
+                    >
+                        <input
+                            type="text"
+                            class="slds-input slds-combobox__input"
+                            id="profession-input"
+                            aria-controls="profession-listbox"
+                            autocomplete="off"
+                            role="textbox"
+                            placeholder={placeholder}
+                            value={inputValue}
+                            onfocus={handleInputFocus}
+                            oninput={handleInputChange}
+                            onkeydown={handleInputKeyDown}
+                            disabled={disabled}
+                            required={required}
+                        />
+                        <span
+                            class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right"
+                        >
+                            <lightning-icon
+                                icon-name="utility:search"
+                                size="x-small"
+                                alternative-text="Search"
+                            ></lightning-icon>
+                        </span>
+                    </div>
+
+                    <!-- Dropdown List -->
+                    <div
+                        id="profession-listbox"
+                        class={dropdownClass}
+                        role="listbox"
+                        style={dropdownStyle}
+                    >
+                        <ul
+                            class="slds-listbox slds-listbox_vertical"
+                            role="presentation"
+                        >
+                            <template lwc:if={hasResults}>
+                                <template
+                                    for:each={filteredProfessions}
+                                    for:item="profession"
+                                >
+                                    <li
+                                        key={profession.key}
+                                        role="presentation"
+                                        class="slds-listbox__item"
+                                    >
+                                        <div
+                                            class={profession.optionClass}
+                                            role="option"
+                                            data-id={profession.professionId}
+                                            onclick={handleProfessionSelect}
+                                        >
+                                            <span
+                                                class="slds-media__figure slds-listbox__option-icon"
+                                            >
+                                                <lightning-icon
+                                                    icon-name="utility:check"
+                                                    size="x-small"
+                                                    class="slds-icon-text-default slds-current-color"
+                                                ></lightning-icon>
+                                            </span>
+                                            <span class="slds-media__body">
+                                                <span
+                                                    class="slds-listbox__option-text slds-listbox__option-text_entity"
+                                                >
+                                                    {profession.professionDescription}
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+                            </template>
+
+                            <!-- No Results Message -->
+                            <template lwc:elseif={isDropdownOpen}>
+                                <li
+                                    role="presentation"
+                                    class="slds-listbox__item"
+                                >
+                                    <div
+                                        class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small"
+                                        role="option"
+                                    >
+                                        <span class="slds-media__body">
+                                            <span
+                                                class="slds-listbox__option-text slds-listbox__option-text_entity slds-truncate"
+                                            >
+                                                {noResultsMessage}
+                                            </span>
+                                        </span>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+
+                        <!-- Load More Button -->
+                        <template lwc:if={hasMoreResults}>
+                            <div
+                                class="slds-p-around_small slds-text-align_center load-more-container"
+                            >
+                                <div
+                                    class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small"
+                                >
+                                    {resultsCountMessage}
+                                </div>
+                                <button
+                                    class="slds-button slds-button_neutral slds-button_stretch"
+                                    onclick={handleLoadMore}
+                                    type="button"
+                                >
+                                    {loadMoreLabel}
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

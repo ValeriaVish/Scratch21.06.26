@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mislaka_Vat_Number__c</fullName>
+    <deprecated>false</deprecated>
+    <description>DEPRECATED (2026-06-01) — no longer read by any code. The Mislaka agency/VAT number now lives per-user on User.Agency_Vat_Number__c. Kept as an orphan; the &lt;deprecated&gt; flag is reserved/no-op for custom fields, so physical removal requires the 2GP &quot;Remove Metadata Components&quot; pilot.</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Mislaka Vat Number (DEPRECATED)</label>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

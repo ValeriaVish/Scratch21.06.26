@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>id_number_required_creating_client</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+Create_Client__c ,
+ISBLANK(ID_Number__c)
+)</errorConditionFormula>
+    <errorDisplayField>ID_Number__c</errorDisplayField>
+    <errorMessage>This field must be filled - ID Number</errorMessage>
+</ValidationRule>

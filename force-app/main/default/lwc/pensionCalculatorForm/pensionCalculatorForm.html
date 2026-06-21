@@ -1,0 +1,624 @@
+<template>
+    <div class="slds-modal__content slds-p-around_medium">
+        <lightning-accordion
+            allow-multiple-sections-open
+            active-section-name={activeSections}
+            onsectiontoggle={handleSectionToggle}
+        >
+            <!-- Insured Details rendered before Product Details -->
+            <template for:each={sectionsBeforeProduct} for:item="section">
+                <lightning-accordion-section
+                    key={section.title}
+                    name={section.title}
+                    label={section.title}
+                    class="nepf-accordion-section"
+                >
+                    <div class="slds-grid slds-wrap slds-gutters custom-grid">
+                        <template for:each={section.fields} for:item="field">
+                            <div
+                                key={field.key}
+                                class="slds-col slds-size_1-of-2 slds-p-around_x-small"
+                            >
+                                <div
+                                    class={field.wrapperClass}
+                                    data-field-key={field.key}
+                                >
+                                    <template if:true={field.isCombobox}>
+                                        <lightning-combobox
+                                            label={field.label}
+                                            name={field.key}
+                                            value={field.value}
+                                            options={field.options}
+                                            onchange={handleInputChange}
+                                        ></lightning-combobox>
+                                    </template>
+                                    <template if:true={field.isCheckbox}>
+                                        <lightning-input
+                                            type="checkbox"
+                                            label={field.label}
+                                            name={field.key}
+                                            checked={field.value}
+                                            onchange={handleInputChange}
+                                        ></lightning-input>
+                                    </template>
+                                    <template if:true={field.isDate}>
+                                        <lightning-input
+                                            type="date"
+                                            label={field.label}
+                                            name={field.key}
+                                            value={field.value}
+                                            onchange={handleInputChange}
+                                        ></lightning-input>
+                                    </template>
+                                    <template if:true={field.isNumber}>
+                                        <lightning-input
+                                            type="number"
+                                            label={field.label}
+                                            name={field.key}
+                                            value={field.value}
+                                            step="any"
+                                            onchange={handleInputChange}
+                                        ></lightning-input>
+                                    </template>
+                                    <template if:true={field.isText}>
+                                        <lightning-input
+                                            type="text"
+                                            label={field.label}
+                                            name={field.key}
+                                            value={field.value}
+                                            onchange={handleInputChange}
+                                        ></lightning-input>
+                                    </template>
+                                    <c-prat-calculator-field-change-indicator
+                                        is-changed={field.isChanged}
+                                        original-value={field.originalDisplayValue}
+                                        field-key={field.key}
+                                        is-rtl={isHebrewUI}
+                                        onrevert={handleRevertField}
+                                    ></c-prat-calculator-field-change-indicator>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    <!-- Related Persons sub-section inside Insured Details -->
+                    <template if:true={section.isDetailsSection}>
+                        <section class="slds-m-top_large">
+                            <div
+                                class="slds-grid slds-wrap slds-grid_vertical-align-center slds-m-bottom_small"
+                            >
+                                <h3
+                                    class="slds-text-title_bold slds-size_1-of-1"
+                                >
+                                    {customLabels.relatedPersonsTitle}
+                                </h3>
+                            </div>
+                            <template
+                                for:each={relatedPersonsWithKeys}
+                                for:item="person"
+                            >
+                                <div
+                                    key={person.key}
+                                    class="slds-grid slds-gutters slds-m-bottom_small slds-grid_vertical-align-end"
+                                >
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning-combobox
+                                            label={customLabels.relatedPersonsRelationLabel}
+                                            value={person.RelationToClient}
+                                            options={RelationOptions}
+                                            data-index={person.index}
+                                            data-field="RelationToClient"
+                                            onchange={handleRelatedPersonChange}
+                                        ></lightning-combobox>
+                                    </div>
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning-input
+                                            label={customLabels.relatedPersonFirstNameLabel}
+                                            type="text"
+                                            value={person.FirstName}
+                                            data-index={person.index}
+                                            data-field="FirstName"
+                                            onchange={handleRelatedPersonChange}
+                                        ></lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning-input
+                                            label={customLabels.relatedPersonLastNameLabel}
+                                            type="text"
+                                            value={person.LastName}
+                                            data-index={person.index}
+                                            data-field="LastName"
+                                            onchange={handleRelatedPersonChange}
+                                        ></lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning-input
+                                            label={customLabels.relatedPersonBirthDateLabel}
+                                            type="date"
+                                            value={person.Birthdate}
+                                            data-index={person.index}
+                                            data-field="Birthdate"
+                                            onchange={handleRelatedPersonChange}
+                                        ></lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning-combobox
+                                            label={customLabels.relatedPersonIsMaleLabel}
+                                            value={person.isMale}
+                                            options={RelatedPersonsGenderOptions}
+                                            data-index={person.index}
+                                            data-field="isMale"
+                                            onchange={handleRelatedPersonChange}
+                                        ></lightning-combobox>
+                                    </div>
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <template if:true={person.canRemove}>
+                                            <lightning-button-icon
+                                                icon-name="utility:delete"
+                                                variant="bare"
+                                                alternative-text="Remove"
+                                                data-index={person.index}
+                                                onclick={removeRelatedPerson}
+                                            ></lightning-button-icon>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                            <lightning-button
+                                label={customLabels.relatedPersonAddButtonLabel}
+                                icon-name="utility:add"
+                                onclick={addRelatedPerson}
+                                class="slds-m-top_x-small"
+                            ></lightning-button>
+                        </section>
+                    </template>
+                </lightning-accordion-section>
+            </template>
+
+            <!-- Product Details rendered separately so Investment Routes can follow it immediately -->
+            <template if:true={firstSection}>
+                <lightning-accordion-section
+                    name={firstSection.title}
+                    label={firstSection.title}
+                    class="nepf-accordion-section"
+                >
+                    <!-- Filter controls: Producer + Policy Type (above מזהה קרן) -->
+                    <div
+                        class="slds-grid slds-wrap slds-gutters custom-grid slds-m-bottom_small"
+                    >
+                        <div
+                            class="slds-col slds-size_1-of-2 slds-p-around_x-small"
+                        >
+                            <div class="field-wrapper">
+                                <lightning-combobox
+                                    label={producerLabel}
+                                    name="Producer"
+                                    value={selectedCarrierId}
+                                    options={pensionCarriersOptions}
+                                    onchange={handleProducerChange}
+                                ></lightning-combobox>
+                                <c-prat-calculator-field-change-indicator
+                                    is-changed={isProducerChanged}
+                                    original-value={producerOriginalDisplayValue}
+                                    field-key="Producer"
+                                    is-rtl={isHebrewUI}
+                                    onrevert={handleRevertProductGroup}
+                                ></c-prat-calculator-field-change-indicator>
+                            </div>
+                        </div>
+                        <div
+                            class="slds-col slds-size_1-of-2 slds-p-around_x-small"
+                        >
+                            <div class="field-wrapper">
+                                <lightning-radio-group
+                                    label={fundTypeLabel}
+                                    name="FundType"
+                                    type="button"
+                                    value={selectedFundType}
+                                    options={fundTypeOptions}
+                                    onchange={handleFundTypeChange}
+                                ></lightning-radio-group>
+                                <c-prat-calculator-field-change-indicator
+                                    is-changed={isFundTypeChanged}
+                                    original-value={fundTypeOriginalDisplayValue}
+                                    field-key="FundType"
+                                    is-rtl={isHebrewUI}
+                                    onrevert={handleRevertProductGroup}
+                                ></c-prat-calculator-field-change-indicator>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-grid slds-wrap slds-gutters custom-grid">
+                        <template
+                            for:each={firstSection.fields}
+                            for:item="field"
+                        >
+                            <div
+                                key={field.key}
+                                class="slds-col slds-size_1-of-2 slds-p-around_x-small"
+                            >
+                                <div
+                                    class={field.wrapperClass}
+                                    data-field-key={field.key}
+                                >
+                                    <template if:true={field.isCombobox}>
+                                        <lightning-combobox
+                                            label={field.label}
+                                            name={field.key}
+                                            value={field.value}
+                                            options={field.options}
+                                            onchange={handleInputChange}
+                                        >
+                                        </lightning-combobox>
+                                    </template>
+
+                                    <template if:true={field.isCheckbox}>
+                                        <lightning-input
+                                            type="checkbox"
+                                            label={field.label}
+                                            name={field.key}
+                                            checked={field.value}
+                                            onchange={handleInputChange}
+                                        >
+                                        </lightning-input>
+                                    </template>
+
+                                    <template if:true={field.isDate}>
+                                        <lightning-input
+                                            type="date"
+                                            label={field.label}
+                                            name={field.key}
+                                            value={field.value}
+                                            onchange={handleInputChange}
+                                        >
+                                        </lightning-input>
+                                    </template>
+
+                                    <template if:true={field.isNumber}>
+                                        <lightning-input
+                                            type="number"
+                                            label={field.label}
+                                            name={field.key}
+                                            value={field.value}
+                                            step="any"
+                                            onchange={handleInputChange}
+                                        >
+                                        </lightning-input>
+                                    </template>
+
+                                    <template if:true={field.isText}>
+                                        <lightning-input
+                                            type="text"
+                                            label={field.label}
+                                            name={field.key}
+                                            value={field.value}
+                                            onchange={handleInputChange}
+                                        >
+                                        </lightning-input>
+                                    </template>
+                                    <c-prat-calculator-field-change-indicator
+                                        is-changed={field.isChanged}
+                                        original-value={field.originalDisplayValue}
+                                        field-key={field.key}
+                                        is-rtl={isHebrewUI}
+                                        onrevert={handleRevertField}
+                                    ></c-prat-calculator-field-change-indicator>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </lightning-accordion-section>
+            </template>
+
+            <!-- Investment Routes section immediately after Product Details -->
+            <template if:true={hasInvestmentRoutes}>
+                <lightning-accordion-section
+                    name="investmentRoutes"
+                    label={investmentRoutesSectionLabel}
+                    class="nepf-accordion-section"
+                >
+                    <lightning-input
+                        type="toggle"
+                        label={unifyToggleLabel}
+                        checked={unifyMixTypes}
+                        onchange={handleUnifyToggleChange}
+                        class="slds-m-bottom_medium"
+                    ></lightning-input>
+
+                    <template if:true={showNoDataWarning}>
+                        <div
+                            class="slds-notify slds-notify_alert slds-alert_warning slds-m-bottom_small"
+                            role="alert"
+                        >
+                            <lightning-icon
+                                icon-name="utility:warning"
+                                size="x-small"
+                                class="slds-m-right_x-small"
+                            ></lightning-icon>
+                            <span> {noDataWarningText} </span>
+                        </div>
+                    </template>
+
+                    <template if:true={showUnmatchedTracksWarning}>
+                        <div
+                            class="slds-notify slds-notify_alert slds-alert_warning slds-m-bottom_small"
+                            role="alert"
+                        >
+                            <lightning-icon
+                                icon-name="utility:warning"
+                                size="x-small"
+                                class="slds-m-right_x-small"
+                            ></lightning-icon>
+                            <span> {unmatchedTracksText} </span>
+                        </div>
+                    </template>
+
+                    <div
+                        class="slds-grid slds-gutters slds-text-title_bold slds-m-top_small slds-m-bottom_x-small"
+                    >
+                        <div class="slds-col slds-size_5-of-12">מסלול</div>
+                        <div class="slds-col slds-size_2-of-12">
+                            {tagmulimColumnLabel}
+                        </div>
+                        <template if:false={unifyMixTypes}>
+                            <div class="slds-col slds-size_2-of-12">
+                                פיצויים %
+                            </div>
+                        </template>
+                        <div class="slds-col slds-size_2-of-12">
+                            הוצאות ישירות %
+                        </div>
+                    </div>
+
+                    <template
+                        for:each={investmentRoutesTableData}
+                        for:item="route"
+                    >
+                        <div
+                            key={route.key}
+                            class="slds-grid slds-gutters slds-m-bottom_xx-small slds-grid_vertical-align-center"
+                        >
+                            <div
+                                class="slds-col slds-size_5-of-12 slds-truncate route-label-cell"
+                            >
+                                {route.label}
+                                <c-prat-calculator-field-change-indicator
+                                    is-changed={route.isChanged}
+                                    original-value={route.originalDisplayValue}
+                                    field-key={route.value}
+                                    is-rtl={isHebrewUI}
+                                    onrevert={handleRevertRoute}
+                                ></c-prat-calculator-field-change-indicator>
+                            </div>
+                            <div class="slds-col slds-size_2-of-12">
+                                <lightning-input
+                                    type="number"
+                                    step="any"
+                                    min="0"
+                                    max="100"
+                                    value={route.tagmulim}
+                                    data-track-value={route.value}
+                                    data-mix-type="tagmulim"
+                                    onchange={handleInvestmentRouteChange}
+                                    variant="label-hidden"
+                                ></lightning-input>
+                            </div>
+                            <template if:false={unifyMixTypes}>
+                                <div class="slds-col slds-size_2-of-12">
+                                    <lightning-input
+                                        type="number"
+                                        step="any"
+                                        min="0"
+                                        max="100"
+                                        value={route.pizuim}
+                                        data-track-value={route.value}
+                                        data-mix-type="pizuim"
+                                        onchange={handleInvestmentRouteChange}
+                                        variant="label-hidden"
+                                    ></lightning-input>
+                                </div>
+                            </template>
+                            <div class="slds-col slds-size_2-of-12">
+                                <lightning-input
+                                    type="number"
+                                    formatter="percent-fixed"
+                                    step="0.01"
+                                    min="0"
+                                    value={route.directExpenses}
+                                    data-track-value={route.value}
+                                    data-mix-type="directExpenses"
+                                    onchange={handleInvestmentRouteChange}
+                                    variant="label-hidden"
+                                ></lightning-input>
+                            </div>
+                        </div>
+                    </template>
+
+                    <div class="slds-m-top_small">
+                        <p class={tagmulimSumClass}>{tagmulimSumText}</p>
+                        <template if:false={unifyMixTypes}>
+                            <p class={pizuimSumClass}>{pizuimSumText}</p>
+                        </template>
+                    </div>
+                </lightning-accordion-section>
+            </template>
+            <!-- Remaining sections: Funds, Other -->
+            <template for:each={remainingSections} for:item="section">
+                <lightning-accordion-section
+                    key={section.title}
+                    name={section.title}
+                    label={section.title}
+                    class="nepf-accordion-section"
+                >
+                    <div class="slds-grid slds-wrap slds-gutters custom-grid">
+                        <template for:each={section.fields} for:item="field">
+                            <div
+                                key={field.key}
+                                class="slds-col slds-size_1-of-2 slds-p-around_x-small"
+                            >
+                                <div
+                                    class={field.wrapperClass}
+                                    data-field-key={field.key}
+                                >
+                                    <template if:true={field.isCombobox}>
+                                        <lightning-combobox
+                                            label={field.label}
+                                            name={field.key}
+                                            value={field.value}
+                                            options={field.options}
+                                            onchange={handleInputChange}
+                                        >
+                                        </lightning-combobox>
+                                    </template>
+
+                                    <template if:true={field.isCheckbox}>
+                                        <lightning-input
+                                            type="checkbox"
+                                            label={field.label}
+                                            name={field.key}
+                                            checked={field.value}
+                                            onchange={handleInputChange}
+                                        >
+                                        </lightning-input>
+                                    </template>
+
+                                    <template if:true={field.isDate}>
+                                        <lightning-input
+                                            type="date"
+                                            label={field.label}
+                                            name={field.key}
+                                            value={field.value}
+                                            onchange={handleInputChange}
+                                        >
+                                        </lightning-input>
+                                    </template>
+
+                                    <template if:true={field.isNumber}>
+                                        <lightning-input
+                                            type="number"
+                                            label={field.label}
+                                            name={field.key}
+                                            value={field.value}
+                                            step="any"
+                                            onchange={handleInputChange}
+                                        >
+                                        </lightning-input>
+                                    </template>
+
+                                    <template if:true={field.isText}>
+                                        <lightning-input
+                                            type="text"
+                                            label={field.label}
+                                            name={field.key}
+                                            value={field.value}
+                                            onchange={handleInputChange}
+                                        >
+                                        </lightning-input>
+                                    </template>
+                                    <c-prat-calculator-field-change-indicator
+                                        is-changed={field.isChanged}
+                                        original-value={field.originalDisplayValue}
+                                        field-key={field.key}
+                                        is-rtl={isHebrewUI}
+                                        onrevert={handleRevertField}
+                                    ></c-prat-calculator-field-change-indicator>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Related Persons sub-section inside Insured Details -->
+                    <template if:true={section.isDetailsSection}>
+                        <section class="slds-m-top_large">
+                            <div
+                                class="slds-grid slds-wrap slds-grid_vertical-align-center slds-m-bottom_small"
+                            >
+                                <h3
+                                    class="slds-text-title_bold slds-size_1-of-1"
+                                >
+                                    {customLabels.relatedPersonsTitle}
+                                </h3>
+                            </div>
+                            <template
+                                for:each={relatedPersonsWithKeys}
+                                for:item="person"
+                            >
+                                <div
+                                    key={person.key}
+                                    class="slds-grid slds-gutters slds-m-bottom_small slds-grid_vertical-align-end"
+                                >
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning-combobox
+                                            label={customLabels.relatedPersonsRelationLabel}
+                                            value={person.RelationToClient}
+                                            options={RelationOptions}
+                                            data-index={person.index}
+                                            data-field="RelationToClient"
+                                            onchange={handleRelatedPersonChange}
+                                        ></lightning-combobox>
+                                    </div>
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning-input
+                                            label={customLabels.relatedPersonFirstNameLabel}
+                                            type="text"
+                                            value={person.FirstName}
+                                            data-index={person.index}
+                                            data-field="FirstName"
+                                            onchange={handleRelatedPersonChange}
+                                        ></lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning-input
+                                            label={customLabels.relatedPersonLastNameLabel}
+                                            type="text"
+                                            value={person.LastName}
+                                            data-index={person.index}
+                                            data-field="LastName"
+                                            onchange={handleRelatedPersonChange}
+                                        ></lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning-input
+                                            label={customLabels.relatedPersonBirthDateLabel}
+                                            type="date"
+                                            value={person.Birthdate}
+                                            data-index={person.index}
+                                            data-field="Birthdate"
+                                            onchange={handleRelatedPersonChange}
+                                        ></lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning-combobox
+                                            label={customLabels.relatedPersonIsMaleLabel}
+                                            value={person.isMale}
+                                            options={RelatedPersonsGenderOptions}
+                                            data-index={person.index}
+                                            data-field="isMale"
+                                            onchange={handleRelatedPersonChange}
+                                        ></lightning-combobox>
+                                    </div>
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <template if:true={person.canRemove}>
+                                            <lightning-button-icon
+                                                icon-name="utility:delete"
+                                                variant="bare"
+                                                alternative-text="Remove"
+                                                data-index={person.index}
+                                                onclick={removeRelatedPerson}
+                                            ></lightning-button-icon>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                            <lightning-button
+                                label={customLabels.relatedPersonAddButtonLabel}
+                                icon-name="utility:add"
+                                onclick={addRelatedPerson}
+                                class="slds-m-top_x-small"
+                            ></lightning-button>
+                        </section>
+                    </template>
+                </lightning-accordion-section>
+            </template>
+        </lightning-accordion>
+    </div>
+</template>

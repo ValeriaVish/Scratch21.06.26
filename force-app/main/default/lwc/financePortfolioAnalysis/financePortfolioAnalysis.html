@@ -1,0 +1,1348 @@
+<template>
+    <div class={directionClass}>
+        <template if:true={isMainLoading}>
+            <lightning-spinner
+                alternative-text="Loading"
+                size="medium"
+            ></lightning-spinner>
+        </template>
+
+        <!-- Single row: filters + spacer + buttons + grand total -->
+        <div class="toolbar slds-m-bottom_small">
+            <!-- Filters -->
+            <div class="toolbar__filters">
+                <c-pill-filter
+                    is-hebrew={isHebrew}
+                    label={policySourceLabel}
+                    onfilterchange={handleFilterChange}
+                ></c-pill-filter>
+                <c-pill-filter
+                    is-hebrew={isHebrew}
+                    label={policyStatusLabel}
+                    options={statusFilterOptions}
+                    onfilterchange={handleStatusFilterChange}
+                ></c-pill-filter>
+                <!-- Month/year combobox -->
+                <div class="toolbar__month">
+                    <span class="toolbar__month-label"
+                        >{customLabels.labelSnapshotMonthYear}</span
+                    >
+                    <lightning-combobox
+                        label={customLabels.labelSnapshotMonthYear}
+                        variant="label-hidden"
+                        value={selectedSnapshotMonth}
+                        options={monthYearOptions}
+                        onchange={handleMonthYearChange}
+                    >
+                    </lightning-combobox>
+                </div>
+                <!-- Actions card -->
+                <div class="toolbar__actions">
+                    <span class="toolbar__actions-label"
+                        >{customLabels.labelActions}</span
+                    >
+                    <div class="toolbar__actions-buttons">
+                        <button
+                            class="action-btn action-btn--neutral"
+                            onclick={handleCalculateNewProductOpenModal}
+                        >
+                            <lightning-icon
+                                icon-name="utility:add"
+                                size="xx-small"
+                                class="action-btn__icon"
+                            ></lightning-icon>
+                            <span>{customLabels.labelCreateLifePolicy}</span>
+                        </button>
+                        <button
+                            class={reportButtonClass}
+                            onclick={handleDownloadPortfolio}
+                            disabled={isGeneratingReport}
+                        >
+                            <template lwc:if={isGeneratingReport}>
+                                <span
+                                    class="action-btn__ring"
+                                    aria-hidden="true"
+                                ></span>
+                                <span>מייצר דוח...</span>
+                            </template>
+                            <template lwc:else>
+                                <lightning-icon
+                                    icon-name="utility:download"
+                                    size="xx-small"
+                                    class="action-btn__icon"
+                                ></lightning-icon>
+                                <span
+                                    >{customLabels.labelClientReportButton}</span
+                                >
+                            </template>
+                        </button>
+                        <!-- Send the generated report to the client on a
+                             chosen channel. Picking an item runs the
+                             two-step flow: generate the PDF behind the
+                             scenes, then deliver it. -->
+                        <lightning-button-menu
+                            alternative-text="שלח דוח ללקוח"
+                            label="שלח דוח ללקוח"
+                            icon-name="utility:share"
+                            menu-alignment="auto"
+                            disabled={isSendingReport}
+                            onselect={handleSendReport}
+                            class="send-report-menu"
+                        >
+                            <lightning-menu-item
+                                value="email"
+                                label="שליחה באימייל"
+                                prefix-icon-name="utility:email"
+                            ></lightning-menu-item>
+                            <lightning-menu-item
+                                value="whatsapp"
+                                label="שליחה בוואטסאפ"
+                                prefix-icon-name="utility:chat"
+                            ></lightning-menu-item>
+                            <lightning-menu-item
+                                value="sms"
+                                label="שליחה ב-SMS"
+                                prefix-icon-name="utility:sms"
+                            ></lightning-menu-item>
+                        </lightning-button-menu>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spacer -->
+            <div class="toolbar__spacer"></div>
+
+            <!-- Grand total -->
+            <template lwc:if={grandTotalAccumulationSum}>
+                <div class="grand-total-bar">
+                    <span class="grand-total-label"
+                        >{customLabels.labelGrandTotalAccumulation}:</span
+                    >
+                    <span class="grand-total-value">
+                        <lightning-formatted-number
+                            value={grandTotalAccumulationSum}
+                            maximum-fraction-digits="2"
+                            style="currency"
+                            currency-code="ILS"
+                        ></lightning-formatted-number>
+                    </span>
+                </div>
+            </template>
+        </div>
+
+        <!-- Legend bar — always visible, legend only when highlight is active -->
+        <div class="legend-bar">
+            <template lwc:if={showHighlightLegend}>
+                <span class="legend-swatch"></span>
+                <span class="legend-text">{legendHighlightText}</span>
+            </template>
+        </div>
+
+        <template lwc:if={hasPolicies}>
+            <template lwc:if={filteredLifeGroupedPolicies.length}>
+                <template
+                    for:each={filteredLifeGroupedPolicies}
+                    for:item="group"
+                >
+                    <article
+                        class="fund-card slds-card slds-m-bottom_large"
+                        key={group.recordTypeDevName}
+                    >
+                        <div class="fund-card-header">
+                            <div
+                                class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-wrap"
+                            >
+                                <div
+                                    class="slds-col slds-grid slds-grid_vertical-align-center"
+                                >
+                                    <lightning-icon
+                                        icon-name={group.iconName}
+                                        size="medium"
+                                        variant="inverse"
+                                        class="slds-m-right_small slds-m-left_small"
+                                    ></lightning-icon>
+                                    <h2 class="slds-text-heading_medium">
+                                        {group.recordType}
+                                    </h2>
+                                </div>
+                                <div
+                                    class="slds-col slds-no-flex slds-text-align_right slds-grid slds-grid_vertical-align-center"
+                                >
+                                    <template if:true={group.needGrandTotal}>
+                                        <div
+                                            class="header-total-block slds-m-left_medium"
+                                        >
+                                            <div
+                                                class="slds-text-body_small header-total-label"
+                                            >
+                                                {customLabels.labelTotalAccumulation}
+                                            </div>
+                                            <div
+                                                class="slds-text-heading_large header-total-value"
+                                            >
+                                                <lightning-formatted-number
+                                                    value={group.totalAccumulationSum}
+                                                    maximum-fraction-digits="2"
+                                                    style="currency"
+                                                    currency-code="ILS"
+                                                ></lightning-formatted-number>
+                                            </div>
+                                        </div>
+                                    </template>
+                                    <template
+                                        if:true={group.needGrandPremiumTotal}
+                                    >
+                                        <div
+                                            class="header-total-block slds-m-left_medium"
+                                        >
+                                            <div
+                                                class="slds-text-body_small header-total-label"
+                                            >
+                                                {customLabels.labelTotalPremium}
+                                            </div>
+                                            <div
+                                                class="slds-text-heading_large header-total-value"
+                                            >
+                                                <lightning-formatted-number
+                                                    value={group.totalPremiumSum}
+                                                    maximum-fraction-digits="2"
+                                                    style="currency"
+                                                    currency-code="ILS"
+                                                ></lightning-formatted-number>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="slds-card__body slds-card__body_inner slds-m-vertical_none table-scroll-wrapper"
+                        >
+                            <div class="table-scroll-inner">
+                                <table class={policiesTableClass}>
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <!-- TODO: Remove - outdated business logic (hidden via CSS) -->
+                                            <th scope="col">
+                                                <div
+                                                    class="slds-truncate"
+                                                    title="Checkbox"
+                                                ></div>
+                                            </th>
+                                            <th scope="col">
+                                                <div
+                                                    class="slds-truncate"
+                                                ></div>
+                                            </th>
+                                            <template
+                                                for:each={group.columns}
+                                                for:item="col"
+                                            >
+                                                <th
+                                                    key={col.apiName}
+                                                    scope="col"
+                                                >
+                                                    <div
+                                                        class="col-header"
+                                                        title={col.label}
+                                                    >
+                                                        {col.label}
+                                                    </div>
+                                                </th>
+                                            </template>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template
+                                            for:each={group.policies}
+                                            for:item="policy"
+                                        >
+                                            <tr
+                                                key={policy.Id}
+                                                class={policy.rowClass}
+                                            >
+                                                <!-- TODO: Remove - outdated business logic (hidden via CSS) -->
+                                                <td>
+                                                    <lightning-input
+                                                        type="checkbox"
+                                                        data-id={policy.Id}
+                                                        onchange={handlePolicyCheckboxChange}
+                                                    ></lightning-input>
+                                                </td>
+                                                <td>
+                                                    <div
+                                                        class="custom-action-pill"
+                                                    >
+                                                        <button
+                                                            type="button"
+                                                            class="custom-dropdown-trigger"
+                                                            data-policy-id={policy.Id}
+                                                            onclick={handleCustomDropdownToggle}
+                                                            title="Actions"
+                                                        >
+                                                            <lightning-icon
+                                                                icon-name="utility:add"
+                                                                size="xx-small"
+                                                            ></lightning-icon>
+                                                        </button>
+                                                        <template
+                                                            lwc:if={policy.dropdownOpen}
+                                                        >
+                                                            <div
+                                                                class="custom-dropdown-menu"
+                                                                data-policy-id={policy.Id}
+                                                            >
+                                                                <ul role="menu">
+                                                                    <li
+                                                                        role="menuitem"
+                                                                    >
+                                                                        <a
+                                                                            data-value="addAction"
+                                                                            data-policy-id={policy.Id}
+                                                                            onclick={handleCustomDropdownSelect}
+                                                                            >{customLabels.labelAddAction}</a
+                                                                        >
+                                                                    </li>
+                                                                    <li
+                                                                        role="menuitem"
+                                                                    >
+                                                                        <a
+                                                                            data-value="addRecommendation"
+                                                                            data-policy-id={policy.Id}
+                                                                            onclick={handleCustomDropdownSelect}
+                                                                            >{customLabels.labelAddRecommendation}</a
+                                                                        >
+                                                                    </li>
+                                                                    <li
+                                                                        role="menuitem"
+                                                                    >
+                                                                        <a
+                                                                            data-value="createOpportunity"
+                                                                            data-policy-id={policy.Id}
+                                                                            onclick={handleCustomDropdownSelect}
+                                                                            >{customLabels.labelCreateOpportunity}</a
+                                                                        >
+                                                                    </li>
+                                                                    <li
+                                                                        role="menuitem"
+                                                                    >
+                                                                        <a
+                                                                            data-value="createServiceRequest"
+                                                                            data-policy-id={policy.Id}
+                                                                            onclick={handleCustomDropdownSelect}
+                                                                            >{customLabels.labelCreateServiceRequest}</a
+                                                                        >
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </td>
+                                                <template
+                                                    for:each={policy.values}
+                                                    for:item="value"
+                                                >
+                                                    <td key={value.apiName}>
+                                                        <div
+                                                            class="slds-truncate"
+                                                            title={value.hoverTitle}
+                                                        >
+                                                            <!-- Agent Recommendation cell -->
+                                                            <template
+                                                                lwc:if={value.isAgentRecommendation}
+                                                            >
+                                                                <c-expand-collapse-cell
+                                                                    text={value.value}
+                                                                    has-value={value.hasRecommendationValue}
+                                                                    empty-label={value.emptyLabel}
+                                                                    variant="recommendation"
+                                                                    is-hebrew={isHebrew}
+                                                                ></c-expand-collapse-cell>
+                                                            </template>
+                                                            <!-- Insight cell -->
+                                                            <template
+                                                                lwc:elseif={value.isInsight}
+                                                            >
+                                                                <c-expand-collapse-cell
+                                                                    items={value.insightRecords}
+                                                                    has-value={value.hasInsightValue}
+                                                                    empty-label={value.emptyLabel}
+                                                                    variant="insight"
+                                                                    is-hebrew={isHebrew}
+                                                                ></c-expand-collapse-cell>
+                                                            </template>
+                                                            <!-- Carrier: show logo or name -->
+                                                            <template
+                                                                lwc:elseif={value.isCarrier}
+                                                            >
+                                                                <template
+                                                                    lwc:if={value.hasCarrierLogo}
+                                                                >
+                                                                    <a
+                                                                        href={value.url}
+                                                                        class="carrier-logo-link"
+                                                                        title={value.carrierName}
+                                                                    >
+                                                                        <img
+                                                                            src={value.carrierLogoUrl}
+                                                                            alt={value.carrierName}
+                                                                            class="carrier-logo-cell"
+                                                                        />
+                                                                    </a>
+                                                                </template>
+                                                                <template
+                                                                    lwc:else
+                                                                >
+                                                                    <lightning-formatted-url
+                                                                        value={value.url}
+                                                                        label={value.carrierName}
+                                                                    ></lightning-formatted-url>
+                                                                </template>
+                                                            </template>
+                                                            <!-- Check if value.isStatus exists and render the badge -->
+                                                            <template lwc:else>
+                                                                <template
+                                                                    if:true={value.isStatus}
+                                                                >
+                                                                    <span
+                                                                        class={value.statusClass}
+                                                                    >
+                                                                        {value.statusLabel}
+                                                                    </span>
+                                                                </template>
+                                                                <!-- If not status, check if value.url exists and render lightning-formatted-url -->
+                                                                <template
+                                                                    if:false={value.isStatus}
+                                                                >
+                                                                    <template
+                                                                        if:true={value.url}
+                                                                    >
+                                                                        <lightning-formatted-url
+                                                                            value={value.url}
+                                                                            label={value.value}
+                                                                        ></lightning-formatted-url>
+                                                                    </template>
+                                                                    <!-- If no URL, just display the value -->
+                                                                    <template
+                                                                        if:false={value.url}
+                                                                    >
+                                                                        <template
+                                                                            if:true={value.tooltip}
+                                                                        >
+                                                                            <div
+                                                                                class="slds-grid slds-grid_vertical-align-center"
+                                                                            >
+                                                                                <lightning-formatted-text
+                                                                                    value={value.value.label}
+                                                                                ></lightning-formatted-text>
+                                                                                <template
+                                                                                    if:true={value.value.tooltip}
+                                                                                >
+                                                                                    <lightning-helptext
+                                                                                        content={value.value.tooltip}
+                                                                                        class="slds-m-left_xx-small"
+                                                                                        allow-html
+                                                                                    >
+                                                                                    </lightning-helptext>
+                                                                                </template>
+                                                                            </div>
+                                                                        </template>
+                                                                        <template
+                                                                            if:false={value.tooltip}
+                                                                        >
+                                                                            <lightning-formatted-text
+                                                                                value={value.value}
+                                                                            ></lightning-formatted-text>
+                                                                        </template>
+                                                                    </template>
+                                                                </template>
+                                                            </template>
+                                                        </div>
+                                                    </td>
+                                                </template>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </article>
+                </template>
+            </template>
+
+            <template lwc:if={filteredElementaryGroupedPolicies.length}>
+                <template
+                    for:each={filteredElementaryGroupedPolicies}
+                    for:item="group"
+                >
+                    <article
+                        class="fund-card slds-card slds-m-bottom_large"
+                        key={group.recordTypeDevName}
+                    >
+                        <div class="fund-card-header">
+                            <div
+                                class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-wrap"
+                            >
+                                <div
+                                    class="slds-col slds-grid slds-grid_vertical-align-center"
+                                >
+                                    <lightning-icon
+                                        icon-name={group.iconName}
+                                        size="medium"
+                                        variant="inverse"
+                                        class="slds-m-right_small slds-m-left_small"
+                                    ></lightning-icon>
+                                    <h2 class="slds-text-heading_medium">
+                                        {group.recordType}
+                                    </h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="slds-card__body slds-card__body_inner slds-m-vertical_none table-scroll-wrapper"
+                        >
+                            <div class="table-scroll-inner">
+                                <table class={policiesTableClass}>
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <!-- TODO: Remove - outdated business logic (hidden via CSS) -->
+                                            <th scope="col">
+                                                <div
+                                                    class="slds-truncate"
+                                                    title="Checkbox"
+                                                ></div>
+                                            </th>
+                                            <th scope="col">
+                                                <div
+                                                    class="slds-truncate"
+                                                ></div>
+                                            </th>
+                                            <template
+                                                for:each={group.columns}
+                                                for:item="col"
+                                            >
+                                                <th
+                                                    key={col.apiName}
+                                                    scope="col"
+                                                >
+                                                    <div
+                                                        class="col-header"
+                                                        title={col.label}
+                                                    >
+                                                        {col.label}
+                                                    </div>
+                                                </th>
+                                            </template>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template
+                                            for:each={group.policies}
+                                            for:item="policy"
+                                        >
+                                            <tr
+                                                key={policy.Id}
+                                                class={policy.rowClass}
+                                            >
+                                                <!-- TODO: Remove - outdated business logic (hidden via CSS) -->
+                                                <td>
+                                                    <lightning-input
+                                                        type="checkbox"
+                                                        data-id={policy.Id}
+                                                        onchange={handlePolicyCheckboxChange}
+                                                    ></lightning-input>
+                                                </td>
+                                                <td>
+                                                    <div
+                                                        class="custom-action-pill"
+                                                    >
+                                                        <button
+                                                            type="button"
+                                                            class="custom-dropdown-trigger"
+                                                            data-policy-id={policy.Id}
+                                                            onclick={handleCustomDropdownToggle}
+                                                            title="Actions"
+                                                        >
+                                                            <lightning-icon
+                                                                icon-name="utility:add"
+                                                                size="xx-small"
+                                                            ></lightning-icon>
+                                                        </button>
+                                                        <template
+                                                            lwc:if={policy.dropdownOpen}
+                                                        >
+                                                            <div
+                                                                class="custom-dropdown-menu"
+                                                                data-policy-id={policy.Id}
+                                                            >
+                                                                <ul role="menu">
+                                                                    <li
+                                                                        role="menuitem"
+                                                                    >
+                                                                        <a
+                                                                            data-value="addAction"
+                                                                            data-policy-id={policy.Id}
+                                                                            onclick={handleCustomDropdownSelect}
+                                                                            >{customLabels.labelAddAction}</a
+                                                                        >
+                                                                    </li>
+                                                                    <li
+                                                                        role="menuitem"
+                                                                    >
+                                                                        <a
+                                                                            data-value="addRecommendation"
+                                                                            data-policy-id={policy.Id}
+                                                                            onclick={handleCustomDropdownSelect}
+                                                                            >{customLabels.labelAddRecommendation}</a
+                                                                        >
+                                                                    </li>
+                                                                    <li
+                                                                        role="menuitem"
+                                                                    >
+                                                                        <a
+                                                                            data-value="createOpportunity"
+                                                                            data-policy-id={policy.Id}
+                                                                            onclick={handleCustomDropdownSelect}
+                                                                            >{customLabels.labelCreateOpportunity}</a
+                                                                        >
+                                                                    </li>
+                                                                    <li
+                                                                        role="menuitem"
+                                                                    >
+                                                                        <a
+                                                                            data-value="createServiceRequest"
+                                                                            data-policy-id={policy.Id}
+                                                                            onclick={handleCustomDropdownSelect}
+                                                                            >{customLabels.labelCreateServiceRequest}</a
+                                                                        >
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </template>
+                                                    </div>
+                                                </td>
+                                                <template
+                                                    for:each={policy.values}
+                                                    for:item="value"
+                                                >
+                                                    <td key={value.apiName}>
+                                                        <div
+                                                            class="slds-truncate"
+                                                            title={value.hoverTitle}
+                                                        >
+                                                            <!-- Carrier: show logo or name -->
+                                                            <template
+                                                                lwc:if={value.isCarrier}
+                                                            >
+                                                                <template
+                                                                    lwc:if={value.hasCarrierLogo}
+                                                                >
+                                                                    <a
+                                                                        href={value.url}
+                                                                        class="carrier-logo-link"
+                                                                        title={value.carrierName}
+                                                                    >
+                                                                        <img
+                                                                            src={value.carrierLogoUrl}
+                                                                            alt={value.carrierName}
+                                                                            class="carrier-logo-cell"
+                                                                        />
+                                                                    </a>
+                                                                </template>
+                                                                <template
+                                                                    lwc:else
+                                                                >
+                                                                    <lightning-formatted-url
+                                                                        value={value.url}
+                                                                        label={value.carrierName}
+                                                                    ></lightning-formatted-url>
+                                                                </template>
+                                                            </template>
+                                                            <!-- Check if value.isStatus exists and render the badge -->
+                                                            <template lwc:else>
+                                                                <template
+                                                                    if:true={value.isStatus}
+                                                                >
+                                                                    <span
+                                                                        class={value.statusClass}
+                                                                    >
+                                                                        {value.statusLabel}
+                                                                    </span>
+                                                                </template>
+                                                                <!-- If not status, check if value.url exists and render lightning-formatted-url -->
+                                                                <template
+                                                                    if:false={value.isStatus}
+                                                                >
+                                                                    <template
+                                                                        if:true={value.url}
+                                                                    >
+                                                                        <lightning-formatted-url
+                                                                            value={value.url}
+                                                                            label={value.value}
+                                                                        ></lightning-formatted-url>
+                                                                    </template>
+                                                                    <!-- If no URL, just display the value -->
+                                                                    <template
+                                                                        if:false={value.url}
+                                                                    >
+                                                                        <template
+                                                                            if:true={value.tooltip}
+                                                                        >
+                                                                            <div
+                                                                                class="slds-grid slds-grid_vertical-align-center"
+                                                                            >
+                                                                                <lightning-formatted-text
+                                                                                    value={value.value.label}
+                                                                                ></lightning-formatted-text>
+                                                                                <template
+                                                                                    if:true={value.value.tooltip}
+                                                                                >
+                                                                                    <lightning-helptext
+                                                                                        content={value.value.tooltip}
+                                                                                        class="slds-m-left_xx-small"
+                                                                                        allow-html
+                                                                                    >
+                                                                                    </lightning-helptext>
+                                                                                </template>
+                                                                            </div>
+                                                                        </template>
+                                                                        <template
+                                                                            if:false={value.tooltip}
+                                                                        >
+                                                                            {value.value}
+                                                                        </template>
+                                                                    </template>
+                                                                </template>
+                                                            </template>
+                                                        </div>
+                                                    </td>
+                                                </template>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </article>
+                </template>
+            </template>
+        </template>
+        <!-- No policies at all (neither life/pension nor elementary) — show a single placeholder card -->
+        <template lwc:else>
+            <article class="fund-card slds-card slds-m-bottom_large">
+                <div class="fund-card-header">
+                    <div class="slds-grid slds-grid_vertical-align-center">
+                        <lightning-icon
+                            icon-name="standard:file"
+                            size="medium"
+                            variant="inverse"
+                            class="slds-m-right_small slds-m-left_small"
+                        ></lightning-icon>
+                        <h2 class="slds-text-heading_medium">פוליסות</h2>
+                    </div>
+                </div>
+                <div class="slds-card__body slds-card__body_inner">
+                    <div class="operations-empty-state">
+                        <div class="empty-state-content">
+                            <h3 class="empty-state-title">אין פוליסות להצגה</h3>
+                            <span class="empty-state-separator"> - </span>
+                            <p class="empty-state-description">
+                                פוליסות יופיעו כאן
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </template>
+
+        <template if:true={isAddRecommendationModalOpen}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                aria-modal="true"
+                class="slds-modal slds-fade-in-open"
+            >
+                <div class="slds-modal__container">
+                    <!-- Header -->
+                    <header class="slds-modal__header">
+                        <h2 class="slds-text-heading_medium">הוסף המלצה</h2>
+                    </header>
+
+                    <!-- Body -->
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <!-- Picklist Field -->
+                        <lightning-combobox
+                            name="actionRecommendation"
+                            label="המלצה לפעולה"
+                            value={selectedActionRecommendation}
+                            placeholder="בחר המלצה לפעולה"
+                            options={actionRecommendationOptions}
+                            onchange={handleRecommendationChange}
+                        ></lightning-combobox>
+                        <lightning-textarea
+                            name="recommendationText"
+                            label="המלצה"
+                            value={recommendationText}
+                            onchange={handleRecommendationChange}
+                        >
+                        </lightning-textarea>
+                    </div>
+
+                    <!-- Footer -->
+                    <footer class="slds-modal__footer">
+                        <lightning-button
+                            variant="neutral"
+                            label="ביטול"
+                            onclick={closeModal}
+                        >
+                        </lightning-button>
+
+                        <lightning-button
+                            variant="brand"
+                            label="סיום"
+                            onclick={handleRecommendationFinish}
+                        >
+                        </lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <template lwc:if={isCalculateNewProductModalOpen}>
+            <c-prat-calculator
+                record-id={recordId}
+                is-hebrew={isHebrew}
+                is-contact={isContact}
+                action-type={selectedOperationType}
+                selected-policies={selectedPolicies}
+                selected-policy={firstPolicy}
+                onclose={closeModal}
+            ></c-prat-calculator>
+        </template>
+
+        <template lwc:if={isCreateOpportunityModalOpen}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                class="slds-modal slds-fade-in-open"
+            >
+                <div class="slds-modal__container">
+                    <!-- Modal/Popup Header -->
+                    <header class="slds-modal__header">
+                        <button
+                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close"
+                            onclick={handleOpportunityCloseModal}
+                        >
+                            <lightning-icon
+                                icon-name="utility:close"
+                                alternative-text="close"
+                                size="small"
+                            ></lightning-icon>
+                            <span
+                                class="slds-assistive-text"
+                                onclick={handleOpportunityClose}
+                                >יציאה</span
+                            >
+                        </button>
+                        <h2 class="slds-text-heading_medium">
+                            {customLabels.labelCreateOpportunity}
+                        </h2>
+                    </header>
+                    <!-- Modal/Popup Body -->
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-record-edit-form
+                            object-api-name="ProFin__Offer__c"
+                            onsuccess={handleSuccessOffer}
+                        >
+                            <lightning-combobox
+                                label="סוג הזדמנות"
+                                field-name="RecordType"
+                                options={offerRecordTypeOptions}
+                                onchange={handleOfferRecordTypeChange}
+                            ></lightning-combobox>
+                            <lightning-input-field
+                                field-name="ProFin__Operation_Action_Type__c"
+                                onchange={handleOfferActionTypeChange}
+                            ></lightning-input-field>
+                            <lightning-input-field
+                                field-name="ProFin__Description__c"
+                            ></lightning-input-field>
+                            <lightning-button
+                                class="slds-m-top_small"
+                                variant="brand"
+                                type="submit"
+                                label={customLabels.labelCreateOpportunity}
+                            ></lightning-button>
+                        </lightning-record-edit-form>
+                        <!-- Modal/Popup Footer -->
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button
+                            label="סגירה"
+                            onclick={closeModal}
+                        ></lightning-button>
+                    </footer>
+                </div>
+            </section>
+        </template>
+
+        <template lwc:if={isCalculatorModalOpen}>
+            <c-prat-calculator
+                record-id={recordId}
+                is-hebrew={isHebrew}
+                is-contact={isContact}
+                action-type={selectedOperationType}
+                selected-policies={selectedPolicies}
+                selected-policy={firstPolicy}
+                onclose={closeModal}
+            ></c-prat-calculator>
+        </template>
+
+        <div class="slds-m-top_large">
+            <article class="fund-card fund-card--orange slds-card">
+                <div class="fund-card-header fund-card-header--orange">
+                    <div
+                        class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center"
+                    >
+                        <div
+                            class="slds-col slds-grid slds-grid_vertical-align-center"
+                        >
+                            <lightning-icon
+                                icon-name="standard:task"
+                                size="medium"
+                                variant="inverse"
+                                class="slds-m-right_small slds-m-left_small"
+                            ></lightning-icon>
+                            <h2 class="slds-text-heading_medium">
+                                {customLabels.labelActions}
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-card__body slds-card__body_inner">
+                    <template lwc:if={hasOperations}>
+                        <div class="slds-scrollable_x">
+                            <table class={operationsTableClass}>
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <div class="slds-truncate"></div>
+                                        </th>
+                                        <th>
+                                            <div
+                                                class="operation-name-header"
+                                                title="שם פעולה"
+                                            >
+                                                שם פעולה
+                                            </div>
+                                        </th>
+                                        <th>
+                                            <div
+                                                class="slds-truncate"
+                                                title="סטטוס"
+                                            >
+                                                סטטוס
+                                            </div>
+                                        </th>
+                                        <th>
+                                            <div
+                                                class="slds-truncate"
+                                                title="סוג פעולה"
+                                            >
+                                                סוג פעולה
+                                            </div>
+                                        </th>
+                                        <th>
+                                            <div
+                                                class="slds-truncate"
+                                                title="מוצר"
+                                            >
+                                                מוצר
+                                            </div>
+                                        </th>
+                                        <th>
+                                            <div
+                                                class="slds-truncate"
+                                                title="תאריך יצירה"
+                                            >
+                                                תאריך יצירה
+                                            </div>
+                                        </th>
+                                        <th>
+                                            <div
+                                                class="slds-truncate"
+                                                title={customLabels.labelActions}
+                                            >
+                                                {customLabels.labelActions}
+                                            </div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template
+                                        for:each={operations}
+                                        for:item="operation"
+                                    >
+                                        <tr key={operation.Id}>
+                                            <td>
+                                                <lightning-input
+                                                    type="checkbox"
+                                                    data-id={operation.Id}
+                                                    checked={operation.isSelected}
+                                                    onchange={handleOperationCheckboxChange}
+                                                >
+                                                </lightning-input>
+                                            </td>
+                                            <td class="operation-name-cell">
+                                                <lightning-formatted-url
+                                                    value={operation.operationUrl}
+                                                    label={operation.Name}
+                                                ></lightning-formatted-url>
+                                            </td>
+                                            <td>
+                                                {operation.ProFin__Status__c}
+                                            </td>
+                                            <td>
+                                                {operation.ProFin__Operation_Type__c}
+                                            </td>
+                                            <td>
+                                                <lightning-formatted-url
+                                                    value={operation.policyUrl}
+                                                    label={operation.policyName}
+                                                ></lightning-formatted-url>
+                                            </td>
+                                            <td>
+                                                <lightning-formatted-date-time
+                                                    value={operation.CreatedDate}
+                                                    year="numeric"
+                                                    month="2-digit"
+                                                    day="2-digit"
+                                                    hour="2-digit"
+                                                    minute="2-digit"
+                                                ></lightning-formatted-date-time>
+                                            </td>
+                                            <td>
+                                                <lightning-button-icon
+                                                    icon-name="utility:description"
+                                                    variant="border-filled"
+                                                    alternative-text="מלא טפסים"
+                                                    title="מלא טפסים"
+                                                    data-operation-id={operation.Id}
+                                                    onclick={handleFillFormRow}
+                                                ></lightning-button-icon>
+                                                <lightning-button-icon
+                                                    icon-name="utility:delete"
+                                                    variant="border-filled"
+                                                    alternative-text="מחק"
+                                                    title="מחק פעולה"
+                                                    data-operation-id={operation.Id}
+                                                    onclick={handleDeleteOperation}
+                                                ></lightning-button-icon>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                        <br />
+                        <div class="button-section-operation">
+                            <lightning-button
+                                label={customLabels.labelFillForms}
+                                title={customLabels.labelFillForms}
+                                variant="brand"
+                                onclick={handleConfirmOperation}
+                            >
+                            </lightning-button>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <div class="operations-empty-state">
+                            <div class="empty-state-content">
+                                <h3 class="empty-state-title">
+                                    {customLabels.labelNoActions}
+                                </h3>
+                                <span class="empty-state-separator"> - </span>
+                                <p class="empty-state-description">
+                                    {customLabels.labelNewActionsWillAppear}
+                                </p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </article>
+        </div>
+
+        <div class="slds-m-top_large">
+            <article class="fund-card fund-card--green slds-card">
+                <div class="fund-card-header fund-card-header--green">
+                    <div
+                        class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center"
+                    >
+                        <div
+                            class="slds-col slds-grid slds-grid_vertical-align-center"
+                        >
+                            <lightning-icon
+                                icon-name="standard:form"
+                                size="medium"
+                                variant="inverse"
+                                class="slds-m-right_small slds-m-left_small"
+                            ></lightning-icon>
+                            <h2 class="slds-text-heading_medium">
+                                {customLabels.labelFormsInProgress}
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-card__body slds-card__body_inner">
+                    <template lwc:if={hasFormProcesses}>
+                        <div class="slds-scrollable_x">
+                            <table class={formProcessesTableClass}>
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <th scope="col">
+                                            <div
+                                                class="slds-truncate"
+                                                title="שם"
+                                            >
+                                                שם
+                                            </div>
+                                        </th>
+                                        <th scope="col">
+                                            <div
+                                                class="slds-truncate"
+                                                title="פעולה"
+                                            >
+                                                פעולה
+                                            </div>
+                                        </th>
+                                        <th scope="col">
+                                            <div
+                                                class="slds-truncate"
+                                                title="סטטוס"
+                                            >
+                                                סטטוס
+                                            </div>
+                                        </th>
+                                        <th scope="col">
+                                            <div
+                                                class="slds-truncate"
+                                                title="תאריך יצירה"
+                                            >
+                                                תאריך יצירה
+                                            </div>
+                                        </th>
+                                        <th scope="col">
+                                            <div
+                                                class="slds-truncate"
+                                                title="קישור לטופס"
+                                            >
+                                                קישור לטופס
+                                            </div>
+                                        </th>
+                                        <th scope="col">
+                                            <div
+                                                class="slds-truncate"
+                                                title="מחק"
+                                            >
+                                                מחק
+                                            </div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template
+                                        for:each={formProcesses}
+                                        for:item="fp"
+                                    >
+                                        <tr
+                                            key={fp.Id}
+                                            class="slds-hint-parent"
+                                        >
+                                            <td data-label="שם">
+                                                <div class="slds-truncate">
+                                                    {fp.Name}
+                                                </div>
+                                            </td>
+                                            <td data-label="פעולה">
+                                                <div class="slds-truncate">
+                                                    {fp.operationName}
+                                                </div>
+                                            </td>
+                                            <td data-label="סטטוס">
+                                                <div class={fp.statusClass}>
+                                                    {fp.statusLabel}
+                                                    <template
+                                                        lwc:if={fp.hasError}
+                                                    >
+                                                        <lightning-helptext
+                                                            content={fp.errorMessage}
+                                                            icon-name="utility:error"
+                                                        >
+                                                        </lightning-helptext>
+                                                    </template>
+                                                </div>
+                                            </td>
+                                            <td data-label="תאריך יצירה">
+                                                <lightning-formatted-date-time
+                                                    value={fp.CreatedDate}
+                                                    year="numeric"
+                                                    month="2-digit"
+                                                    day="2-digit"
+                                                    hour="2-digit"
+                                                    minute="2-digit"
+                                                >
+                                                </lightning-formatted-date-time>
+                                            </td>
+                                            <td data-label="קישור לטופס">
+                                                <template
+                                                    lwc:if={fp.hasFormUrl}
+                                                >
+                                                    <lightning-button
+                                                        label="פתח טופס"
+                                                        variant="base"
+                                                        icon-name="utility:new_window"
+                                                        onclick={handleOpenFormUrl}
+                                                        data-url={fp.formUrl}
+                                                    >
+                                                    </lightning-button>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <lightning-button-icon
+                                                    icon-name="utility:delete"
+                                                    variant="border-filled"
+                                                    alternative-text="מחק"
+                                                    title="מחק תהליך טופס"
+                                                    data-form-process-id={fp.Id}
+                                                    onclick={handleDeleteFormProcess}
+                                                >
+                                                </lightning-button-icon>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <div class="operations-empty-state">
+                            <div class="empty-state-content">
+                                <h3 class="empty-state-title">
+                                    {customLabels.labelNoForms}
+                                </h3>
+                                <span class="empty-state-separator"> - </span>
+                                <p class="empty-state-description">
+                                    {customLabels.labelNewFormsWillAppear}
+                                </p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </article>
+        </div>
+
+        <!-- Form Iframe Modal -->
+        <template lwc:if={isFormIframeModalOpen}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                aria-modal="true"
+                class="slds-modal slds-fade-in-open form-iframe-modal"
+            >
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button
+                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="סגור"
+                            onclick={handleCloseFormIframe}
+                        >
+                            <lightning-icon
+                                icon-name="utility:close"
+                                size="small"
+                            ></lightning-icon>
+                        </button>
+                        <h2 class="slds-text-heading_medium">טופס</h2>
+                    </header>
+                    <div class="slds-modal__content form-iframe-content">
+                        <iframe
+                            src={formIframeUrl}
+                            class="form-iframe"
+                            title="Form"
+                            frameborder="0"
+                        ></iframe>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button
+                            variant="neutral"
+                            label="סגור"
+                            onclick={handleCloseFormIframe}
+                        ></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <template if:true={showFlow}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                aria-modal="true"
+                class="slds-modal slds-fade-in-open"
+            >
+                <div class="slds-modal__container slds-modal_large">
+                    <!-- Header -->
+                    <header class="slds-modal__header">
+                        <button
+                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close"
+                            onclick={handleFlowClose}
+                        >
+                            <lightning-icon
+                                icon-name="utility:close"
+                                alternative-text="close"
+                                size="small"
+                            ></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 class="slds-text-heading_medium">
+                            {customLabels.labelCreateServiceRequest}
+                        </h2>
+                    </header>
+
+                    <!-- Body -->
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <div class="flow-body">
+                            <lightning-flow
+                                flow-api-name={flowApiName}
+                                flow-input-variables={flowInputs}
+                                onstatuschange={handleFlowStatusChange}
+                            >
+                            </lightning-flow>
+                        </div>
+                    </div>
+
+                    <!-- Footer (optional) -->
+                    <footer class="slds-modal__footer">
+                        <lightning-button
+                            variant="neutral"
+                            label="סגירה"
+                            onclick={handleFlowClose}
+                        ></lightning-button>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- Backdrop -->
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <c-forms-handler
+            oncomplete={handleFormsComplete}
+            onerror={handleFormsError}
+            onabort={handleFormsAbort}
+        >
+        </c-forms-handler>
+    </div>
+</template>

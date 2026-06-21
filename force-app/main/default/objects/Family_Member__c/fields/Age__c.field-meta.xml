@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Age__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <formula>YEAR(TODAY()) - YEAR( Birthdate__c   ) -IF(AND(MONTH( Birthdate__c ) = 02,DAY( Birthdate__c ) = 29,TODAY() &gt; DATE(YEAR(TODAY()), 02, 28)), 0,IF(TODAY() &gt;= DATE(YEAR(TODAY()), MONTH( Birthdate__c ), DAY( Birthdate__c )), 0, 1))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Age</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

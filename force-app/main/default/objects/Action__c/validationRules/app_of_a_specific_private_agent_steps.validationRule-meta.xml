@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>app_of_a_specific_private_agent_steps</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(App_of_a_Specific_Private_Agent_Steps__c),
+    OR(
+        AND(
+            ISPICKVAL(App_of_a_Specific_Private_Agent_Steps__c, &quot;Verification of Work Queue Entry and Expected Execution&quot;),
+            NOT(Has_Stage_1_Been_Completed__c)
+        ),
+        AND(
+            ISPICKVAL(App_of_a_Specific_Private_Agent_Steps__c, &quot;Issuance of Policy Copy with Verification of Agent&apos;s Name&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c)
+            )
+        ),
+        AND(
+            ISPICKVAL(App_of_a_Specific_Private_Agent_Steps__c, &quot;Submission to the Agent&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c),
+                NOT(Has_Stage_3_Been_Completed__c)
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>You must complete the previous steps before proceeding to this step!</errorMessage>
+</ValidationRule>

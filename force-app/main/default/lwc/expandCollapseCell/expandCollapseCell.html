@@ -1,0 +1,81 @@
+<template>
+    <!-- ── SINGLE-ITEM MODE ─────────────────────────────────────────────────
+         Used for: recommendation (always), or insight when only 1 record.
+         Renders as a blue pill chip when content exists.
+    ──────────────────────────────────────────────────────────────────────── -->
+    <template lwc:if={isSingleMode}>
+        <template lwc:if={hasValue}>
+            <button
+                class={chipSingleClass}
+                type="button"
+                title={singleText}
+                onclick={handleToggle}
+            >
+                <span class={singleLabelClass} style={singleLabelStyle}
+                    >{singleText}</span
+                >
+                <template lwc:if={_needsToggle}
+                    ><span class="ecc-chip-chevron"></span
+                ></template>
+            </button>
+        </template>
+        <template lwc:else>
+            <span
+                class="slds-text-body_small slds-text-color_weak slds-text-align_center ecc-empty"
+                >{emptyLabel}</span
+            >
+        </template>
+    </template>
+
+    <!-- ── MULTI-ITEM MODE ──────────────────────────────────────────────────
+         Used for: insights when 2+ records exist.
+         Collapsed → "N insights" chip with hover tooltip showing all texts.
+         Expanded  → chip (open state) + individual insight blocks.
+    ──────────────────────────────────────────────────────────────────────── -->
+    <template lwc:elseif={isMultiMode}>
+        <template lwc:if={hasValue}>
+            <!-- Master chip — always visible, toggles the panel -->
+            <button
+                class={chipClass}
+                type="button"
+                title={chipTooltip}
+                onclick={handleChipToggle}
+            >
+                <span class="ecc-chip-label slds-text-body_small"
+                    >{chipLabel}</span
+                >
+                <span class="ecc-chip-chevron"></span>
+            </button>
+
+            <!-- Panel: always in DOM, animated open/close via max-height -->
+            <div class={panelClass}>
+                <template for:each={internalItems} for:item="item">
+                    <button
+                        key={item.id}
+                        class={item.chipClass}
+                        type="button"
+                        title={item.combinedText}
+                        data-id={item.id}
+                        onclick={handleItemToggle}
+                    >
+                        <span class={item.labelClass} data-id={item.id}>
+                            <span class="ecc-item-prefix">{item.label}</span>
+                            <span class={item.bodyClass} style={item.bodyStyle}
+                                >{item.text}</span
+                            >
+                        </span>
+                        <template lwc:if={item.needsToggle}
+                            ><span class="ecc-chip-chevron"></span
+                        ></template>
+                    </button>
+                </template>
+            </div>
+        </template>
+        <template lwc:else>
+            <span
+                class="slds-text-body_small slds-text-color_weak slds-text-align_center ecc-empty"
+                >{emptyLabel}</span
+            >
+        </template>
+    </template>
+</template>

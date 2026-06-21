@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Secondary_Status_Required</fullName>
+    <active>true</active>
+    <description>A secondary status must be filled in if the main status is waiting / cancelled</description>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Status__c, &quot;Waiting&quot;),
+        ISPICKVAL(Status__c, &quot;Cancelled&quot;)
+    ),
+      ISPICKVAL(Sub_Status__c, &quot;&quot;)
+)</errorConditionFormula>
+    <errorDisplayField>Sub_Status__c</errorDisplayField>
+    <errorMessage>A secondary status must be filled in if the main status is waiting / cancelled</errorMessage>
+</ValidationRule>

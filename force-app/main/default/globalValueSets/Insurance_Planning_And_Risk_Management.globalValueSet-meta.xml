@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Initial Meeting – Analysis And Establishment Of Insurance Plan</fullName>
+        <default>false</default>
+        <label>Initial Meeting – Analysis And Establishment Of Insurance Plan</label>
+    </customValue>
+    <customValue>
+        <fullName>Periodic Meeting – Update And Monitoring Of Insurance Plan</fullName>
+        <default>false</default>
+        <label>Periodic Meeting – Update And Monitoring Of Insurance Plan</label>
+    </customValue>
+    <masterLabel>Insurance Planning And Risk Management</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

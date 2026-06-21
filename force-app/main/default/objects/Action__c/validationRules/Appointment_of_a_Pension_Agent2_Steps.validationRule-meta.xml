@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Appointment_of_a_Pension_Agent2_Steps</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(Appointment_of_a_Pension_Agent2_Steps__c),
+    OR(
+        AND(
+            ISPICKVAL(Appointment_of_a_Pension_Agent2_Steps__c, &quot;Verification of Fund Reflection on the Bruato Website under the Dedicated Agent Number&quot;),
+            NOT(Has_Stage_1_Been_Completed__c)
+        ),
+        AND(
+            ISPICKVAL(Appointment_of_a_Pension_Agent2_Steps__c, &quot;Verification with the Company that the Commission was Also Processed&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c)
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>You must complete the previous steps before proceeding to this step!</errorMessage>
+</ValidationRule>

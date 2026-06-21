@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Feedback_Mislaka_Errors</fullName>
+    <columns>NAME</columns>
+    <columns>OWNER.ALIAS</columns>
+    <columns>Insured_Person__c</columns>
+    <columns>Carrier__c</columns>
+    <columns>Mislaka_Number__c</columns>
+    <columns>Feedback_file_level_error__c</columns>
+    <columns>Feedback_Record_Level_Error__c</columns>
+    <columns>Error__c</columns>
+    <columns>Load_Identifier_Lookup__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Input_From_External_System__c.Mislaka_Event</value>
+    </filters>
+    <filters>
+        <field>Failed__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>משוב טכני מסלקה - שגיאות</label>
+</ListView>

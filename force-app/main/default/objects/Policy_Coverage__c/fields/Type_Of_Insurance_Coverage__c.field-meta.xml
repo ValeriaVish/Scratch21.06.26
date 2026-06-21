@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type_Of_Insurance_Coverage__c</fullName>
+    <deprecated>false</deprecated>
+    <label>סוג הכיסוי הביטוחי</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>כיסוי למקרה מוות</fullName>
+                <default>false</default>
+                <label>כיסוי למקרה מוות</label>
+            </value>
+            <value>
+                <fullName>נכות מקצועית</fullName>
+                <default>false</default>
+                <label>נכות מקצועית</label>
+            </value>
+            <value>
+                <fullName>מוות מתאונה</fullName>
+                <default>false</default>
+                <label>מוות מתאונה</label>
+            </value>
+            <value>
+                <fullName>נכות מתאונה</fullName>
+                <default>false</default>
+                <label>נכות מתאונה</label>
+            </value>
+            <value>
+                <fullName>אבדן כושר עבודה</fullName>
+                <default>false</default>
+                <label>אבדן כושר עבודה</label>
+            </value>
+            <value>
+                <fullName>שחרור</fullName>
+                <default>false</default>
+                <label>שחרור</label>
+            </value>
+            <value>
+                <fullName>מחלות קשות</fullName>
+                <default>false</default>
+                <label>מחלות קשות</label>
+            </value>
+            <value>
+                <fullName>תוכנית משולבת חיסכון</fullName>
+                <default>false</default>
+                <label>תוכנית משולבת חיסכון</label>
+            </value>
+            <value>
+                <fullName>מוות + אכ&quot;ע</fullName>
+                <default>false</default>
+                <label>מוות + אכ&quot;ע</label>
+            </value>
+            <value>
+                <fullName>אחר</fullName>
+                <default>false</default>
+                <label>אחר</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

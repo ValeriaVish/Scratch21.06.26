@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_Record_Type</name>
+        <label>Check Record Type</label>
+        <locationX>446</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Record_Type_Is_General</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>General</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Finance_Consult_Record_General_Type</targetReference>
+            </connector>
+            <label>Record Type Is General</label>
+        </rules>
+        <rules>
+            <name>Record_Type_Is_Not_General</name>
+            <conditionLogic>1 AND 2</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>General</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Potential__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Finance_Consult_Non_General_Type</targetReference>
+            </connector>
+            <label>Record Type Is Not General for FC</label>
+        </rules>
+        <rules>
+            <name>Record_Type_Is_Not_General_for_Contact</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>General</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Insured_Person__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Finance_Consult_Non_General_Type_for_contacts</targetReference>
+            </connector>
+            <label>Record Type Is Not General for Contact</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>Name</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.ProFin__First_Name__c} + &apos; &apos; + {!$Record.ProFin__Last_Name__c}</expression>
+    </formulas>
+    <formulas>
+        <name>NameforNonGeneralContact</name>
+        <dataType>String</dataType>
+        <expression>CASE({!$Record.RecordType.Name}, &apos;Business&apos;, &apos;עסקי - אלמנטרי&apos;, &apos;Car - Elementary&apos;, &apos;אלמנטרי - רכב&apos;,&apos;Finance&apos;,&apos;פיננסים&apos;,&apos;General&apos;, &apos;ליד&apos;,&apos;Home - Elementary&apos;, &apos;אלמנטרי - בית&apos;,&apos;Mortgage Consult - Life&apos;,&apos;יעוץ משכנתא&apos;, &apos;Private&apos;, &apos;פרט&apos;,&apos;Life&apos;, &apos;חיים&apos;,&apos;Service Letters&apos;,&apos;כתבי שירות&apos;, &apos;Tax Refunds&apos;,&apos;החזרי מס&apos;,{!$Record.RecordType.Name}) + &apos; - &apos; + {!$Record.ProFin__Insured_Person__r.FirstName} + &apos; &apos; +{!$Record.ProFin__Insured_Person__r.LastName}</expression>
+    </formulas>
+    <formulas>
+        <name>NameForNonGeneralRecordType</name>
+        <dataType>String</dataType>
+        <expression>CASE({!$Record.RecordType.Name}, &apos;Business&apos;, &apos; עסקי - אלמנטרי&apos;, &apos;Car - Elementary&apos;, &apos;אלמנטרי - רכב&apos;,&apos;Finance&apos;,&apos;פיננסים&apos;,&apos;General&apos;, &apos;ליד&apos;,&apos;Home - Elementary&apos;, &apos;אלמנטרי - בית&apos;,&apos;Mortgage Consult - Life&apos;,&apos;פוטנציאל ליעוץ משכנתא&apos;,  &apos;Private&apos;, &apos;פרט&apos;,&apos;Life&apos;, &apos;חיים&apos;,&apos;Service Letters&apos;,&apos;כתבי שירות&apos;, &apos;Tax Refunds&apos;,&apos;החזרי מס&apos;,{!$Record.RecordType.Name}) + &apos; - &apos; + {!$Record.ProFin__Potential__r.ProFin__First_Name__c} + &apos; &apos; + {!$Record.ProFin__Potential__r.ProFin__Last_Name__c}</expression>
+    </formulas>
+    <interviewLabel>Update Name Field In Finance Consult Object On Creation {!$Flow.CurrentDateTime}</interviewLabel>
+    <isTemplate>true</isTemplate>
+    <label>Update Name Field In Finance Consult Object On Creation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Finance_Consult_Non_General_Type</name>
+        <label>Update Finance Consult Non General Type</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>NameForNonGeneralRecordType</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Finance_Consult_Non_General_Type_for_contacts</name>
+        <label>Update Finance Consult Non General Type for contacts</label>
+        <locationX>578</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>NameforNonGeneralContact</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Finance_Consult_Record_General_Type</name>
+        <label>Update Finance Consult Record General Type</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>320</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Record_Type</targetReference>
+        </connector>
+        <filterFormula>NOT(CONTAINS({!$Record.Name}, {!$Record.Last_Name__c}))</filterFormula>
+        <object>Finance_Consult__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

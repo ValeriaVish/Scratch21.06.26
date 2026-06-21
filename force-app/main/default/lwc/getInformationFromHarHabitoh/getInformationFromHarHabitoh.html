@@ -1,0 +1,113 @@
+<template>
+    <template if:true={isInternalUser}>
+        <div>
+            <lightning-card>
+                <lightning-button
+                    label={sendButtonLabel}
+                    onclick={getInformationFromHarHabitoh}
+                    disabled={isButtonDisabled}
+                    class="slds-var-m-left_medium"
+                ></lightning-button>
+                <template if:true={isContactRecord}>
+                    <lightning-button
+                        label={childButtonLabel}
+                        onclick={handleOpenChildModal}
+                        disabled={isChildButtonDisabled}
+                        class="slds-var-m-left_small"
+                        variant="brand-outline"
+                    ></lightning-button>
+                </template>
+            </lightning-card>
+
+            <template if:true={showChildModal}>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+                <section
+                    role="dialog"
+                    tabindex="-1"
+                    aria-modal="true"
+                    class="slds-modal slds-fade-in-open"
+                    dir="rtl"
+                >
+                    <div class="slds-modal__container">
+                        <header class="slds-modal__header">
+                            <button
+                                class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                onclick={handleCloseChildModal}
+                                title="סגור"
+                            >
+                                <lightning-icon
+                                    icon-name="utility:close"
+                                    alternative-text="סגור"
+                                    size="small"
+                                ></lightning-icon>
+                            </button>
+                            <h2 class="slds-modal__title slds-hyphenate">הר ביטוח לילד</h2>
+                        </header>
+
+                        <div class="slds-modal__content slds-var-p-around_medium">
+                            <template for:each={childRows} for:item="child">
+                                <div key={child.id} class="slds-grid slds-gutters slds-var-m-bottom_small slds-grid_vertical-align-end">
+                                    <div class="slds-col">
+                                        <lightning-input
+                                            label="שם מלא"
+                                            value={child.fullName}
+                                            data-rowid={child.id}
+                                            onchange={handleChildNameChange}
+                                        ></lightning-input>
+                                    </div>
+                                    <div class="slds-col">
+                                        <lightning-input
+                                            label="ת.ז ילד"
+                                            value={child.idNumber}
+                                            data-rowid={child.id}
+                                            onchange={handleChildIdChange}
+                                            maxlength="9"
+                                        ></lightning-input>
+                                    </div>
+                                    <div class="slds-col">
+                                        <lightning-input
+                                            type="date"
+                                            label="תאריך לידה"
+                                            value={child.birthDate}
+                                            data-rowid={child.id}
+                                            onchange={handleChildDateChange}
+                                        ></lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-grow-none slds-var-p-bottom_xx-small">
+                                        <lightning-button-icon
+                                            icon-name="utility:delete"
+                                            variant="bare"
+                                            alternative-text="הסר"
+                                            data-rowid={child.id}
+                                            onclick={handleRemoveChild}
+                                        ></lightning-button-icon>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <lightning-button
+                                label="+ הוסף ילד"
+                                variant="neutral"
+                                onclick={handleAddChild}
+                            ></lightning-button>
+                        </div>
+
+                        <footer class="slds-modal__footer">
+                            <lightning-button
+                                label="ביטול"
+                                onclick={handleCloseChildModal}
+                            ></lightning-button>
+                            <lightning-button
+                                label="שלח בקשה"
+                                variant="brand"
+                                onclick={handleSubmitChildRequest}
+                                disabled={_isSendingChild}
+                                class="slds-var-m-left_small"
+                            ></lightning-button>
+                        </footer>
+                    </div>
+                </section>
+            </template>
+        </div>
+    </template>
+</template>

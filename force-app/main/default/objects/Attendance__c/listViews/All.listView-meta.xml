@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Employee__c</columns>
+    <columns>Report_Type__c</columns>
+    <columns>Site__c</columns>
+    <columns>Check_In__c</columns>
+    <columns>Check_Out__c</columns>
+    <columns>Total_Hours__c</columns>
+    <columns>Date__c</columns>
+    <columns>Until_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>כל הדיווחים</label>
+</ListView>

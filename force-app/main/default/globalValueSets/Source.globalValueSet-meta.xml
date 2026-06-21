@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Business</fullName>
+        <default>false</default>
+        <label>Business</label>
+    </customValue>
+    <customValue>
+        <fullName>Campaign</fullName>
+        <default>false</default>
+        <label>Campaign</label>
+    </customValue>
+    <customValue>
+        <fullName>Employee</fullName>
+        <default>false</default>
+        <label>Employee</label>
+    </customValue>
+    <customValue>
+        <fullName>Existing Customer/Agent</fullName>
+        <default>false</default>
+        <label>Existing Customer/Agent</label>
+    </customValue>
+    <customValue>
+        <fullName>Incoming Call</fullName>
+        <default>false</default>
+        <label>Incoming Call</label>
+    </customValue>
+    <customValue>
+        <fullName>Returning Customer</fullName>
+        <default>false</default>
+        <label>Returning Customer</label>
+    </customValue>
+    <customValue>
+        <fullName>WhatsApp Inquiry</fullName>
+        <default>false</default>
+        <label>WhatsApp Inquiry</label>
+    </customValue>
+    <masterLabel>Source</masterLabel>
+    <sorted>true</sorted>
+</GlobalValueSet>

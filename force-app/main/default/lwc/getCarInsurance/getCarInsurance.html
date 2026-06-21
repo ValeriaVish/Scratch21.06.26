@@ -1,0 +1,37 @@
+<template>
+    <template lwc:if={isCarOffer}>
+    <lightning-card title="קבלת הצעת ביטוח רכב" icon-name="standard:product">
+        <div class="slds-var-p-around_medium">
+            <template lwc:if={isLoading}>
+                <div class="slds-is-relative slds-var-p-vertical_medium">
+                    <lightning-spinner
+                        alternative-text="טוען..."
+                        size="small"
+                    ></lightning-spinner>
+                </div>
+            </template>
+            <template lwc:else>
+                <div class="slds-text-body_small slds-var-m-bottom_small">
+                    שולח את פרטי הלקוח והרכב לחישוב הצעת ביטוח. התוצאה תישמר בשדה
+                    "Car Insurance Result".
+                </div>
+                <lightning-button
+                    variant="brand"
+                    label="קבל הצעת ביטוח"
+                    title="שלח את פרטי הלקוח והרכב לקבלת הצעת ביטוח"
+                    onclick={handleClick}
+                    disabled={isLoading}
+                ></lightning-button>
+                <template lwc:if={lastStatusMessage}>
+                    <div
+                        class="slds-var-m-top_small slds-text-body_small"
+                        data-status={lastStatusVariant}
+                    >
+                        {lastStatusMessage}
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+    </template>
+</template>

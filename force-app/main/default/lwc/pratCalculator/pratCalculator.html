@@ -1,0 +1,274 @@
+<template>
+    <div class={directionClass}>
+        <template lwc:if={isCalcLoading}>
+            <section class="slds-modal slds-fade-in-open loader-modal">
+                <div class="slds-modal__container">
+                    <header
+                        class="slds-modal__header slds-theme_shade slds-text-align_center"
+                    >
+                        <h2 class="slds-text-heading_medium">
+                            <lightning-icon
+                                icon-name="utility:refresh"
+                                size="small"
+                                class="slds-m-right_small"
+                            ></lightning-icon>
+                            טוען נתונים...
+                        </h2>
+                    </header>
+                    <div
+                        class="slds-modal__content slds-p-around_x-large slds-text-align_center"
+                    >
+                        <lightning-spinner
+                            size="large"
+                            alternative-text="Loading"
+                        ></lightning-spinner>
+                        <div style="margin-top: 1.5rem; font-size: 1.2rem">
+                            אנא המתן ...
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </template>
+        <template lwc:if={isCalculateModalOpen}>
+            <section
+                class="slds-modal slds-modal_large slds-fade-in-open action-modal"
+            >
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button
+                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close"
+                            onclick={closeModal}
+                        >
+                            <lightning-icon
+                                icon-name="utility:close"
+                                alternative-text="close"
+                                size="small"
+                            >
+                            </lightning-icon>
+                            <span class="slds-assistive-text">סגור</span>
+                        </button>
+                        <h2 class="slds-text-heading_medium">
+                            {calculatorTitle}
+                        </h2>
+                    </header>
+                    <template lwc:if={showStickyBar}>
+                        <div class="sticky-action-bar">
+                            <div class="sticky-action-bar__left">
+                                <template lwc:if={childHasChanges}>
+                                    <lightning-button
+                                        label={revertAllLabel}
+                                        variant="base"
+                                        icon-name="utility:undo"
+                                        onclick={handleRevertAllClick}
+                                    ></lightning-button>
+                                </template>
+                            </div>
+                            <div class="sticky-action-bar__center">
+                                <template lwc:if={showPolicyOperationBadge}>
+                                    <div class={policyOperationBadgeClass}>
+                                        <lightning-icon
+                                            icon-name={policyOperationIcon}
+                                            size="x-small"
+                                            class="slds-m-right_x-small"
+                                        ></lightning-icon>
+                                        <span>{policyOperationLabel}</span>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="sticky-action-bar__right">
+                                <template lwc:if={isPolicyTransfer}>
+                                    <lightning-radio-group
+                                        name="transferType"
+                                        label="סוג ניוד"
+                                        options={transferTypeOptions}
+                                        value={transferPolicyStatusId}
+                                        type="radio"
+                                        class="transfer-type-radio"
+                                        onchange={handleTransferTypeChange}
+                                    ></lightning-radio-group>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <template lwc:if={isPensionPolicy}>
+                            <c-pension-calculator-form
+                                policy-data={newPolicyFormData}
+                                carriers-options={carriersOptions}
+                                gender-options={genderOptions}
+                                marital-status-options={maritalStatusOptions}
+                                carrier-producer-map={carrierProducerMap}
+                                is-hebrew={isHebrew}
+                                action-type={effectiveActionType}
+                                oncancel={handleChildCancel}
+                                onnext={handleChildNext}
+                                onformchange={handleFormChange}
+                            ></c-pension-calculator-form>
+                        </template>
+
+                        <template lwc:if={isRiskPolicy}>
+                            <c-risk-calculator-form
+                                policy-data={newPolicyFormData}
+                                carriers-options={carriersOptions}
+                                carrier-producer-map={carrierProducerMap}
+                                gender-options={genderOptions}
+                                marital-status-options={maritalStatusOptions}
+                                is-hebrew={isHebrew}
+                                action-type={effectiveActionType}
+                                oncancel={handleChildCancel}
+                                onnext={handleChildNext}
+                                onformchange={handleFormChange}
+                            ></c-risk-calculator-form>
+                        </template>
+
+                        <template lwc:if={isProvidentFundPolicy}>
+                            <c-provident-fund-calculator-form
+                                policy-data={newPolicyFormData}
+                                carriers-options={carriersOptions}
+                                carrier-producer-map={carrierProducerMap}
+                                gender-options={genderOptions}
+                                is-hebrew={isHebrew}
+                                action-type={effectiveActionType}
+                                oncancel={handleChildCancel}
+                                onnext={handleChildNext}
+                                onformchange={handleFormChange}
+                            ></c-provident-fund-calculator-form>
+                        </template>
+
+                        <template lwc:if={isEducationFundPolicy}>
+                            <c-education-fund-calculator-form
+                                policy-data={newPolicyFormData}
+                                carriers-options={carriersOptions}
+                                carrier-producer-map={carrierProducerMap}
+                                gender-options={genderOptions}
+                                is-hebrew={isHebrew}
+                                action-type={effectiveActionType}
+                                oncancel={handleChildCancel}
+                                onnext={handleChildNext}
+                                onformchange={handleFormChange}
+                            ></c-education-fund-calculator-form>
+                        </template>
+
+                        <template lwc:if={isUnsupportedPolicyType}>
+                            <div
+                                class="slds-notify slds-notify_alert slds-alert_warning slds-m-around_medium"
+                                role="alert"
+                            >
+                                <lightning-icon
+                                    icon-name="utility:clock"
+                                    size="x-small"
+                                    class="slds-m-right_x-small"
+                                ></lightning-icon>
+                                <span
+                                    >{customLabels.labelUnsupportedPolicyType}</span
+                                >
+                            </div>
+                        </template>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button
+                            variant="neutral"
+                            label={cancelLabel}
+                            onclick={handleFooterCancel}
+                        ></lightning-button>
+                        <lightning-button
+                            variant="brand"
+                            label={nextLabel}
+                            disabled={isFooterNextDisabled}
+                            onclick={handleFooterNext}
+                        ></lightning-button>
+                    </footer>
+                </div>
+            </section>
+        </template>
+        <template lwc:if={isCompareModalOpen}>
+            <c-prat-calculator-policy-compare-view
+                compare-rows={compareRowsForView}
+                is-hebrew={isHebrew}
+                new-mix-plans={newMixPlans}
+                existed-mix-plans={existedMixPlans}
+                new-investment-path-id={newInvestmentPathId}
+                existed-investment-path-id={existedInvestmentPathId}
+                keren-no={selectedCarrier}
+                detected-policy-type={detectedPolicyType}
+                onconfirm={handleCompareConfirm}
+                oncancel={closeModal}
+            ></c-prat-calculator-policy-compare-view>
+        </template>
+        <template lwc:if={isCalculatorResult}>
+            <c-prat-calculator-policy-results-view
+                summary-rows={summaryRowsForView}
+                coverage-rows={coverageRowsForView}
+                is-hebrew={isHebrew}
+                show-existing-policy={isChangeAction}
+                is-operation-created={isOperationCreated}
+                onsave={handleCreateOperation}
+                oncancel={closeModal}
+            ></c-prat-calculator-policy-results-view>
+        </template>
+        <template lwc:if={isCalculateNewProductModalOpen}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                class="slds-modal slds-fade-in-open"
+            >
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button
+                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close"
+                            onclick={closeModal}
+                        >
+                            <lightning-icon
+                                icon-name="utility:close"
+                                alternative-text="close"
+                                size="small"
+                            ></lightning-icon>
+                            <span class="slds-assistive-text">סגירה</span>
+                        </button>
+                        <h2 class="slds-text-heading_medium">
+                            {customLabels.labelSelectPolicyType}
+                        </h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-combobox
+                            label={customLabels.productType}
+                            options={newPolicyTypeOptions}
+                            value={selectedProductType}
+                            onchange={handleProductTypeChangeNewEvent}
+                            class="slds-m-bottom_medium"
+                        >
+                        </lightning-combobox>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button
+                            variant="neutral"
+                            label="ביטול"
+                            onclick={closeModal}
+                        ></lightning-button>
+                        <lightning-button
+                            variant="brand"
+                            label="אישור"
+                            disabled={isNewPolicyTypeNotSelected}
+                            onclick={confirmNewPolicyType}
+                        ></lightning-button>
+                    </footer>
+                </div>
+            </section>
+        </template>
+        <template lwc:if={isCalculatorResultNew}>
+            <c-prat-calculator-policy-results-view
+                summary-rows={summaryRowsForView}
+                coverage-rows={coverageRowsForView}
+                is-hebrew={isHebrew}
+                is-operation-created={isOperationCreated}
+                onsave={handleCreateOperation}
+                oncancel={closeModal}
+            ></c-prat-calculator-policy-results-view>
+        </template>
+        <template lwc:if={anyModalIsOpen}>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

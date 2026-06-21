@@ -1,0 +1,47 @@
+<template>
+    <lightning-card title={title} icon-name="standard:file">
+        <div slot="actions">
+            <lightning-button
+                label={refreshButtonLabel}
+                title="Refresh file list"
+                icon-name="utility:refresh"
+                onclick={handleRefresh}
+                variant="neutral"
+            >
+            </lightning-button>
+        </div>
+
+        <div class="slds-p-horizontal_small">
+            <div
+                if:true={isLoading}
+                class="slds-is-relative slds-m-bottom_medium"
+            >
+                <lightning-spinner
+                    alternative-text="Loading..."
+                    size="small"
+                ></lightning-spinner>
+            </div>
+
+            <template if:true={hasFiles}>
+                <div style="height: 300px">
+                    <lightning-datatable
+                        key-field="contentDocumentId"
+                        data={files}
+                        columns={columns}
+                        onrowaction={handleRowAction}
+                        hide-checkbox-column="true"
+                    >
+                    </lightning-datatable>
+                </div>
+            </template>
+
+            <template if:false={hasFiles}>
+                <div
+                    class="slds-text-align_center slds-m-vertical_medium slds-text-color_weak"
+                >
+                    <p>{noDocumentsMessage}</p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

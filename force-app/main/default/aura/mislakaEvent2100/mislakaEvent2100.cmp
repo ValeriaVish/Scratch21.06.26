@@ -1,0 +1,5 @@
+<aura:component implements="force:lightningQuickAction">
+    <c:mislakaEvent2100Action
+        onclose="{!c.handleClose}"
+    ></c:mislakaEvent2100Action>
+</aura:component>

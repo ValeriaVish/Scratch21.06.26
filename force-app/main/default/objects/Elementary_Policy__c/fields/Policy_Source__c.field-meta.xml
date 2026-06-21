@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Policy_Source__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Policy Source</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>From User</fullName>
+                <default>true</default>
+                <label>From User</label>
+            </value>
+            <value>
+                <fullName>From Application</fullName>
+                <default>false</default>
+                <label>From Application</label>
+            </value>
+            <value>
+                <fullName>From Lead</fullName>
+                <default>false</default>
+                <label>From Lead</label>
+            </value>
+            <value>
+                <fullName>From Carrier File</fullName>
+                <default>false</default>
+                <label>From Carrier File</label>
+            </value>
+            <value>
+                <fullName>Coverage</fullName>
+                <default>false</default>
+                <label>Coverage</label>
+            </value>
+            <value>
+                <fullName>Policy</fullName>
+                <default>false</default>
+                <label>Policy</label>
+            </value>
+            <value>
+                <fullName>Bank</fullName>
+                <default>false</default>
+                <label>Bank</label>
+            </value>
+            <value>
+                <fullName>Har Habitoh</fullName>
+                <default>false</default>
+                <label>Har Habitoh</label>
+            </value>
+            <value>
+                <fullName>Mislaka</fullName>
+                <default>false</default>
+                <label>Mislaka</label>
+            </value>
+            <value>
+                <fullName>Insurance Company</fullName>
+                <default>false</default>
+                <label>Insurance Company</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>mailing_street_required_creating_client</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+Create_Client__c ,
+ISBLANK(Mailing_Street__c)
+)</errorConditionFormula>
+    <errorDisplayField>Mailing_Street__c</errorDisplayField>
+    <errorMessage>This field must be filled - Mailing Street</errorMessage>
+</ValidationRule>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>אימיילים</masterLabel>
+    <description
+    >רכיב לוח מחוונים המציג אימיילים נכנסים ויוצאים, עם פילטר כיווניות</description>
+    <targets>
+        <target>lightning__HomePage</target>
+        <target>lightning__AppPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__HomePage,lightning__AppPage">
+            <property
+                name="fromAddressFilter"
+                type="String"
+                label="סינון לפי כתובת שולח"
+                description="רשימת כתובות אימייל מופרדות בפסיקים לסינון (לדוגמה: support1@company.com,support2@company.com). השאר ריק להצגת הכל."
+            />
+            <property
+                name="componentTitle"
+                type="String"
+                label="כותרת הרכיב"
+                description="כותרת מותאמת אישית לרכיב תיבת דואר זה (לדוגמה: 'תיבת דואר תמיכה1'). השאר ריק לברירת מחדל."
+            />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

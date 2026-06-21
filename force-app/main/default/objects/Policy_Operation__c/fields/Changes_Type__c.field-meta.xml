@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Changes_Type__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Changes Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Payment Deferral</fullName>
+                <default>false</default>
+                <label>Payment Deferral</label>
+            </value>
+            <value>
+                <fullName>Management Fee Benefit (Pension)</fullName>
+                <default>false</default>
+                <label>Management Fee Benefit (Pension)</label>
+            </value>
+            <value>
+                <fullName>Discount on Existing Policy (Risk Insurance)</fullName>
+                <default>false</default>
+                <label>Discount on Existing Policy (Risk Insurance)</label>
+            </value>
+            <value>
+                <fullName>Loan Request</fullName>
+                <default>false</default>
+                <label>Loan Request</label>
+            </value>
+            <value>
+                <fullName>Update Deposits / Salary</fullName>
+                <default>false</default>
+                <label>Update Deposits / Salary</label>
+            </value>
+            <value>
+                <fullName>Fund Redemption</fullName>
+                <default>false</default>
+                <label>Fund Redemption</label>
+            </value>
+            <value>
+                <fullName>Temporary Risk Coverage / Unpaid Leave</fullName>
+                <default>false</default>
+                <label>Temporary Risk Coverage / Unpaid Leave</label>
+            </value>
+            <value>
+                <fullName>Leaving a Job</fullName>
+                <default>false</default>
+                <label>Leaving a Job</label>
+            </value>
+            <value>
+                <fullName>Starting Work with a New Employer</fullName>
+                <default>false</default>
+                <label>Starting Work with a New Employer</label>
+            </value>
+            <value>
+                <fullName>Reduction of Insurance Amount</fullName>
+                <default>false</default>
+                <label>Reduction of Insurance Amount</label>
+            </value>
+            <value>
+                <fullName>Change of Beneficiaries</fullName>
+                <default>false</default>
+                <label>Change of Beneficiaries</label>
+            </value>
+            <value>
+                <fullName>Update of Contribution Percentages</fullName>
+                <default>false</default>
+                <label>Update of Contribution Percentages</label>
+            </value>
+            <value>
+                <fullName>Investment Track Update</fullName>
+                <default>false</default>
+                <label>Investment Track Update</label>
+            </value>
+            <value>
+                <fullName>Updating Coverages in an Existing Policy</fullName>
+                <default>false</default>
+                <label>Updating Coverages in an Existing Policy</label>
+            </value>
+            <value>
+                <fullName>Employer Details Update</fullName>
+                <default>false</default>
+                <label>Employer Details Update</label>
+            </value>
+            <value>
+                <fullName>Fund Transfer</fullName>
+                <default>false</default>
+                <label>Fund Transfer</label>
+            </value>
+            <value>
+                <fullName>Retroactive Underwriting</fullName>
+                <default>false</default>
+                <label>Retroactive Underwriting</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,81 @@
+<template>
+    <div class="logs-container" dir="rtl">
+        <div class="card">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-right">
+                    <span class="header-title">לוג בקשות</span>
+                    <span class="header-count">{logCount}</span>
+                </div>
+                <button class="btn-icon" onclick={handleRefresh} title="רענן">
+                    <lightning-icon
+                        icon-name="utility:refresh"
+                        size="xx-small"
+                    ></lightning-icon>
+                </button>
+            </div>
+
+            <!-- Table -->
+            <template lwc:if={hasLogs}>
+                <div class="table-wrap">
+                    <table class="log-table">
+                        <thead>
+                            <tr>
+                                <th>סוג מסמך</th>
+                                <th>סטטוס</th>
+                                <th>ערוץ</th>
+                                <th>קישור</th>
+                                <th>תאריך יצירה</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={logs} for:item="log">
+                                <tr
+                                    key={log.Id}
+                                    class="log-row"
+                                    data-id={log.Id}
+                                    onclick={handleRowClick}
+                                >
+                                    <td class="td-type">{log.type}</td>
+                                    <td>
+                                        <span class={log.statusClass}
+                                            >{log.statusLabel}</span
+                                        >
+                                    </td>
+                                    <td class="td-channels">{log.channels}</td>
+                                    <td>
+                                        <template lwc:if={log.hasLink}>
+                                            <button
+                                                class="btn-icon btn-copy"
+                                                data-link={log.documentLink}
+                                                onclick={handleCopyLink}
+                                                title="העתק קישור"
+                                            >
+                                                <lightning-icon
+                                                    icon-name="utility:copy"
+                                                    size="xx-small"
+                                                ></lightning-icon>
+                                            </button>
+                                        </template>
+                                    </td>
+                                    <td class="td-date">{log.createdDate}</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+
+            <!-- Empty state -->
+            <template lwc:if={noLogs}>
+                <div class="empty-state">
+                    <lightning-icon
+                        icon-name="utility:info"
+                        size="small"
+                    ></lightning-icon>
+                    <span>אין לוגים להצגה</span>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

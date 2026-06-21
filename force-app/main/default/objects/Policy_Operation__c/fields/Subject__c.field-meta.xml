@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Subject__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Subject</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Send details of the policy</fullName>
+                <default>false</default>
+                <label>Send details of the policy</label>
+            </value>
+            <value>
+                <fullName>Details change</fullName>
+                <default>false</default>
+                <label>Details change</label>
+            </value>
+            <value>
+                <fullName>A Meeting Request</fullName>
+                <default>false</default>
+                <label>A Meeting Request</label>
+            </value>
+            <value>
+                <fullName>Survey</fullName>
+                <default>false</default>
+                <label>Survey</label>
+            </value>
+            <value>
+                <fullName>Policy Cancellation</fullName>
+                <default>false</default>
+                <label>Policy Cancellation</label>
+            </value>
+            <value>
+                <fullName>Arrears</fullName>
+                <default>false</default>
+                <label>Arrears</label>
+            </value>
+            <value>
+                <fullName>Internal Fund Transfer</fullName>
+                <default>false</default>
+                <label>Internal Fund Transfer</label>
+            </value>
+            <value>
+                <fullName>External Fund Transfer</fullName>
+                <default>false</default>
+                <label>External Fund Transfer</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

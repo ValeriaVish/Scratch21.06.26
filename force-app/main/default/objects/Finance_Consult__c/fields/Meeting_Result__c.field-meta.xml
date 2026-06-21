@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Meeting_Result__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Meeting Result</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Meeting_did_not take_place_postponed</fullName>
+                <default>false</default>
+                <label>Meeting did not take place - postponed</label>
+            </value>
+            <value>
+                <fullName>meeting_did_not_take_place_the_client_is_not_interested</fullName>
+                <default>false</default>
+                <label>meeting did not take place, the client is not interested</label>
+            </value>
+            <value>
+                <fullName>meeting_did_not_take_place_other</fullName>
+                <default>false</default>
+                <label>meeting did not take place - another</label>
+            </value>
+            <value>
+                <fullName>meeting_was_held_and_ended_in_a_sale</fullName>
+                <default>false</default>
+                <label>meeting was held and ended in a sale</label>
+            </value>
+            <value>
+                <fullName>meeting_was_held_and_no_sale_was_made</fullName>
+                <default>false</default>
+                <label>meeting was held and no sale was made</label>
+            </value>
+            <value>
+                <fullName>meeting_was_held_a_follow-up_meeting_was_scheduled</fullName>
+                <default>false</default>
+                <label>meeting was held - a follow-up meeting was scheduled</label>
+            </value>
+            <value>
+                <fullName>meeting_was_held_thinking_about_the_proposal</fullName>
+                <default>false</default>
+                <label>meeting was held - thinking about the proposal</label>
+            </value>
+            <value>
+                <fullName>Meeting_did_not_take_place_returned_to_the_meeting_coordinator</fullName>
+                <default>false</default>
+                <label>Meeting did not take place - returned to the meeting coordinator</label>
+            </value>
+            <value>
+                <fullName>Meeting did not take_place_no_response_after_several_attempts</fullName>
+                <default>false</default>
+                <label>Meeting did not take place - no response after several attempts</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

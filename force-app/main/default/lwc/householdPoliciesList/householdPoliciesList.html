@@ -1,0 +1,54 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <template lwc:if={isLoading}>
+        <lightning-spinner alternative-text="טוען..." size="medium"></lightning-spinner>
+    </template>
+
+    <template lwc:elseif={error}>
+        <div class="slds-notify slds-notify_alert slds-theme_error">שגיאה בטעינת הנתונים</div>
+    </template>
+
+    <template lwc:elseif={hasMembers}>
+        <template for:each={members} for:item="member">
+            <lightning-card key={member.contactId} icon-name="standard:contact">
+                <span slot="title">
+                    <a onclick={handleContactClick} data-id={member.contactId}
+                       class="slds-text-link">{member.contactName}</a>
+                </span>
+                <div class="slds-var-m-around_medium">
+
+                    <template lwc:if={member.hasLife}>
+                        <p class="slds-text-title_bold slds-var-m-bottom_x-small">פוליסות חיים</p>
+                        <lightning-datatable
+                            key-field="Id"
+                            data={member.lifePolicies}
+                            columns={lifeColumns}
+                            hide-checkbox-column="true">
+                        </lightning-datatable>
+                    </template>
+
+                    <template lwc:if={member.hasElem}>
+                        <p class="slds-text-title_bold slds-var-m-top_small slds-var-m-bottom_x-small">פוליסות אלמנטרי</p>
+                        <lightning-datatable
+                            key-field="Id"
+                            data={member.elemPolicies}
+                            columns={elemColumns}
+                            hide-checkbox-column="true">
+                        </lightning-datatable>
+                    </template>
+
+                    <template lwc:if={member.noPolicies}>
+                        <p class="slds-text-color_weak">אין פוליסות לבן משפחה זה</p>
+                    </template>
+
+                </div>
+            </lightning-card>
+        </template>
+    </template>
+
+    <template lwc:else>
+        <div class="slds-text-align_center slds-var-p-around_medium slds-text-color_weak">
+            אין בני משפחה מקושרים למשק בית זה
+        </div>
+    </template>
+</template>

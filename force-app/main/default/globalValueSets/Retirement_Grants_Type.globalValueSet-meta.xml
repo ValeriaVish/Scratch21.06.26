@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Severance Completion</fullName>
+        <default>false</default>
+        <label>Severance Completion</label>
+    </customValue>
+    <customValue>
+        <fullName>Sick Leave Redemption</fullName>
+        <default>false</default>
+        <label>Sick Leave Redemption</label>
+    </customValue>
+    <customValue>
+        <fullName>Budgetary Excess Years Grant</fullName>
+        <default>false</default>
+        <label>Budgetary Excess Years Grant</label>
+    </customValue>
+    <customValue>
+        <fullName>Old Pension Excess Years Grant</fullName>
+        <default>false</default>
+        <label>Old Pension Excess Years Grant</label>
+    </customValue>
+    <customValue>
+        <fullName>Adjustment / Encouragement / Organization Grant</fullName>
+        <default>false</default>
+        <label>Adjustment / Encouragement / Organization Grant</label>
+    </customValue>
+    <customValue>
+        <fullName>Budgetary Section 22 Grant</fullName>
+        <default>false</default>
+        <label>Budgetary Section 22 Grant</label>
+    </customValue>
+    <customValue>
+        <fullName>Other</fullName>
+        <default>false</default>
+        <label>Other</label>
+    </customValue>
+    <masterLabel>Retirement Grants Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

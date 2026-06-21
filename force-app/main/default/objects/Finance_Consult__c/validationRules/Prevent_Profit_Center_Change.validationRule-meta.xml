@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Profit_Center_Change</fullName>
+    <active>true</active>
+    <description>Prevents users from changing the Profit Center field when it already has a value, unless they have the Allow Change Profit Center permission</description>
+    <errorConditionFormula>AND(
+  ISCHANGED(Profit_Center__c),
+  NOT(ISBLANK(PRIORVALUE(Profit_Center__c))),
+  NOT($User.Can_Change_Profit_Center__c)
+)</errorConditionFormula>
+    <errorDisplayField>Profit_Center__c</errorDisplayField>
+    <errorMessage>You cannot change the Profit Center when it already has a value. Please contact your administrator if you need to make this change.</errorMessage>
+</ValidationRule>

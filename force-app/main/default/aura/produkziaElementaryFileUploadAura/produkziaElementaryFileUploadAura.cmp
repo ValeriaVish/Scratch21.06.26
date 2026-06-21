@@ -1,0 +1,4 @@
+<aura:component implements="force:lightningQuickAction">
+    <aura:handler name="render" value="{!this}" action="{!c.onRender}" />
+    <c:produkziaElementaryFileUpload />
+</aura:component>

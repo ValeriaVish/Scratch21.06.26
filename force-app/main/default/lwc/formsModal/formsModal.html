@@ -1,0 +1,17 @@
+<template>
+    <template if:true={isOpen}>
+        <section class="immersive-iframe-modal" role="dialog" tabindex="-1">
+            <template if:true={loading}>
+                <lightning-spinner
+                    alternative-text="Loading..."
+                    size="medium"
+                ></lightning-spinner>
+            </template>
+            <iframe src={formUrl} onload={handleIframeLoad}></iframe>
+            <button class="floating-close" title="Close" onclick={close}>
+                ✕
+            </button>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

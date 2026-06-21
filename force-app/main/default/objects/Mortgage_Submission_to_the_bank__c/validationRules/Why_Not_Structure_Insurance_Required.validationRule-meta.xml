@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Why_Not_Structure_Insurance_Required</fullName>
+    <active>true</active>
+    <description>It is required to fill in a future occupancy date if the field Why is not required building insurance equivalent to insurance for a future occupancy date</description>
+    <errorConditionFormula>ISPICKVAL( Why_Not_Structure_Insurance_Required__c , &quot;Needs Insurance For Future Date&quot; ) &amp;&amp; ISBLANK( Future_Date_For_Structure_Insurance__c )</errorConditionFormula>
+    <errorDisplayField>Future_Date_For_Structure_Insurance__c</errorDisplayField>
+    <errorMessage>It is required to fill in a future occupancy date if the field Why is not required building insurance equivalent to insurance for a future occupancy date</errorMessage>
+</ValidationRule>

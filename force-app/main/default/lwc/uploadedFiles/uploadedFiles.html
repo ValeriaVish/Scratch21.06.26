@@ -1,0 +1,49 @@
+<template>
+    <div class="slds-is-relative">
+        <lightning-card title={labels.UploadedFiles}>
+            <div slot="actions">
+                <lightning-button-group if:true={hasFileCategories}>
+                    <lightning-button
+                        label={labels.ExpandAll}
+                        onclick={expandAllClickHandler}
+                    ></lightning-button>
+                    <lightning-button
+                        label={labels.CollapseAll}
+                        onclick={collapseAllClickHandler}
+                    ></lightning-button>
+                </lightning-button-group>
+            </div>
+
+            <div class="slds-p-horizontal_small">
+                <template for:each={fileCategories} for:item="category">
+                    <div key={category.key} class="">
+                        <c-uf-expandable-section
+                            name={category.value}
+                            ontoggle={sectionToggleHandler}
+                            is-open={category.isOpen}
+                        >
+                            <div slot="title">
+                                {category.label}&nbsp;<span
+                                    class={category.filesCountClassName}
+                                    >{category.filesCount}</span
+                                >
+                            </div>
+                            <div slot="content" class="slds-m-bottom_large">
+                                <c-uploaded-files-table
+                                    category={category.value}
+                                    files={category.files}
+                                    onaction={tableActionHandler}
+                                ></c-uploaded-files-table>
+                            </div>
+                        </c-uf-expandable-section>
+                    </div>
+                </template>
+            </div>
+        </lightning-card>
+        <lightning-spinner
+            if:true={isLoading}
+            variant="brand"
+            alternative-text="loading"
+        ></lightning-spinner>
+    </div>
+</template>

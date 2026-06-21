@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Coverage_Type_Code__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Coverage Type Code</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Surgery</fullName>
+                <default>false</default>
+                <label>Surgery</label>
+            </value>
+            <value>
+                <fullName>Implantation</fullName>
+                <default>false</default>
+                <label>Implantation</label>
+            </value>
+            <value>
+                <fullName>Medicine</fullName>
+                <default>false</default>
+                <label>Medicine</label>
+            </value>
+            <value>
+                <fullName>Ambulatory</fullName>
+                <default>false</default>
+                <label>Ambulatory</label>
+            </value>
+            <value>
+                <fullName>Extra services</fullName>
+                <default>false</default>
+                <label>Extra services</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

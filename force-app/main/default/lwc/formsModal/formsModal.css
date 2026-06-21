@@ -1,0 +1,56 @@
+.immersive-iframe-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+}
+.immersive-iframe-modal iframe {
+    width: 100vw;
+    height: 100vh;
+    border: none;
+    display: block;
+    background: #fff;
+}
+.immersive-iframe-modal lightning-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+.floating-close {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #d8dde6;
+    color: #262626;
+    border-radius: 50%;
+    font-size: 2rem;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.12);
+    transition: background 0.2s;
+}
+.floating-close:hover {
+    background: #f3f3f3;
+}
+.slds-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.56);
+    z-index: 99999;
+}

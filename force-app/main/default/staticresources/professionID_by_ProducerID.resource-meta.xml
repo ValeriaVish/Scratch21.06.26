@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Private</cacheControl>
+    <contentType>application/json</contentType>
+    <description>json holds a list of producer ID&apos;s that points to professions ID and their description.
+this is used for some of the policies calculator to send into the 2Team API</description>
+</StaticResource>

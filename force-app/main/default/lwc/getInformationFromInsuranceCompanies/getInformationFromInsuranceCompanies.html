@@ -1,0 +1,297 @@
+<template>
+    <div>
+        <template lwc:if={dataLoaded}>
+            <template lwc:if={hasNoVat}>
+                <div
+                    class="slds-var-p-around_medium slds-theme_info slds-text-align_center"
+                >
+                    <div class="slds-align_absolute-center">
+                        <lightning-icon
+                            icon-name="utility:error"
+                            alternative-text="שגיאה"
+                            size="x-small"
+                            variant="error"
+                            class="slds-var-m-right_x-small"
+                        ></lightning-icon>
+                        <span>{labelNoVat}</span>
+                    </div>
+                </div>
+            </template>
+            <template lwc:elseif={hasNoAgencyAccount}>
+                <div
+                    class="slds-var-p-around_medium slds-theme_info slds-text-align_center"
+                >
+                    <div class="slds-align_absolute-center">
+                        <lightning-icon
+                            icon-name="utility:warning"
+                            alternative-text="אזהרה"
+                            size="x-small"
+                            variant="warning"
+                            class="slds-var-m-right_x-small"
+                        ></lightning-icon>
+                        <span>{labelNoAgencyAccount}</span>
+                    </div>
+                </div>
+            </template>
+            <template lwc:else>
+                <!-- Debug Panel (Ignored by user request, but kept in code) -->
+                <template lwc:if={debugMode}>
+                    <div class="slds-var-p-around_medium">
+                        <div class="slds-box slds-theme_shade debug-panel">
+                            <p
+                                class="slds-text-title_caps slds-var-m-bottom_x-small"
+                            >
+                                🔧 Dev Debug Panel
+                            </p>
+                            <lightning-button-group>
+                                <lightning-button
+                                    label={debugLicenseLabel}
+                                    onclick={toggleDebugLicense}
+                                    variant={debugLicenseVariant}
+                                    icon-name="utility:toggle_on"
+                                ></lightning-button>
+                                <lightning-button
+                                    label={debugPoaLabel}
+                                    onclick={toggleDebugPoa}
+                                    variant={debugPoaVariant}
+                                    icon-name="utility:toggle_on"
+                                ></lightning-button>
+                                <lightning-button
+                                    label={debugHarHabitohLabel}
+                                    onclick={toggleDebugHarHabitoh}
+                                    variant={debugHarHabitohVariant}
+                                    icon-name="utility:toggle_on"
+                                ></lightning-button>
+                            </lightning-button-group>
+                        </div>
+                    </div>
+                </template>
+
+                <div class="indicators-wrapper">
+                    <!-- Indicators row -->
+                    <div class="indicators-row">
+                        <!-- Agent License -->
+                        <div class={licenseStepClass}>
+                            <lightning-layout vertical-align="center">
+                                <lightning-layout-item>
+                                    <lightning-icon
+                                        icon-name={licenseIconName}
+                                        alternative-text={licenseStatusText}
+                                        variant={licenseIconVariant}
+                                        size="small"
+                                        class="slds-var-m-right_small"
+                                    ></lightning-icon>
+                                </lightning-layout-item>
+                                <lightning-layout-item flexibility="auto">
+                                    <div class="status-text">
+                                        {licenseStatusLabel}
+                                    </div>
+                                    <template lwc:if={hasLicenseFile}>
+                                        <div class="status-subtext">
+                                            {labelLicenseOnRecord}
+                                        </div>
+                                    </template>
+                                    <template lwc:else>
+                                        <div
+                                            class="status-subtext slds-text-color_error"
+                                        >
+                                            {labelLicenseRequired}
+                                        </div>
+                                    </template>
+                                </lightning-layout-item>
+                                <lightning-layout-item>
+                                    <template lwc:if={hasNoLicenseFile}>
+                                        <lightning-button-icon
+                                            icon-name="utility:upload"
+                                            variant="brand"
+                                            size="medium"
+                                            alternative-text={labelUploadLicense}
+                                            title={labelUploadLicense}
+                                            onclick={openUploadModal}
+                                        ></lightning-button-icon>
+                                    </template>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+
+                        <!-- Appendix B (POA) -->
+                        <div class={poaStepClass}>
+                            <lightning-layout vertical-align="center">
+                                <lightning-layout-item>
+                                    <lightning-icon
+                                        icon-name={poaIconName}
+                                        alternative-text={poaStatusText}
+                                        variant={poaIconVariant}
+                                        size="small"
+                                        class="slds-var-m-right_small"
+                                    ></lightning-icon>
+                                </lightning-layout-item>
+                                <lightning-layout-item flexibility="auto">
+                                    <div class="status-text">
+                                        {label.POA_SIGNED_STATUS}
+                                    </div>
+                                    <template lwc:if={isPoaSigned}>
+                                        <div class="status-subtext">
+                                            {labelPoaSigned}
+                                        </div>
+                                    </template>
+                                    <template lwc:else>
+                                        <div
+                                            class="status-subtext slds-text-color_error"
+                                        >
+                                            {poaWaitingMessage}
+                                        </div>
+                                    </template>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+
+                        <!-- Har Habitoh Policies -->
+                        <div class={harHabitohStepClass}>
+                            <lightning-layout vertical-align="center">
+                                <lightning-layout-item>
+                                    <lightning-icon
+                                        icon-name={harHabitohIconName}
+                                        alternative-text={harHabitohStatusText}
+                                        variant={harHabitohIconVariant}
+                                        size="small"
+                                        class="slds-var-m-right_small"
+                                    ></lightning-icon>
+                                </lightning-layout-item>
+                                <lightning-layout-item flexibility="auto">
+                                    <div class="status-text">
+                                        {harHabitohStatusLabel}
+                                    </div>
+                                    <template lwc:if={hasHarHabitohPolicy}>
+                                        <div class="status-subtext">
+                                            {labelHarHabitohReceived}
+                                        </div>
+                                    </template>
+                                    <template lwc:else>
+                                        <div
+                                            class="status-subtext slds-text-color_error"
+                                        >
+                                            {labelHarHabitohMissing}
+                                        </div>
+                                    </template>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </div>
+                    </div>
+
+                    <!-- Full-width Action Button -->
+                    <button
+                        class={actionButtonClass}
+                        onclick={sendEmailToInsuranceCompanies}
+                        disabled={isButtonDisabled}
+                    >
+                        {actionButtonLabel}
+                    </button>
+                </div>
+
+                <!-- Upload License Modal -->
+                <template lwc:if={showUploadModal}>
+                    <section
+                        role="dialog"
+                        tabindex="-1"
+                        class="slds-modal slds-fade-in-open"
+                    >
+                        <div class="slds-modal__container">
+                            <header class="slds-modal__header">
+                                <button
+                                    class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                    title="Close"
+                                    onclick={closeUploadModal}
+                                >
+                                    <lightning-icon
+                                        icon-name="utility:close"
+                                        alternative-text="close"
+                                        size="small"
+                                    ></lightning-icon>
+                                    <span class="slds-assistive-text"
+                                        >Close</span
+                                    >
+                                </button>
+                                <h2 class="slds-modal__title slds-hyphenate">
+                                    העלאת רישיון סוכן
+                                </h2>
+                            </header>
+                            <div
+                                class="slds-modal__content slds-var-p-around_medium"
+                            >
+                                <template lwc:if={uploadErrorMessage}>
+                                    <div
+                                        class="upload-error-block slds-var-m-bottom_medium"
+                                        role="alert"
+                                    >
+                                        <div
+                                            class="slds-grid slds-grid_align-spread slds-var-m-bottom_x-small"
+                                        >
+                                            <div
+                                                class="slds-grid slds-grid_vertical-align-center"
+                                            >
+                                                <lightning-icon
+                                                    icon-name="utility:error"
+                                                    variant="error"
+                                                    size="small"
+                                                    alternative-text="error"
+                                                    class="slds-var-m-right_x-small"
+                                                ></lightning-icon>
+                                                <span
+                                                    class="slds-text-heading_small upload-error-title"
+                                                >
+                                                    {labelErrorBlockTitle}
+                                                </span>
+                                            </div>
+                                            <button
+                                                class="slds-button slds-button_icon"
+                                                onclick={dismissUploadError}
+                                                title="Dismiss"
+                                            >
+                                                <lightning-icon
+                                                    icon-name="utility:close"
+                                                    size="x-small"
+                                                    alternative-text="dismiss"
+                                                ></lightning-icon>
+                                            </button>
+                                        </div>
+                                        <p>
+                                            <strong
+                                                >{labelErrorAgencyLabel}:</strong
+                                            >
+                                            {agencyName}
+                                        </p>
+                                        <p class="slds-var-m-top_xx-small">
+                                            {uploadErrorMessage}
+                                        </p>
+                                        <p class="slds-var-m-top_x-small">
+                                            {labelErrorAdminHint}
+                                        </p>
+                                    </div>
+                                </template>
+                                <lightning-file-upload
+                                    record-id={accountId}
+                                    label={labelUploadLicense}
+                                    name="licenseFile"
+                                    multiple="false"
+                                    onuploadfinished={handleLicenseUploaded}
+                                ></lightning-file-upload>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="slds-backdrop slds-backdrop_open"></div>
+                </template>
+            </template>
+        </template>
+
+        <!-- Loading state -->
+        <template lwc:else>
+            <div class="slds-var-p-around_medium slds-align_absolute-center">
+                <lightning-spinner
+                    alternative-text="טוען..."
+                    size="small"
+                ></lightning-spinner>
+            </div>
+        </template>
+    </div>
+</template>

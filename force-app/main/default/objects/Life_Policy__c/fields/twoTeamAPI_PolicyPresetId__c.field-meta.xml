@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>twoTeamAPI_PolicyPresetId__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Maps Life Policy Record Type to TwoTeam API Policy Preset ID for integration purposes</description>
+    <externalId>false</externalId>
+    <formula>CASE( RecordType.DeveloperName,
+  /* NewPensionFund = 5 */ &quot;Pension_Fund&quot;, 5,
+  /* PureRisk = 17 */ &quot;Risk&quot;, 17,
+  /* HishtalmutFund = 9 */ &quot;Education_Fund&quot;, 9,
+  /* GemelFund = 10 */ &quot;Provident_Funds&quot;, 10,
+  /* GemelFund = 10 */ &quot;Investment_Provident_Fund&quot;, 10,
+
+  /* Unmapped RecordTypes - Add mappings as needed: */
+  /* NotSet = 0 */
+  /* PheonixSystem = 1 */
+  /* SafeMigdal = 2 */
+  /* Pre2004InsurancePolicy = 3 */
+  /* Post2004InsurancePolicy = 4 */
+  /* OldPensionFund = 6 */
+  /* DashHishtalmutFund = 7 */
+  /* PheonixHishtalmutFund = 8 */
+  /* SafeGemel = 11 */
+  /* SavingsAccount = 12 */
+  /* Other = 13 */
+  /* HealthPolicy = 14 */
+  /* PrivateSavingsPolicy = 15 */
+  /* Disability = 16 */
+  /* GemelForFreelancers = 18 */
+  /* Prat = 19 */
+  /* ExistingPost2004InsurancePolicy = 20 */
+  /* PheonixSystemPension = 21 */
+  /* PensionForFreelancers = 22 */
+  /* PratInsuranceAndSavings = 23 */
+  /* PratSavings = 24 */
+  /* LiquidAssets = 25 */
+  /* PensionComplementaryFund = 26 */
+  /* PsagotHishtalnut = 27 */
+  /* PsagotGemel = 28 */
+  /* Meorav = 29 */
+  /* GimlaA = 30 */
+  /* GimlaB = 31 */
+  /* GimlaC = 32 */
+  /* MikreHaim = 33 */
+  /* SeverDiseases = 34 */
+  /* PensionAllowanceFund = 35 */
+  /* PensionComplementaryFreelancerFund = 36 */
+  /* NursingPresetType = 37 */
+  /* GemelForFreelancersPre2004 = 39 */
+  /* PheonixSystemPensionFreelancers = 40 */
+  /* PheonixSystemGemelForFreelancers = 41 */
+  /* PersonalAccident = 42 */
+  /* FamilyIncomeProtection = 43 */
+  /* ExistingPhoenixHealthPolicy = 44 */
+  /* Mortgage = 45 */
+  /* PersonalAidContinuity = 46 */
+  /* SavingForChildren = 47 */
+  /* RetirementIimeTrack = 48 */
+  /* AccumulationUnion = 49 */
+  /* RetirementPlanningForm = 623 */
+  
+  0  /* Default to NotSet */
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>This formula field converts the Life Policy Record Type into a numeric Policy Preset ID required by the TwoTeam API integration. Currently mapped just some of the values. Unmapped record types default to NotSet (0)</inlineHelpText>
+    <label>twoTeamAPI_PolicyPresetId</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

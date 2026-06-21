@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Policy_Salary__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Policy Salary</label>
+    <summarizedField>Employment_Detail__c.Salary_for_Policy__c</summarizedField>
+    <summaryForeignKey>Employment_Detail__c.Life_Policy__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

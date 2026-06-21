@@ -1,0 +1,39 @@
+:host {
+    display: block;
+}
+
+.revert-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-block-start: 2px;
+    /* Push row to the physical right by default (LTR) */
+    justify-content: flex-end;
+}
+
+/* In RTL, override to push to the physical left (which is inline-end in RTL) */
+.revert-row.rtl {
+    justify-content: flex-start;
+}
+
+.original-value {
+    font-size: 11px;
+    color: #6b7280;
+    line-height: 1.4;
+}
+
+.revert-btn {
+    opacity: 0.65;
+    transition:
+        opacity 0.15s ease,
+        color 0.15s ease;
+    flex-shrink: 0;
+}
+
+.revert-btn:hover {
+    opacity: 1;
+}
+
+.revert-btn:hover lightning-button-icon {
+    --lwc-colorTextIconDefault: #d97706;
+}

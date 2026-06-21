@@ -1,0 +1,256 @@
+<template>
+    <div class="upload-container" dir="rtl">
+        <!-- ═══ UPLOAD STATE ═══ -->
+        <template lwc:if={isUploadState}>
+            <div class="card fade-in">
+                <div class="card-header">
+                    <div class="header-accent"></div>
+                    <div class="header-content">
+                        <div class="header-icon">
+                            <lightning-icon
+                                icon-name="utility:upload"
+                                size="x-small"
+                                variant="inverse"
+                            ></lightning-icon>
+                        </div>
+                        <div>
+                            <h2 class="card-title">העלאת פרודוקציה חיים</h2>
+                            <p class="card-subtitle">
+                                בחר חברת ביטוח והעלה קובץ לעיבוד
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <!-- Carrier Selection -->
+                    <div class="field-group">
+                        <label class="field-label required-label"
+                            >חברת ביטוח</label
+                        >
+                        <div class="select-wrapper">
+                            <lightning-combobox
+                                name="carrier"
+                                label=""
+                                value={selectedCarrier}
+                                placeholder="בחר חברת ביטוח..."
+                                options={carrierOptions}
+                                onchange={handleCarrierChange}
+                                variant="label-hidden"
+                                message-when-value-missing="יש לבחור חברת ביטוח"
+                                class="styled-combo"
+                            >
+                            </lightning-combobox>
+                        </div>
+                    </div>
+
+                    <!-- File Upload -->
+                    <div class="field-group">
+                        <label class="field-label required-label"
+                            >קובץ פרודוקציה</label
+                        >
+                        <template lwc:if={hasNoFile}>
+                            <div class="drop-zone">
+                                <lightning-file-upload
+                                    label="העלה קובץ ZIP, TXT או EXE"
+                                    name="fileUploader"
+                                    accept={acceptedFormats}
+                                    record-id={currentUserId}
+                                    onuploadfinished={handleUploadFinished}
+                                    class="file-uploader"
+                                >
+                                </lightning-file-upload>
+                                <p class="drop-hint">
+                                    קבצים מסוג ZIP, TXT או EXE בלבד
+                                </p>
+                            </div>
+                        </template>
+                        <template lwc:if={uploadedFileName}>
+                            <div class="file-badge">
+                                <div class="file-icon-wrap">
+                                    <lightning-icon
+                                        icon-name="doctype:zip"
+                                        size="xx-small"
+                                    ></lightning-icon>
+                                </div>
+                                <div class="file-info">
+                                    <span class="file-name"
+                                        >{uploadedFileName}</span
+                                    >
+                                    <span class="file-status"
+                                        >הקובץ הועלה בהצלחה</span
+                                    >
+                                </div>
+                                <button
+                                    class="remove-file"
+                                    onclick={handleRemoveFile}
+                                    title="הסר קובץ"
+                                >
+                                    <lightning-icon
+                                        icon-name="utility:close"
+                                        size="xx-small"
+                                    ></lightning-icon>
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Optional Fields -->
+                    <div class="optional-section">
+                        <button
+                            class="toggle-optional"
+                            onclick={toggleOptionalFields}
+                        >
+                            <lightning-icon
+                                icon-name={optionalIcon}
+                                size="xx-small"
+                                class="toggle-chevron"
+                            >
+                            </lightning-icon>
+                            <span class="toggle-label">הגדרות נוספות</span>
+                        </button>
+
+                        <template lwc:if={showOptionalFields}>
+                            <div class="optional-fields fade-in">
+                                <div class="field-group">
+                                    <label class="field-label">מרכז רווח</label>
+                                    <lightning-combobox
+                                        name="profitCenter"
+                                        label=""
+                                        placeholder="בחר מרכז רווח..."
+                                        options={agencyOptions}
+                                        onchange={handleProfitCenterChange}
+                                        variant="label-hidden"
+                                        class="styled-combo"
+                                    >
+                                    </lightning-combobox>
+                                </div>
+
+                                <div class="field-row">
+                                    <div class="field-group field-half">
+                                        <label class="field-label">בעלים</label>
+                                        <lightning-combobox
+                                            name="owner"
+                                            label=""
+                                            placeholder="בחר בעלים..."
+                                            options={userOptions}
+                                            onchange={handleOwnerChange}
+                                            variant="label-hidden"
+                                            class="styled-combo"
+                                        >
+                                        </lightning-combobox>
+                                    </div>
+                                    <div class="field-group field-half">
+                                        <label class="field-label"
+                                            >נציג מכירות</label
+                                        >
+                                        <lightning-combobox
+                                            name="sellRep"
+                                            label=""
+                                            placeholder="בחר נציג..."
+                                            options={userOptions}
+                                            onchange={handleSellRepChange}
+                                            variant="label-hidden"
+                                            class="styled-combo"
+                                        >
+                                        </lightning-combobox>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <button
+                        class="btn-submit"
+                        onclick={handleSubmit}
+                        disabled={isSubmitDisabled}
+                    >
+                        <span>שלח</span>
+                    </button>
+                    <template lwc:if={isSubmitDisabled}>
+                        <p class="footer-hint">{submitHint}</p>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- ═══ PROCESSING STATE ═══ -->
+        <template lwc:if={isProcessingState}>
+            <div class="card fade-in center-card">
+                <div class="center-content">
+                    <div class="spinner-ring"></div>
+                    <h3 class="center-title">מעבד את הקובץ</h3>
+                    <p class="center-subtitle">{processingMessage}</p>
+                </div>
+            </div>
+        </template>
+
+        <!-- ═══ SUCCESS STATE ═══ -->
+        <template lwc:if={isSuccessState}>
+            <div class="card fade-in center-card">
+                <div class="center-content">
+                    <div class="success-check">
+                        <svg viewBox="0 0 52 52" class="checkmark-svg">
+                            <circle
+                                class="checkmark-circle"
+                                cx="26"
+                                cy="26"
+                                r="25"
+                                fill="none"
+                            />
+                            <path
+                                class="checkmark-path"
+                                fill="none"
+                                d="M14.1 27.2l7.1 7.2 16.7-16.8"
+                            />
+                        </svg>
+                    </div>
+                    <h3 class="center-title success-color">
+                        הקובץ נשלח בהצלחה!
+                    </h3>
+                    <p class="center-subtitle">
+                        הקובץ <strong>{uploadedFileName}</strong> נשלח
+                        לעיבוד.<br />
+                        הפוליסות ייווצרו בדקות הקרובות.
+                    </p>
+                    <button class="btn-outline" onclick={handleReset}>
+                        <lightning-icon
+                            icon-name="utility:add"
+                            size="xx-small"
+                        ></lightning-icon>
+                        <span>העלאת קובץ נוסף</span>
+                    </button>
+                </div>
+            </div>
+        </template>
+
+        <!-- ═══ ERROR STATE ═══ -->
+        <template lwc:if={isErrorState}>
+            <div class="card fade-in center-card">
+                <div class="center-content">
+                    <div class="error-icon-wrap">
+                        <lightning-icon
+                            icon-name="utility:warning"
+                            size="large"
+                        ></lightning-icon>
+                    </div>
+                    <h3 class="center-title error-color">אירעה שגיאה</h3>
+                    <p class="center-subtitle">
+                        לא ניתן היה לעבד את הקובץ. אנא נסה שוב.
+                    </p>
+                    <div class="error-detail">{errorMessage}</div>
+                    <button class="btn-submit" onclick={handleRetry}>
+                        <lightning-icon
+                            icon-name="utility:refresh"
+                            size="xx-small"
+                            variant="inverse"
+                        ></lightning-icon>
+                        <span>נסה שוב</span>
+                    </button>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

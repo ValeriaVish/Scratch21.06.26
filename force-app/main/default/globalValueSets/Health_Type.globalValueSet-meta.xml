@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Comprehensive Health - Individual Health Policy</fullName>
+        <default>false</default>
+        <label>Comprehensive Health - Individual Health Policy</label>
+    </customValue>
+    <customValue>
+        <fullName>Comprehensive Health - Collective Health Policy</fullName>
+        <default>false</default>
+        <label>Comprehensive Health - Collective Health Policy</label>
+    </customValue>
+    <masterLabel>Health Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

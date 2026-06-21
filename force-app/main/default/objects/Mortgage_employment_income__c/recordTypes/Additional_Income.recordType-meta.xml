@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Additional_Income</fullName>
+    <active>true</active>
+    <label>Additional Income</label>
+    <picklistValues>
+        <picklist>Additional_Income__c</picklist>
+        <values>
+            <fullName>Alimony</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Else</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pension</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Torah Institute</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Employment_Type__c</picklist>
+        <values>
+            <fullName>Company Employee</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Else</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Self Employed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Private</cacheControl>
+    <contentType>application/json</contentType>
+    <description>Maps SHEM_TOCHNIT plan-name keyword prefixes to carrier VAT numbers. Maintained by admins — add a row whenever a new carrier appears in a Mislaka file under a wrong file-level carrier. See MislakaBatchController.loadPlanCarrierMap().</description>
+</StaticResource>

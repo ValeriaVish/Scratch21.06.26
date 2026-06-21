@@ -1,0 +1,291 @@
+<template>
+    <div class={containerClass}>
+        <!-- Loading State -->
+        <template lwc:if={isLoading}>
+            <div class="slds-align_absolute-center slds-p-around_large">
+                <lightning-spinner
+                    alternative-text="Loading..."
+                    size="medium"
+                ></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error State -->
+        <template lwc:elseif={error}>
+            <div class="slds-p-around_medium">
+                <div
+                    class="slds-notify slds-notify_alert slds-alert_error"
+                    role="alert"
+                >
+                    <span class="slds-assistive-text">error</span>
+                    <h2>{error}</h2>
+                </div>
+            </div>
+        </template>
+
+        <!-- Main Content -->
+        <template lwc:else>
+            <!-- Header Row -->
+            <div class="email-log-header">
+                <h2 class="section-header">{labelEmailCommunicationLog}</h2>
+                <template lwc:if={hasLoadOptions}>
+                    <lightning-combobox
+                        name="loadFilter"
+                        value={selectedLoadId}
+                        placeholder={labelAllRequests}
+                        options={loadComboboxOptions}
+                        onchange={handleLoadFilterChange}
+                        class="load-filter-combobox"
+                    ></lightning-combobox>
+                </template>
+            </div>
+
+            <!-- Empty State -->
+            <template lwc:if={hasNoData}>
+                <div class="empty-state">
+                    <lightning-icon
+                        icon-name="utility:email"
+                        size="large"
+                        class="slds-m-bottom_small"
+                    ></lightning-icon>
+                    <p class="slds-text-heading_medium">{labelNoEmails}</p>
+                    <p class="slds-text-color_weak">
+                        {labelNoEmailsDescription}
+                    </p>
+                </div>
+            </template>
+
+            <!-- Email Log Table -->
+            <template lwc:else>
+                <div class="table-container">
+                    <table class="email-log-table">
+                        <thead>
+                            <tr class="table-header-row">
+                                <th class="table-header direction-col">
+                                    {labelDirection}
+                                </th>
+                                <th class="table-header carrier-col">
+                                    {labelCarrier}
+                                </th>
+                                <th class="table-header subject-col">
+                                    {labelSubject}
+                                </th>
+                                <th class="table-header date-col">
+                                    {labelDate}
+                                </th>
+                                <th class="table-header time-col">
+                                    {labelTime}
+                                </th>
+                                <th class="table-header attachment-col">
+                                    {labelAttachment}
+                                </th>
+                                <th class="table-header expand-col"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={emailEntries} for:item="entry">
+                                <!-- Main Row -->
+                                <tr
+                                    key={entry.inputId}
+                                    class={entry.rowClass}
+                                    onclick={handleRowClick}
+                                    data-id={entry.inputId}
+                                    title={labelClickToExpand}
+                                >
+                                    <!-- Direction -->
+                                    <td class="table-cell direction-cell">
+                                        <div class="direction-cell-content">
+                                            <template lwc:if={entry.isReply}>
+                                                <lightning-icon
+                                                    icon-name="utility:level_down"
+                                                    size="xx-small"
+                                                    class="reply-thread-icon"
+                                                ></lightning-icon>
+                                            </template>
+                                            <span
+                                                class={entry.directionBadgeClass}
+                                            >
+                                                <lightning-icon
+                                                    icon-name={entry.directionIcon}
+                                                    size="xx-small"
+                                                    class="badge-icon"
+                                                ></lightning-icon>
+                                                {entry.directionLabel}
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <!-- Carrier -->
+                                    <td class="table-cell carrier-cell">
+                                        <span class="carrier-name-text"
+                                            >{entry.carrierName}</span
+                                        >
+                                    </td>
+                                    <!-- Subject -->
+                                    <td class="table-cell subject-cell">
+                                        <span
+                                            class="subject-text"
+                                            title={entry.subject}
+                                            >{entry.subject}</span
+                                        >
+                                    </td>
+                                    <!-- Date -->
+                                    <td class="table-cell date-cell">
+                                        {entry.formattedDate}
+                                    </td>
+                                    <!-- Time -->
+                                    <td class="table-cell time-cell">
+                                        {entry.formattedTime}
+                                    </td>
+                                    <!-- Attachment -->
+                                    <td class="table-cell attachment-cell">
+                                        <template lwc:if={entry.isOutbound}>
+                                            <span class="dash-indicator"
+                                                >—</span
+                                            >
+                                        </template>
+                                        <template lwc:else>
+                                            <template
+                                                lwc:if={entry.hasAttachment}
+                                            >
+                                                <span
+                                                    class="attachment-badge attachment-badge-yes attachment-badge-clickable"
+                                                    onclick={handleAttachmentClick}
+                                                    data-doc-id={entry.contentDocumentId}
+                                                    title={labelOpenFile}
+                                                >
+                                                    <lightning-icon
+                                                        icon-name="utility:attach"
+                                                        size="xx-small"
+                                                        class="badge-icon"
+                                                    ></lightning-icon>
+                                                    {labelAttached}
+                                                </span>
+                                            </template>
+                                            <template lwc:else>
+                                                <span
+                                                    class="attachment-badge attachment-badge-no"
+                                                >
+                                                    <lightning-icon
+                                                        icon-name="utility:warning"
+                                                        size="xx-small"
+                                                        class="badge-icon"
+                                                    ></lightning-icon>
+                                                    {labelNoAttachment}
+                                                </span>
+                                            </template>
+                                        </template>
+                                    </td>
+                                    <!-- Expand -->
+                                    <td class="table-cell expand-cell">
+                                        <lightning-icon
+                                            icon-name={entry.expandIcon}
+                                            size="x-small"
+                                            class="expand-icon"
+                                        ></lightning-icon>
+                                    </td>
+                                </tr>
+
+                                <!-- Expanded Row -->
+                                <template lwc:if={entry.isExpanded}>
+                                    <tr
+                                        key={entry.expandedRowKey}
+                                        class="expanded-row"
+                                    >
+                                        <td colspan="7" class="expanded-cell">
+                                            <div class="expanded-content">
+                                                <!-- Sender / Receiver -->
+                                                <div class="meta-row">
+                                                    <template
+                                                        lwc:if={entry.senderEmail}
+                                                    >
+                                                        <div class="meta-field">
+                                                            <span
+                                                                class="meta-label"
+                                                                >{labelSender}</span
+                                                            >
+                                                            <span
+                                                                class="meta-value"
+                                                                >{entry.senderEmail}</span
+                                                            >
+                                                        </div>
+                                                    </template>
+                                                    <template
+                                                        lwc:if={entry.receiverEmail}
+                                                    >
+                                                        <div class="meta-field">
+                                                            <span
+                                                                class="meta-label"
+                                                                >{labelReceiver}</span
+                                                            >
+                                                            <span
+                                                                class="meta-value"
+                                                                >{entry.receiverEmail}</span
+                                                            >
+                                                        </div>
+                                                    </template>
+                                                </div>
+
+                                                <!-- Divider -->
+                                                <template lwc:if={entry.body}>
+                                                    <div
+                                                        class="body-divider"
+                                                    ></div>
+                                                    <!-- Email Body with clickable links rendered as segments -->
+                                                    <div class="email-body">
+                                                        <template
+                                                            for:each={entry.bodySegments}
+                                                            for:item="seg"
+                                                        >
+                                                            <a
+                                                                key={seg.key}
+                                                                lwc:if={seg.isLink}
+                                                                href={seg.href}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                class="body-link"
+                                                                >{seg.value}</a
+                                                            >
+                                                            <span
+                                                                key={seg.key}
+                                                                lwc:else
+                                                                class="body-text"
+                                                                >{seg.value}</span
+                                                            >
+                                                        </template>
+                                                    </div>
+                                                </template>
+
+                                                <!-- Upload Section (inbound only) -->
+                                                <template
+                                                    lwc:if={entry.isInbound}
+                                                >
+                                                    <div class="upload-section">
+                                                        <div
+                                                            class="upload-hint"
+                                                        >
+                                                            {labelUploadHint}
+                                                        </div>
+                                                        <lightning-file-upload
+                                                            label={labelUploadFile}
+                                                            name="policyUpload"
+                                                            accept={acceptedFormats}
+                                                            record-id={entry.inputId}
+                                                            onuploadfinished={handleUploadFinished}
+                                                            multiple
+                                                            class="upload-control"
+                                                            data-id={entry.inputId}
+                                                        ></lightning-file-upload>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

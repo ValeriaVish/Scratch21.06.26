@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Recycle_Current_Bank_Mandatory</fullName>
+    <active>true</active>
+    <description>Mandatory field &quot;Recycle Current Bank&quot; If deal type is Recycle or Recycle + Addition</description>
+    <errorConditionFormula>AND(
+
+     ISBLANK(Recycle_Current_Bank__c),
+OR ( 
+   ISPICKVAL( Deal_Type__c , &apos;Recycle&apos;),
+ ISPICKVAL( Deal_Type__c , &apos;Recycle + Addition&apos;)
+
+)
+
+)</errorConditionFormula>
+    <errorDisplayField>Recycle_Current_Bank__c</errorDisplayField>
+    <errorMessage>Mandatory field &quot;Recycle Current Bank&quot; If deal type is Recycle or Recycle + Addition</errorMessage>
+</ValidationRule>

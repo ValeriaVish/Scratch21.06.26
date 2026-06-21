@@ -1,0 +1,1099 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Health_Insurance_Issuance</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Action_Compact_Layout</compactLayoutAssignment>
+    <description>Private Issuances</description>
+    <label>New Health Insurance Issuance</label>
+    <picklistValues>
+        <picklist>Active_Employee_Gemel_Fund_Issua_Steps__c</picklist>
+        <values>
+            <fullName>Ensure Receipt by the Employer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow-up on First Deposit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Fund Transfer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Seniority Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Data Cubes %2B Appendix V to Employee%2FEmployer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Active_Employee_Provident_Fund_Steps__c</picklist>
+        <values>
+            <fullName>Ensure Receipt by the Employer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow-up on First Deposit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Fund Transfer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Seniority Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Data Cubes %2B Appendix V to Employee%2FEmployer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>App_of_a_Specific_Private_Agent_Steps__c</picklist>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Issuance of Policy Copy with Verification of Agent%27s Name</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Work Queue Entry and Expected Execution</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Appoint_of_a_Private_Agent_Steps__c</picklist>
+        <values>
+            <fullName>Comparison with Insurance Mountain %2F List from Agent for Full Execution</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Issuance of Policy Copies with Verification of Agent%27s Name</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Work Queue Entry and Expected Execution</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Appointment_of_a_Pension_Agent1_Steps__c</picklist>
+        <values>
+            <fullName>Comparison with the Updated Clearinghouse %2F List from Agent for Full Execution</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Send in Mislaka</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Fund Reflection on the Bruato Website under the Dedicated Agent Number</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification with the Company that the Commission was Also Processed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Appointment_of_a_Pension_Agent2_Steps__c</picklist>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Send in Mislaka</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Fund Reflection on the Bruato Website under the Dedicated Agent Number</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification with the Company that the Commission was Also Processed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Cancellation_Steps__c</picklist>
+        <values>
+            <fullName>Confirmation of Cancellation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Payment Collection Suspension</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Claim_Steps__c</picklist>
+        <values>
+            <fullName>Ensuring No Missing Documents</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Documents to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Sending Payment Confirmation to the Client</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Deposit_Allocation_Steps__c</picklist>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Allocation on the Website Based on Amount Accuracy and Value Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending an Updated Deposit Report to the Agent%2FClient</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Deposit_Amount_Change_Steps__c</picklist>
+        <values>
+            <fullName>Follow-up in the Following Month to Ensure No Incorrect Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification That the Updated Amount is Reflected in the Upcoming Collection</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Disability_Insurance_Under_Employ_Steps__c</picklist>
+        <values>
+            <fullName>Ensure the Policy Was Issued Under the Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow-up on First Deposit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Data Cubes to Employer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Policy Copy to Agent%2FInsured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Insurance Amount</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Insurance Start Date</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Employee_Pension_Issu_with_Transf_Steps__c</picklist>
+        <values>
+            <fullName>Ensure Receipt by the Employer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow-up on First Deposit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Fund Transfer %28If Multiple Transfers Exist%2C Add Manual Step Details%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Waiver of Waiting Period</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Data Cubes %2B Appendix V to Employee%2FEmployer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Financial_Savings_One_Time_Deposit_Steps__c</picklist>
+        <values>
+            <fullName>Ensure the Policy Was Issued Under the Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Fund Allocation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Policy Copy to Agent%2FInsured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Financial_Savings_Standing_OneTime_Steps__c</picklist>
+        <values>
+            <fullName>Ensure the Policy Was Issued Under the Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow-up on First Payment Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Fund Allocation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Policy Copy to Agent%2FInsured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Financial_Savings_Standing_Order_Steps__c</picklist>
+        <values>
+            <fullName>Ensure the Policy Was Issued Under the Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow-up on First Payment Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Policy Copy to Agent%2FInsured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Inactive_Employee_Gemel_Fund_Issu_Steps__c</picklist>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Fund Transfer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Seniority Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Inactive_Employee_Provident_Fund_Steps__c</picklist>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Fund Transfer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Seniority Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>IndepPension_Issuance_with_Transf_Steps__c</picklist>
+        <values>
+            <fullName>Follow-up on First Payment Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Fund Transfer %28If Multiple Transfers Exist%2C Add Manual Step Details%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Standing Order to the Company and Confirming First Payment Collection Timeline</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Indep_Prov_with_Trans_and_stand_Steps__c</picklist>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Allocation%2C Including Adjustment of Deposit Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Fund Transfer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Seniority Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending One-Time Deposit for Allocation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Independent_Provident_Fund_Issuanc_Steps__c</picklist>
+        <values>
+            <fullName>Follow-up on First Payment Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Fund Transfer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Seniority Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Standing Order to the Company and Confirming First Payment Collection Timeline</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Insurance_Umbrella_Issuance_Steps__c</picklist>
+        <values>
+            <fullName>Ensure the Policy Was Issued Under the Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow-up on First Payment Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Policy Copy to Agent%2FInsured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Insurance Start Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Umbrella Insurance Amount</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Inves_Prov_Fund_Issu_One_Time_Depo_Steps__c</picklist>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Allocation%2C Including Adjustment of Deposit Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Fund Transfer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending One-Time Deposit for Allocation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Inves_Prov_Fund_Issu_Standing_Orde_Steps__c</picklist>
+        <values>
+            <fullName>Follow-up on First Payment Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Fund Transfer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Standing Order to the Company and Confirming First Payment Collection Timeline</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Issuance_for_Inactive_Independent_Steps__c</picklist>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Fund Transfer %28If Multiple Transfers Exist%2C Add Manual Step Details%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring Seniority and Accuracy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>New_Employee_Gemel_Fund_Issuance_Steps__c</picklist>
+        <values>
+            <fullName>Ensure Receipt by the Employer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow-up on First Deposit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Data Cubes %2B Appendix V to Employee%2FEmployer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>New_Employee_Pension_Issuance_Steps__c</picklist>
+        <values>
+            <fullName>Ensure Receipt by the Employer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow-up on First Deposit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Data Cubes %2B Appendix V to Employee%2FEmployer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>New_Employee_Provident_Fund_Issu_Steps__c</picklist>
+        <values>
+            <fullName>Ensure Receipt by the Employer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow-up on First Deposit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Data Cubes %2B Appendix V to Employee%2FEmployer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>New_Health_Cancellation_of_Policy_Steps__c</picklist>
+        <values>
+            <fullName>Ensure Waiting Period Cancellation for Overlapping Coverages</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ensure the Policy Was Issued Under the Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow-up on First Payment Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Cancellation of Old Policy %28Manually Add Documentation of the Policy to Be Canceled%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Policy Copy to Agent%2FInsured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Discounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Insurance Coverages</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Insurance Start Date</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>New_Health_Insurance_Issuance_Steps__c</picklist>
+        <values>
+            <fullName>Ensure the Policy Was Issued Under the Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow-up on First Payment Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Policy Copy to Agent%2FInsured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Discounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Insurance Coverages</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Insurance Start Date</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>New_Independen_Provident_Fund_Issu_Steps__c</picklist>
+        <values>
+            <fullName>Follow-up on First Payment Collection %2F Deposit Allocation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring and Updating Seniority Date from the Beginning of the Calendar Year</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Standing Order to the Company and Confirming First Payment Collection Timeline %2F Deposit for Allocation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>New_Independent_Investment_Provident_Fun__c</picklist>
+        <values>
+            <fullName>Follow-up on First Payment Collection %2F Deposit Allocation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Standing Order to the Company and Confirming First Payment Collection Timeline %2F Deposit for Allocation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>New_Independent_Pension_Issuance_Steps__c</picklist>
+        <values>
+            <fullName>Follow-up on First Payment Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Standing Order to the Company and Confirming First Payment Collection Timeline</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Investment Track and Management Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>New_Risk_Cancellation_of_Policy_Steps__c</picklist>
+        <values>
+            <fullName>Ensure the Policy Was Issued Under the Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow-up on First Payment Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Cancellation of Old Policy %28Manually Add Documentation of the Policy to Be Canceled%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Policy Copy to Agent%2FInsured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Discounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Insurance Amount</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Insurance Start Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance for Smoker%2FNon-Smoker Status</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>New_Risk_Insurance_Issuance_Steps__c</picklist>
+        <values>
+            <fullName>Ensure the Policy Was Issued Under the Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow-up on First Payment Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Policy Copy to Agent%2FInsured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Discounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Insurance Amount</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Insurance Start Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance for Smoker%2FNon-Smoker Status</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Ownership_Transfer_Steps__c</picklist>
+        <values>
+            <fullName>Follow-up on First Deposit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Appendix V to Employer %2F Employee</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Entry into Work Queue</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Priority__c</picklist>
+        <values>
+            <fullName>Not Urgent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Urgent</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Redemption_Steps__c</picklist>
+        <values>
+            <fullName>Clarification of Expected Redemption Timeline</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Redemption Confirmation to the Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reversal_of_Cancellation_Steps__c</picklist>
+        <values>
+            <fullName>Confirmation that the Policy is Active and the Cancellation Work Queue is Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Resumption of Payment Collection</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>SA_Disability_Insurance_Issuance_Steps__c</picklist>
+        <values>
+            <fullName>Ensure the Policy Was Issued Under the Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow-up on First Payment Collection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Policy Copy to Agent%2FInsured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Insurance Amount</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verification of Issuance Accuracy for Insurance Start Date</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Suspension_of_Self_Employed_Steps__c</picklist>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Payment Suspension Within 3 Business Days</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Track_Change_Steps__c</picklist>
+        <values>
+            <fullName>Confirmation that Track Change was Executed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Has the Task Been Completed%3F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sending Confirmation to Agent and Client %E2%80%93 Updated Policy Copy%2FLetter%2FScreenshot from Website</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission to the Company</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Verification of Entry into Work Queue</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

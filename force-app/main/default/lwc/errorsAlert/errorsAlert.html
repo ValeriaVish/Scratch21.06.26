@@ -1,0 +1,32 @@
+<template>
+    <template if:true={hasErrors}>
+        <div
+            data-error-container
+            class="slds-notify slds-notify_alert slds-theme_error slds-m-bottom_small"
+            role="alert"
+            tabindex="-1"
+        >
+            <span class="slds-assistive-text">error</span>
+            <div class="slds-text-align_center">
+                <div if:true={error}>
+                    <lightning-formatted-rich-text key={error} value={error}>
+                    </lightning-formatted-rich-text>
+                </div>
+                <template for:each={errorsList} for:item="error">
+                    <div key={error.key}>
+                        <lightning-formatted-rich-text value={error.message}>
+                        </lightning-formatted-rich-text>
+                    </div>
+                </template>
+            </div>
+            <div if:true={closeable} class="slds-notify__close">
+                <lightning-button-icon
+                    icon-name="utility:close"
+                    variant="bare-inverse"
+                    onclick={closeClickHandler}
+                    alternative-text="Close"
+                ></lightning-button-icon>
+            </div>
+        </div>
+    </template>
+</template>

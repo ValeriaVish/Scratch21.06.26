@@ -1,0 +1,348 @@
+:host {
+    --color-primary: #2b7de9;
+    --color-primary-dark: #1a5bbf;
+    --color-primary-light: #eef5ff;
+    --color-surface: #ffffff;
+    --color-bg: #f7f9fc;
+    --color-text: #1b2a4a;
+    --color-text-secondary: #627899;
+    --color-border: #dde4ef;
+    --radius: 12px;
+    --radius-sm: 8px;
+}
+
+.settings-panel {
+    font-family: inherit;
+    background: var(--color-bg);
+    height: 100%;
+    overflow-y: auto;
+}
+
+/* ─── Header ─── */
+
+.panel-header {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #4a9af5 100%);
+    padding: 20px;
+    color: #fff;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-name {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.user-email {
+    font-size: 13px;
+    opacity: 0.85;
+    margin: 2px 0 0;
+}
+
+/* ─── Section ─── */
+
+.panel-section {
+    padding: 16px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.section-header-clickable {
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    transition: 0.15s ease;
+}
+
+.section-header-clickable:hover {
+    background: #f0f2f5;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.section-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* ─── Buttons ─── */
+
+.btn-edit {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--color-primary-light);
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary-dark);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s ease;
+}
+
+.btn-edit:hover {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.btn-save {
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 18px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: inherit;
+    min-width: 60px;
+    transition: 0.2s ease;
+}
+
+.btn-save:hover {
+    background: var(--color-primary-dark);
+}
+
+.btn-save[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-cancel {
+    background: none;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s ease;
+}
+
+.btn-cancel:hover {
+    background: #f0f0f0;
+}
+
+/* ─── Connection Status ─── */
+
+.connections-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.connection-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+.connection-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.status-badge {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+}
+
+.status-connected {
+    background: #ecfdf3;
+    color: #1a9e5c;
+    border: 1px solid #a7f3d0;
+}
+
+.status-disconnected {
+    background: #fef2f2;
+    color: #d63031;
+    border: 1px solid #fecaca;
+}
+
+/* ─── Fields ─── */
+
+.fields-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+}
+
+.field-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--color-surface);
+    border-bottom: 1px solid #f0f2f5;
+    transition: 0.15s ease;
+}
+
+.field-item:last-child {
+    border-bottom: none;
+}
+
+.field-item:hover {
+    background: #fafbfd;
+}
+
+.field-icon-wrap {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--color-primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.field-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.field-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.field-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.empty-value {
+    color: #bcc5d3;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.field-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--color-text);
+    outline: none;
+    transition: 0.2s ease;
+    direction: rtl;
+}
+
+.field-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(43, 125, 233, 0.1);
+}
+
+/* ─── License Upload ─── */
+
+.license-section {
+    margin-top: 12px;
+}
+
+.license-file-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+.license-file-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.license-file-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.license-file-date {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+}
+
+.btn-reupload {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: 1px solid var(--color-border);
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s ease;
+}
+
+.btn-reupload:hover {
+    background: var(--color-primary-light);
+}
+
+.upload-area {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 8px;
+}

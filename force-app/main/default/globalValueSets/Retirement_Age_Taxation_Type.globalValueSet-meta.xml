@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Rights Fixation - Exemption For Qualifying Pension 9A / Retirement And Severance Grants / Benefit Capitalization</fullName>
+        <default>false</default>
+        <label>Rights Fixation - Exemption For Qualifying Pension 9A / Retirement And Severance Grants / Benefit Capitalization</label>
+    </customValue>
+    <customValue>
+        <fullName>Benefit / Pension Capitalization</fullName>
+        <default>false</default>
+        <label>Benefit / Pension Capitalization</label>
+    </customValue>
+    <customValue>
+        <fullName>Capital Gains / Interest Tax Reduction For Retiree</fullName>
+        <default>false</default>
+        <label>Capital Gains / Interest Tax Reduction For Retiree</label>
+    </customValue>
+    <customValue>
+        <fullName>Tax Refund For Pension Contributions To Retiree</fullName>
+        <default>false</default>
+        <label>Tax Refund For Pension Contributions To Retiree</label>
+    </customValue>
+    <masterLabel>Retirement Age Taxation Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Portfolio_Type__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Portfolio Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Alternative Investment</fullName>
+                <default>false</default>
+                <label>Alternative Investment</label>
+            </value>
+            <value>
+                <fullName>Portfolio Management Abroad</fullName>
+                <default>false</default>
+                <label>Portfolio Management Abroad</label>
+            </value>
+            <value>
+                <fullName>Portfolio Management independently</fullName>
+                <default>false</default>
+                <label>Portfolio Management independently</label>
+            </value>
+            <value>
+                <fullName>Consulted Portfolio</fullName>
+                <default>false</default>
+                <label>Consulted Portfolio</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

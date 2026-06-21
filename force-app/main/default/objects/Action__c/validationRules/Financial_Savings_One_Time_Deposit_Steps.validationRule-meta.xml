@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Financial_Savings_One_Time_Deposit_Steps</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(Financial_Savings_One_Time_Deposit_Steps__c),
+    OR(
+        AND(
+            ISPICKVAL(Financial_Savings_One_Time_Deposit_Steps__c, &quot;Verification of Issuance Accuracy for Investment Track and Management Fees&quot;),
+            NOT(Has_Stage_1_Been_Completed__c)
+        ),
+        AND(
+            ISPICKVAL(Financial_Savings_One_Time_Deposit_Steps__c, &quot;Monitoring Fund Allocation&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c)
+            )
+        ),
+        AND(
+            ISPICKVAL(Financial_Savings_One_Time_Deposit_Steps__c, &quot;Ensure the Policy Was Issued Under the Agent&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c),
+                NOT(Has_Stage_3_Been_Completed__c)
+            )
+        ),
+        AND(
+            ISPICKVAL(Financial_Savings_One_Time_Deposit_Steps__c, &quot;Sending Policy Copy to Agent/Insured&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c),
+                NOT(Has_Stage_3_Been_Completed__c),
+                NOT(Has_Stage_4_Been_Completed__c)
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>You must complete the previous steps before proceeding to this step!</errorMessage>
+</ValidationRule>

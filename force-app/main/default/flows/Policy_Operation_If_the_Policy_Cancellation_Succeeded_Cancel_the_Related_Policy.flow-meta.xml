@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <interviewLabel>Policy Operation - If Policy Cancelation Successed so Cancel Related Policy {!$Flow.CurrentDateTime}</interviewLabel>
+    <isTemplate>true</isTemplate>
+    <label>Policy Operation – If the Policy Cancellation Succeeded Cancel the Related Policy</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Related_Policy_Status</name>
+        <label>Update Related Policy Status</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Policy_Status__c</field>
+            <value>
+                <stringValue>3</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Life_Policy__r</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Related_Policy_Status</targetReference>
+        </connector>
+        <filterFormula>AND(
+  {!$Record.RecordType.DeveloperName} = &quot;Cancellations&quot;,
+  OR(
+    TEXT({!$Record.Subject__c}) = &quot;Policy Cancellation&quot;,
+    TEXT({!$Record.Type__c}) = &quot;Cancellation of Policy&quot;
+  ),
+  TEXT({!$Record.Status__c}) = &quot;Closed&quot;,
+  OR(
+    TEXT({!$Record.Sub_Status__c}) = &quot;Policy Cancelled&quot;,
+    TEXT({!$Record.Sub_Status__c}) = &quot;Rejected/Failed&quot;
+  ),
+  NOT(ISBLANK({!$Record.Life_Policy__c}))
+)</filterFormula>
+        <object>Policy_Operation__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

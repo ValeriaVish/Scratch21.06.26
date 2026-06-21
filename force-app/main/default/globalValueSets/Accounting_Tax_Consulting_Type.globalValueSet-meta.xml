@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Annual Income Tax Report</fullName>
+        <default>false</default>
+        <label>Annual Income Tax Report</label>
+    </customValue>
+    <customValue>
+        <fullName>Tax Refunds For Employees</fullName>
+        <default>false</default>
+        <label>Tax Refunds For Employees</label>
+    </customValue>
+    <customValue>
+        <fullName>Capital Gains Tax Refunds</fullName>
+        <default>false</default>
+        <label>Capital Gains Tax Refunds</label>
+    </customValue>
+    <masterLabel>Accounting / Tax Consulting Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

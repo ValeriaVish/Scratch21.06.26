@@ -1,0 +1,10 @@
+<apex:page showHeader="false" sidebar="false" standardStylesheets="false">
+    <html>
+        <head>
+            <title>Forms Integration</title>
+        </head>
+        <body>
+            <p>Forms Integration endpoint</p>
+        </body>
+    </html>
+</apex:page>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fund_Product_Type__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Fund Product Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Management Insurance</fullName>
+                <default>false</default>
+                <label>Management Insurance</label>
+            </value>
+            <value>
+                <fullName>Savings Policy</fullName>
+                <default>false</default>
+                <label>Savings Policy</label>
+            </value>
+            <value>
+                <fullName>Provident Fund</fullName>
+                <default>false</default>
+                <label>Provident Fund</label>
+            </value>
+            <value>
+                <fullName>Advanced Study Fund</fullName>
+                <default>false</default>
+                <label>Advanced Study Fund</label>
+            </value>
+            <value>
+                <fullName>Fund Reunion</fullName>
+                <default>false</default>
+                <label>Fund Reunion</label>
+            </value>
+            <value>
+                <fullName>Provident Fund for Investment</fullName>
+                <default>false</default>
+                <label>Provident Fund for Investment</label>
+            </value>
+            <value>
+                <fullName>Loss of Work Ability</fullName>
+                <default>false</default>
+                <label>Loss of Work Ability</label>
+            </value>
+            <value>
+                <fullName>Insurance Umbrella</fullName>
+                <default>false</default>
+                <label>Insurance Umbrella</label>
+            </value>
+            <value>
+                <fullName>Comprehensive Pension</fullName>
+                <default>false</default>
+                <label>Comprehensive Pension</label>
+            </value>
+            <value>
+                <fullName>Supplementary Pension</fullName>
+                <default>false</default>
+                <label>Supplementary Pension</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

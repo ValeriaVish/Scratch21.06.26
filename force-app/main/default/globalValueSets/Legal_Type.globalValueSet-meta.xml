@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Personal Will</fullName>
+        <default>false</default>
+        <label>Personal Will</label>
+    </customValue>
+    <customValue>
+        <fullName>Mutual Will For Both Spouses</fullName>
+        <default>false</default>
+        <label>Mutual Will For Both Spouses</label>
+    </customValue>
+    <customValue>
+        <fullName>Personal Enduring Power Of Attorney</fullName>
+        <default>false</default>
+        <label>Personal Enduring Power Of Attorney</label>
+    </customValue>
+    <customValue>
+        <fullName>Joint Enduring Power Of Attorney</fullName>
+        <default>false</default>
+        <label>Joint Enduring Power Of Attorney</label>
+    </customValue>
+    <masterLabel>Legal Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Insurance_Details_Required_Before_WIN</fullName>
+    <active>false</active>
+    <description>If mortgage insurance is required, it is mandatory to fill in a date for the insurances, why is building insurance not required</description>
+    <errorConditionFormula>ISPICKVAL( Are_mortgage_insurances_required__c, &quot;No - Create Risk Lead&quot; ) &amp;&amp; (ISBLANK(TEXT(Insurance_Lead_Required_Date__c )) || ISPICKVAL( Why_Not_Structure_Insurance_Required__c , &quot;&quot;) )</errorConditionFormula>
+    <errorMessage>If only mortgage insurance is required, fill in why building insurance is not required and the date when the insurance is required</errorMessage>
+</ValidationRule>

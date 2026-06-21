@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Productive Finance Group</label>
+    <permissionSets>ProFin__Additional_Complementary_Services</permissionSets>
+    <permissionSets>ProFin__Apex_Classes_for_standard_users</permissionSets>
+    <permissionSets>ProFin__Case_Feed</permissionSets>
+    <permissionSets>ProFin__Email_Dismissal_Access</permissionSets>
+    <permissionSets>ProFin__Har_Habitoh</permissionSets>
+    <permissionSets>ProFin__Income_Tax</permissionSets>
+    <permissionSets>ProFin__Insurance_Companies</permissionSets>
+    <permissionSets>ProFin__Meetings_Offers</permissionSets>
+    <permissionSets>ProFin__Mislaka</permissionSets>
+    <permissionSets>ProFin__Mortgage_Processes</permissionSets>
+    <permissionSets>ProFin__Power_Of_Attorney</permissionSets>
+    <permissionSets>ProFin__Productive_Finance</permissionSets>
+    <permissionSets>ProFin__Productive_Finance_Elementary</permissionSets>
+    <permissionSets>ProFin__Productive_Server_Callout</permissionSets>
+    <permissionSets>ProFin__Produkzia_SQS_Send</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

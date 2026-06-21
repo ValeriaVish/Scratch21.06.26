@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Account Consolidation – Internal</fullName>
+        <default>false</default>
+        <label>Account Consolidation – Internal</label>
+    </customValue>
+    <customValue>
+        <fullName>Additional Deposit</fullName>
+        <default>false</default>
+        <label>Additional Deposit</label>
+    </customValue>
+    <customValue>
+        <fullName>Advance Employer Instructions for Pension Deposits</fullName>
+        <default>false</default>
+        <label>Advance Employer Instructions for Pension Deposits</label>
+    </customValue>
+    <customValue>
+        <fullName>Appointment/Update of Beneficiaries</fullName>
+        <default>false</default>
+        <label>Appointment/Update of Beneficiaries</label>
+    </customValue>
+    <customValue>
+        <fullName>Appointment of Agent</fullName>
+        <default>false</default>
+        <label>Appointment of Agent</label>
+    </customValue>
+    <customValue>
+        <fullName>Approval from Employer for Pension Payment</fullName>
+        <default>false</default>
+        <label>Approval from Employer for Pension Payment</label>
+    </customValue>
+    <customValue>
+        <fullName>Cancellation of Agent Appointment</fullName>
+        <default>false</default>
+        <label>Cancellation of Agent Appointment</label>
+    </customValue>
+    <customValue>
+        <fullName>Cancellation of Direct Debit Instruction</fullName>
+        <default>false</default>
+        <label>Cancellation of Direct Debit Instruction</label>
+    </customValue>
+    <customValue>
+        <fullName>Cancellation of Policy</fullName>
+        <default>false</default>
+        <label>Cancellation of Policy</label>
+    </customValue>
+    <customValue>
+        <fullName>Cancellation of Redemption / Withdrawal Request</fullName>
+        <default>false</default>
+        <label>Cancellation of Redemption / Withdrawal Request</label>
+    </customValue>
+    <customValue>
+        <fullName>Cancellation of Risk/Insurance Coverage Preservation</fullName>
+        <default>false</default>
+        <label>Cancellation of Risk/Insurance Coverage Preservation</label>
+    </customValue>
+    <customValue>
+        <fullName>Cancellation of Transfer-Out / Funds Movement</fullName>
+        <default>false</default>
+        <label>Cancellation of Transfer-Out / Funds Movement</label>
+    </customValue>
+    <customValue>
+        <fullName>Change of Insurance Coverage / Insurance Track</fullName>
+        <default>false</default>
+        <label>Change of Insurance Coverage / Insurance Track</label>
+    </customValue>
+    <customValue>
+        <fullName>Change of Investment Track</fullName>
+        <default>false</default>
+        <label>Change of Investment Track</label>
+    </customValue>
+    <customValue>
+        <fullName>Change of Meeting Date</fullName>
+        <default>false</default>
+        <label>Change of Meeting Date</label>
+    </customValue>
+    <customValue>
+        <fullName>Change of Payment Method</fullName>
+        <default>false</default>
+        <label>Change of Payment Method</label>
+    </customValue>
+    <customValue>
+        <fullName>Change of Personal Details</fullName>
+        <default>false</default>
+        <label>Change of Personal Details</label>
+    </customValue>
+    <customValue>
+        <fullName>Change of Salary / Deposit Rates</fullName>
+        <default>false</default>
+        <label>Change of Salary / Deposit Rates</label>
+    </customValue>
+    <customValue>
+        <fullName>Completion of Missing Documents for Tax Authority</fullName>
+        <default>false</default>
+        <label>Completion of Missing Documents for Tax Authority</label>
+    </customValue>
+    <customValue>
+        <fullName>Contribution Enrollment – Employer Dues / Bonus / Compensation</fullName>
+        <default>false</default>
+        <label>Contribution Enrollment – Employer Dues / Bonus / Compensation</label>
+    </customValue>
+    <customValue>
+        <fullName>Contribution Enrollment – One-Time Deposit</fullName>
+        <default>false</default>
+        <label>Contribution Enrollment – One-Time Deposit</label>
+    </customValue>
+    <customValue>
+        <fullName>Contribution Enrollment – Regular Deposit via Employer</fullName>
+        <default>false</default>
+        <label>Contribution Enrollment – Regular Deposit via Employer</label>
+    </customValue>
+    <customValue>
+        <fullName>Contribution Enrollment – Standing Order</fullName>
+        <default>false</default>
+        <label>Contribution Enrollment – Standing Order</label>
+    </customValue>
+    <customValue>
+        <fullName>Coordination of Meeting</fullName>
+        <default>false</default>
+        <label>Coordination of Meeting</label>
+    </customValue>
+    <customValue>
+        <fullName>Coverage Preservation – Temporary Risk Coverage</fullName>
+        <default>false</default>
+        <label>Coverage Preservation – Temporary Risk Coverage</label>
+    </customValue>
+    <customValue>
+        <fullName>Debt Garnishment – Processing/Removal</fullName>
+        <default>false</default>
+        <label>Debt Garnishment – Processing/Removal</label>
+    </customValue>
+    <customValue>
+        <fullName>Disbursement – Pension Utilization (One-Time Deposit + Pension)</fullName>
+        <default>false</default>
+        <label>Disbursement – Pension Utilization (One-Time Deposit + Pension)</label>
+    </customValue>
+    <customValue>
+        <fullName>Employer Ownership Transfer – Updating New Employer</fullName>
+        <default>false</default>
+        <label>Employer Ownership Transfer – Updating New Employer</label>
+    </customValue>
+    <customValue>
+        <fullName>Extension of Policy Term</fullName>
+        <default>false</default>
+        <label>Extension of Policy Term</label>
+    </customValue>
+    <customValue>
+        <fullName>Fees Update (Management Fees)</fullName>
+        <default>false</default>
+        <label>Fees Update (Management Fees)</label>
+    </customValue>
+    <customValue>
+        <fullName>Insurance Claim</fullName>
+        <default>false</default>
+        <label>Insurance Claim</label>
+    </customValue>
+    <customValue>
+        <fullName>Insurance Claim – Disability</fullName>
+        <default>false</default>
+        <label>Insurance Claim – Disability</label>
+    </customValue>
+    <customValue>
+        <fullName>Insurance Claim – Survivors</fullName>
+        <default>false</default>
+        <label>Insurance Claim – Survivors</label>
+    </customValue>
+    <customValue>
+        <fullName>Insurance Enrollment</fullName>
+        <default>false</default>
+        <label>Insurance Enrollment</label>
+    </customValue>
+    <customValue>
+        <fullName>Insurance Enrollment + Cancellation – Policy Replacement</fullName>
+        <default>false</default>
+        <label>Insurance Enrollment + Cancellation – Policy Replacement</label>
+    </customValue>
+    <customValue>
+        <fullName>Internal Transfer – Deceased Funds to Heir/Beneficiary</fullName>
+        <default>false</default>
+        <label>Internal Transfer – Deceased Funds to Heir/Beneficiary</label>
+    </customValue>
+    <customValue>
+        <fullName>Internal Transfer – Severance Pay to a New Account</fullName>
+        <default>false</default>
+        <label>Internal Transfer – Severance Pay to a New Account</label>
+    </customValue>
+    <customValue>
+        <fullName>Loan Recycling</fullName>
+        <default>false</default>
+        <label>Loan Recycling</label>
+    </customValue>
+    <customValue>
+        <fullName>Loan Repayment / Loan Closure</fullName>
+        <default>false</default>
+        <label>Loan Repayment / Loan Closure</label>
+    </customValue>
+    <customValue>
+        <fullName>Meeting Cancellation</fullName>
+        <default>false</default>
+        <label>Meeting Cancellation</label>
+    </customValue>
+    <customValue>
+        <fullName>Mobility Between Providers – Accumulation + Deposit (Regular Employee)</fullName>
+        <default>false</default>
+        <label>Mobility Between Providers – Accumulation + Deposit (Regular Employee)</label>
+    </customValue>
+    <customValue>
+        <fullName>Mobility Between Providers – Accumulation + Deposit (Standing Order)</fullName>
+        <default>false</default>
+        <label>Mobility Between Providers – Accumulation + Deposit (Standing Order)</label>
+    </customValue>
+    <customValue>
+        <fullName>Mobility Between Providers – Accumulation Only</fullName>
+        <default>false</default>
+        <label>Mobility Between Providers – Accumulation Only</label>
+    </customValue>
+    <customValue>
+        <fullName>New Loan</fullName>
+        <default>false</default>
+        <label>New Loan</label>
+    </customValue>
+    <customValue>
+        <fullName>One-Time Deposit + Pension Utilization</fullName>
+        <default>false</default>
+        <label>One-Time Deposit + Pension Utilization</label>
+    </customValue>
+    <customValue>
+        <fullName>Policy Redemption / Cash Withdrawal</fullName>
+        <default>false</default>
+        <label>Policy Redemption / Cash Withdrawal</label>
+    </customValue>
+    <customValue>
+        <fullName>Policy Surrender – Cancellation of Deposits</fullName>
+        <default>false</default>
+        <label>Policy Surrender – Cancellation of Deposits</label>
+    </customValue>
+    <customValue>
+        <fullName>Standing Order Amount Update</fullName>
+        <default>false</default>
+        <label>Standing Order Amount Update</label>
+    </customValue>
+    <customValue>
+        <fullName>Tax Authority Request Submission</fullName>
+        <default>false</default>
+        <label>Tax Authority Request Submission</label>
+    </customValue>
+    <customValue>
+        <fullName>Theoretical Redemption – Section 125D</fullName>
+        <default>false</default>
+        <label>Theoretical Redemption – Section 125D</label>
+    </customValue>
+    <customValue>
+        <fullName>Transfer + Pension Utilization</fullName>
+        <default>false</default>
+        <label>Transfer + Pension Utilization</label>
+    </customValue>
+    <customValue>
+        <fullName>Update of Personal Details</fullName>
+        <default>false</default>
+        <label>Update of Personal Details</label>
+    </customValue>
+    <customValue>
+        <fullName>Product/Policy Cancellation</fullName>
+        <default>false</default>
+        <label>Product/Policy Cancellation</label>
+    </customValue>
+    <masterLabel>Recommendation for Action</masterLabel>
+    <sorted>true</sorted>
+</GlobalValueSet>

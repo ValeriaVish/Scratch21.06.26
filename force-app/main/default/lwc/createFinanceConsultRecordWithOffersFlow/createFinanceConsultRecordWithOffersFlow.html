@@ -1,0 +1,375 @@
+<template>
+    <div class="container" dir="rtl">
+        <!-- ═══ FORM STEP ═══ -->
+        <template lwc:if={isFormStep}>
+            <div class="card fade-in">
+                <div class="card-header">
+                    <div class="header-accent"></div>
+                    <div class="header-content">
+                        <div class="header-icon">
+                            <lightning-icon
+                                icon-name="utility:new"
+                                size="x-small"
+                                variant="inverse"
+                            ></lightning-icon>
+                        </div>
+                        <div>
+                            <h2 class="card-title">יצירת ליד חדש</h2>
+                            <p class="card-subtitle">
+                                מילוי פרטי הליד ויצירת הצעות
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <!-- Personal Info -->
+                    <div class="field-group">
+                        <label class="field-label required-label"
+                            >שם פרטי</label
+                        >
+                        <lightning-input
+                            type="text"
+                            value={firstName}
+                            onchange={handleFirstName}
+                            variant="label-hidden"
+                            placeholder="שם פרטי"
+                            class="styled-input"
+                        ></lightning-input>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label required-label"
+                            >שם משפחה</label
+                        >
+                        <lightning-input
+                            type="text"
+                            value={lastName}
+                            onchange={handleLastName}
+                            variant="label-hidden"
+                            placeholder="שם משפחה"
+                            class="styled-input"
+                        ></lightning-input>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field-group field-half">
+                            <label class="field-label required-label"
+                                >טלפון</label
+                            >
+                            <lightning-input
+                                type="tel"
+                                value={phone}
+                                onchange={handlePhone}
+                                variant="label-hidden"
+                                placeholder="050-0000000"
+                                class="styled-input"
+                            ></lightning-input>
+                        </div>
+                        <div class="field-group field-half">
+                            <label class="field-label required-label"
+                                >אימייל</label
+                            >
+                            <lightning-input
+                                type="email"
+                                value={email}
+                                onchange={handleEmail}
+                                variant="label-hidden"
+                                placeholder="email@example.com"
+                                class="styled-input"
+                            ></lightning-input>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label required-label"
+                            >מרכז רווח</label
+                        >
+                        <lightning-combobox
+                            name="profitCenter"
+                            label=""
+                            value={profitCenterId}
+                            placeholder="בחר מרכז רווח..."
+                            options={profitCenterOptions}
+                            onchange={handleProfitCenter}
+                            variant="label-hidden"
+                            class="styled-input"
+                        >
+                        </lightning-combobox>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label">תעודת זהות</label>
+                        <lightning-input
+                            type="text"
+                            value={nationalId}
+                            onchange={handleNationalId}
+                            variant="label-hidden"
+                            placeholder="מספר ת.ז."
+                            class="styled-input"
+                        ></lightning-input>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field-group field-half">
+                            <label class="field-label">תאריך הנפקה</label>
+                            <lightning-input
+                                type="date"
+                                value={issueDate}
+                                onchange={handleIssueDate}
+                                variant="label-hidden"
+                                class="styled-input"
+                            ></lightning-input>
+                        </div>
+                        <div class="field-group field-half">
+                            <label class="field-label">תאריך לידה</label>
+                            <lightning-input
+                                type="date"
+                                value={birthDate}
+                                onchange={handleBirthDate}
+                                variant="label-hidden"
+                                class="styled-input"
+                            ></lightning-input>
+                        </div>
+                    </div>
+
+                    <!-- Create Offers Toggle -->
+                    <div class="toggle-section">
+                        <label class="toggle-row">
+                            <input
+                                type="checkbox"
+                                checked={createOffers}
+                                onchange={handleCreateOffers}
+                                class="cb-hidden"
+                            />
+                            <span class="toggle-track">
+                                <span class="toggle-thumb"></span>
+                            </span>
+                            <span class="toggle-label">יצירת הצעות</span>
+                        </label>
+                    </div>
+
+                    <!-- Offers Selection -->
+                    <template lwc:if={showOffersSection}>
+                        <div class="offers-section fade-in">
+                            <p class="section-title">
+                                בחר סוגי הצעות
+                                <template lwc:if={selectedOffersCount}>
+                                    <span class="count-badge"
+                                        >{selectedOffersCount}</span
+                                    >
+                                </template>
+                            </p>
+                            <div class="offers-grid">
+                                <template
+                                    for:each={offersWithSelection}
+                                    for:item="ot"
+                                >
+                                    <div
+                                        key={ot.id}
+                                        class={ot.rowClass}
+                                        data-id={ot.id}
+                                        onclick={handleOfferToggle}
+                                    >
+                                        <span class="offer-name"
+                                            >{ot.name}</span
+                                        >
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="card-footer">
+                    <button
+                        class="btn-submit"
+                        onclick={handleSubmit}
+                        disabled={isSubmitDisabled}
+                    >
+                        <span>המשך</span>
+                    </button>
+                    <template lwc:if={isSubmitDisabled}>
+                        <p class="footer-hint">{submitHint}</p>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- ═══ DUPLICATES STEP ═══ -->
+        <template lwc:if={isDuplicatesStep}>
+            <div class="card fade-in">
+                <div class="card-header">
+                    <div class="header-accent warn-accent"></div>
+                    <div class="header-content">
+                        <div class="header-icon warn-icon">
+                            <lightning-icon
+                                icon-name="utility:warning"
+                                size="x-small"
+                                variant="inverse"
+                            ></lightning-icon>
+                        </div>
+                        <div>
+                            <h2 class="card-title">נמצאו רשומות קיימות</h2>
+                            <p class="card-subtitle">
+                                נמצאו לידים עם אותו מספר טלפון
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <!-- Existing records list -->
+                    <div class="dupes-list">
+                        <template for:each={duplicates} for:item="dupe">
+                            <div
+                                key={dupe.id}
+                                class="dupe-card"
+                                data-id={dupe.id}
+                            >
+                                <p class="dupe-name">{dupe.name}</p>
+                                <div class="dupe-details">
+                                    <template lwc:if={dupe.phone}
+                                        ><span>{dupe.phone}</span></template
+                                    >
+                                    <template lwc:if={dupe.email}
+                                        ><span>{dupe.email}</span></template
+                                    >
+                                    <template lwc:if={dupe.nationalId}
+                                        ><span
+                                            >{dupe.nationalId}</span
+                                        ></template
+                                    >
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Choice -->
+                    <div class="choice-section">
+                        <label class="choice-row">
+                            <input
+                                type="radio"
+                                name="dupeChoice"
+                                value="new"
+                                checked={isChoiceNew}
+                                onchange={handleDuplicateChoice}
+                                class="cb-hidden"
+                            />
+                            <span class="radio-custom"></span>
+                            <span>צור ליד חדש בכל זאת</span>
+                        </label>
+                        <label class="choice-row">
+                            <input
+                                type="radio"
+                                name="dupeChoice"
+                                value="existing"
+                                checked={isChoiceExisting}
+                                onchange={handleDuplicateChoice}
+                                class="cb-hidden"
+                            />
+                            <span class="radio-custom"></span>
+                            <span>השתמש ברשומה קיימת</span>
+                        </label>
+                    </div>
+
+                    <!-- Select existing -->
+                    <template lwc:if={isChoiceExisting}>
+                        <div class="existing-select fade-in">
+                            <template for:each={duplicates} for:item="dupe">
+                                <div
+                                    key={dupe.id}
+                                    class="selectable-card"
+                                    data-id={dupe.id}
+                                    onclick={handleSelectExisting}
+                                >
+                                    <span class="selectable-name"
+                                        >{dupe.name}</span
+                                    >
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="card-footer">
+                    <button
+                        class="btn-submit"
+                        onclick={handleDuplicateSubmit}
+                        disabled={isDuplicateSubmitDisabled}
+                    >
+                        <span>המשך</span>
+                    </button>
+                </div>
+            </div>
+        </template>
+
+        <!-- ═══ PROCESSING STEP ═══ -->
+        <template lwc:if={isProcessingStep}>
+            <div class="card fade-in center-card">
+                <div class="center-content">
+                    <div class="spinner-ring"></div>
+                    <h3 class="center-title">יוצר את הרשומות</h3>
+                    <p class="center-subtitle">אנא המתן...</p>
+                </div>
+            </div>
+        </template>
+
+        <!-- ═══ SUCCESS STEP ═══ -->
+        <template lwc:if={isSuccessStep}>
+            <div class="card fade-in center-card">
+                <div class="center-content">
+                    <div class="success-icon">
+                        <lightning-icon
+                            icon-name="utility:success"
+                            size="large"
+                        ></lightning-icon>
+                    </div>
+                    <h3 class="center-title success-color">
+                        הרשומה נוצרה בהצלחה!
+                    </h3>
+                    <p class="center-subtitle">הליד והצעות נוצרו במערכת</p>
+                    <div class="success-actions">
+                        <button
+                            class="btn-submit"
+                            onclick={handleNavigateToRecord}
+                        >
+                            <span>עבור לרשומה</span>
+                        </button>
+                        <button class="btn-outline" onclick={handleReset}>
+                            <lightning-icon
+                                icon-name="utility:add"
+                                size="xx-small"
+                            ></lightning-icon>
+                            <span>יצירת ליד נוסף</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- ═══ ERROR STEP ═══ -->
+        <template lwc:if={isErrorStep}>
+            <div class="card fade-in center-card">
+                <div class="center-content">
+                    <div class="error-icon-wrap">
+                        <lightning-icon
+                            icon-name="utility:warning"
+                            size="large"
+                        ></lightning-icon>
+                    </div>
+                    <h3 class="center-title error-color">אירעה שגיאה</h3>
+                    <div class="error-detail">{errorMessage}</div>
+                    <button class="btn-submit" onclick={handleRetry}>
+                        <lightning-icon
+                            icon-name="utility:refresh"
+                            size="xx-small"
+                            variant="inverse"
+                        ></lightning-icon>
+                        <span>חזור לטופס</span>
+                    </button>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

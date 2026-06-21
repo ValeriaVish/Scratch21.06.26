@@ -1,0 +1,135 @@
+<template>
+    <template lwc:if={isCarOffer}>
+        <lightning-card title="העדר תביעות" icon-name="standard:file">
+            <div class="slds-var-p-around_medium">
+                <template lwc:if={isLoading}>
+                    <div class="slds-is-relative slds-var-p-vertical_large">
+                        <lightning-spinner alternative-text="שולח בקשה..." size="small"></lightning-spinner>
+                        <p class="slds-text-body_small slds-text-align_center slds-var-m-top_large">שולח בקשה לקבלת מסמך העדר תביעות...</p>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <lightning-button
+                        variant="brand"
+                        label="בקש העדר תביעות"
+                        icon-name="utility:file"
+                        onclick={handleOpenModal}
+                    ></lightning-button>
+                    <template lwc:if={statusMessage}>
+                        <div class={statusClass}>
+                            {statusMessage}
+                        </div>
+                    </template>
+
+                    <!-- Received documents -->
+                    <template lwc:if={hasFiles}>
+                        <div class="slds-var-m-top_medium">
+                            <p class="slds-text-title_caps slds-var-m-bottom_x-small" style="color:#444;">מסמכים שהתקבלו</p>
+                            <template for:each={files} for:item="file">
+                                <div key={file.documentId} class="file-row">
+                                    <lightning-icon icon-name="doctype:pdf" size="small"></lightning-icon>
+                                    <button
+                                        class="file-link"
+                                        data-id={file.documentId}
+                                        onclick={handlePreviewFile}
+                                    >{file.title}</button>
+                                    <span class="file-date">{file.formattedDate}</span>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </template>
+            </div>
+        </lightning-card>
+
+        <template lwc:if={isModalOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button
+                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="סגור"
+                            onclick={handleCloseModal}
+                        >
+                            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        </button>
+                        <h2 class="slds-text-heading_medium">פרטי בקשה — העדר תביעות</h2>
+                    </header>
+
+                    <div class="slds-modal__content slds-var-p-around_medium">
+                        <p class="slds-text-body_small slds-var-m-bottom_medium hint-text">
+                            בדוק את הפרטים שמולאו אוטומטית ועדכן אם נדרש לפני שליחת הבקשה.
+                        </p>
+                        <div class="slds-grid slds-wrap slds-gutters_small">
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input
+                                    label="תעודת זהות"
+                                    value={formData.idNumber}
+                                    data-field="idNumber"
+                                    onchange={handleFieldChange}
+                                    required
+                                ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input
+                                    label="שם מלא"
+                                    value={formData.fullName}
+                                    data-field="fullName"
+                                    onchange={handleFieldChange}
+                                    required
+                                ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input
+                                    label="תאריך לידה (DD/MM/YYYY)"
+                                    value={formData.birthDate}
+                                    data-field="birthDate"
+                                    onchange={handleFieldChange}
+                                    placeholder="31/12/1990"
+                                    required
+                                ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input
+                                    label="תאריך הנפקת ת&quot;ז (DD/MM/YYYY)"
+                                    value={formData.issueDate}
+                                    data-field="issueDate"
+                                    onchange={handleFieldChange}
+                                    placeholder="01/01/2020"
+                                    required
+                                ></lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input
+                                    label="מספר רכב"
+                                    value={formData.carNumber}
+                                    data-field="carNumber"
+                                    onchange={handleFieldChange}
+                                    required
+                                ></lightning-input>
+                            </div>
+                        </div>
+                        <template lwc:if={modalError}>
+                            <div class="slds-var-m-top_small error-msg">{modalError}</div>
+                        </template>
+                    </div>
+
+                    <footer class="slds-modal__footer">
+                        <lightning-button
+                            variant="neutral"
+                            label="ביטול"
+                            onclick={handleCloseModal}
+                        ></lightning-button>
+                        <lightning-button
+                            variant="brand"
+                            label="שלח בקשה"
+                            onclick={handleSubmit}
+                            disabled={isSubmitting}
+                        ></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </template>
+</template>

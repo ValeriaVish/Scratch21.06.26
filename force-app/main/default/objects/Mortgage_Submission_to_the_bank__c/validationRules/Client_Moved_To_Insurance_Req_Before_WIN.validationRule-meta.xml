@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Client_Moved_To_Insurance_Req_Before_WIN</fullName>
+    <active>true</active>
+    <description>It is mandatory to fill in the field &quot;Are mortgage insurances required?&quot; of some value</description>
+    <errorConditionFormula>ISPICKVAL(Are_mortgage_insurances_required__c , &quot;&quot;)&amp;&amp; ISPICKVAL(Bid_Status__c , &quot;won&quot;)</errorConditionFormula>
+    <errorDisplayField>Are_mortgage_insurances_required__c</errorDisplayField>
+    <errorMessage>It is mandatory to fill in the field &quot;Are mortgage insurances required?&quot; of some value</errorMessage>
+</ValidationRule>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Status__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Sub Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Status__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Checking Information</fullName>
+                <default>false</default>
+                <label>Checking Information</label>
+            </value>
+            <value>
+                <fullName>Waiting for Customer&apos;s Response</fullName>
+                <default>false</default>
+                <label>Waiting for Customer&apos;s Response</label>
+            </value>
+            <value>
+                <fullName>Waiting for Production Review</fullName>
+                <default>false</default>
+                <label>Waiting for Production Review</label>
+            </value>
+            <value>
+                <fullName>Waiting for Cancellation Review</fullName>
+                <default>false</default>
+                <label>Waiting for Cancellation Review</label>
+            </value>
+            <value>
+                <fullName>Waiting for Information Completion</fullName>
+                <default>false</default>
+                <label>Waiting for Information Completion</label>
+            </value>
+            <value>
+                <fullName>Waiting for Customer&apos;s Signature</fullName>
+                <default>false</default>
+                <label>Waiting for Customer&apos;s Signature</label>
+            </value>
+            <value>
+                <fullName>Get Back to the Customer</fullName>
+                <default>false</default>
+                <label>Get Back to the Customer</label>
+            </value>
+            <value>
+                <fullName>Schedule a Meeting with the Customer</fullName>
+                <default>false</default>
+                <label>Schedule a Meeting with the Customer</label>
+            </value>
+            <value>
+                <fullName>Meeting Scheduled</fullName>
+                <default>false</default>
+                <label>Meeting Scheduled</label>
+            </value>
+            <value>
+                <fullName>No Answer</fullName>
+                <default>false</default>
+                <label>No Answer</label>
+            </value>
+            <value>
+                <fullName>Denying Contact</fullName>
+                <default>false</default>
+                <label>Denying Contact</label>
+            </value>
+            <value>
+                <fullName>Invalid Number</fullName>
+                <default>false</default>
+                <label>Invalid Number</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>Checking Information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>Waiting for Customer&apos;s Response</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>Waiting for Production Review</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>Waiting for Cancellation Review</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>Waiting for Information Completion</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>Waiting for Customer&apos;s Signature</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>Get Back to the Customer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>Schedule a Meeting with the Customer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <valueName>Meeting Scheduled</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <valueName>No Answer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <valueName>Denying Contact</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Process</controllingFieldValue>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <valueName>Invalid Number</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

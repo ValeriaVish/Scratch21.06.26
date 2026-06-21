@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Address__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <formula>Bank_Account__r.BillingCountry +&apos; &apos;+  Bank_Account__r.BillingCity +&apos; &apos; +Bank_Account__r.BillingStreet +&apos; &apos;+ Bank_Account__r.BillingPostalCode</formula>
+    <label>Address</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

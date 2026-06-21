@@ -1,0 +1,31 @@
+/* Provident Fund Calculator Form Styles */
+
+/* Field wrapper: transparent inline-start border by default, transitions to amber when changed */
+.field-wrapper {
+    position: relative;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+    border-inline-start: 3px solid transparent;
+    padding-inline-start: 8px;
+    border-radius: 4px;
+}
+
+.field-changed {
+    border-inline-start-color: #d97706;
+    background-color: rgba(217, 119, 6, 0.04);
+}
+
+/* Brief green flash when a field is reverted — applied transiently via JS */
+@keyframes revert-flash {
+    0% {
+        background-color: rgba(34, 197, 94, 0.15);
+    }
+    100% {
+        background-color: transparent;
+    }
+}
+
+.field-reverted {
+    animation: revert-flash 0.45s ease-out forwards;
+}

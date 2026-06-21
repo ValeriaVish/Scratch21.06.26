@@ -1,0 +1,200 @@
+<template>
+    <div class="settings-panel" dir="rtl">
+        <!-- Header -->
+        <div class="panel-header">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <lightning-icon
+                        icon-name="standard:user"
+                        size="medium"
+                    ></lightning-icon>
+                </div>
+                <div>
+                    <h2 class="user-name">{userName}</h2>
+                    <p class="user-email">{userEmail}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Connection Status -->
+        <div class="panel-section">
+            <h3 class="section-title">
+                <lightning-icon
+                    icon-name="utility:connected_apps"
+                    size="xx-small"
+                    class="section-icon"
+                ></lightning-icon>
+                סטטוס חיבורים
+            </h3>
+            <div class="connections-grid">
+                <div class="connection-item">
+                    <span class="connection-label">מרכז רווח</span>
+                    <template lwc:if={profitCenterConnected}>
+                        <span class="status-badge status-connected"
+                            >{profitCenterStatusLabel}</span
+                        >
+                    </template>
+                    <template lwc:else>
+                        <div class="profit-center-select">
+                            <lightning-combobox
+                                label=""
+                                placeholder="בחר מרכז רווח..."
+                                options={agencyOptions}
+                                onchange={handleProfitCenterChange}
+                                variant="label-hidden"
+                            ></lightning-combobox>
+                        </div>
+                    </template>
+                </div>
+                <div class="connection-item">
+                    <span class="connection-label">חיבור למסלקה</span>
+                    <span class={mislakaStatusClass}>{mislakaStatusLabel}</span>
+                </div>
+                <div class="connection-item">
+                    <span class="connection-label">חיבור להר הביטוח</span>
+                    <span class={harHabituchStatusClass}
+                        >{harHabituchStatusLabel}</span
+                    >
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Mislaka Details (Collapsible) -->
+        <div class="panel-section">
+            <div
+                class="section-header section-header-clickable"
+                onclick={handleToggleExpand}
+            >
+                <h3 class="section-title">
+                    <lightning-icon
+                        icon-name={expandIcon}
+                        size="xx-small"
+                        class="section-icon"
+                    ></lightning-icon>
+                    פרטי מסלקה וסוכנות
+                </h3>
+                <template lwc:if={isExpanded}>
+                    <template lwc:if={isEditing}>
+                        <div class="section-actions">
+                            <button class="btn-cancel" onclick={handleCancel}>
+                                ביטול
+                            </button>
+                            <button
+                                class="btn-save"
+                                onclick={handleSave}
+                                disabled={isSaving}
+                            >
+                                <template lwc:if={isSaving}>
+                                    <lightning-spinner
+                                        alternative-text="שומר"
+                                        size="small"
+                                    ></lightning-spinner>
+                                </template>
+                                <template lwc:else>שמור</template>
+                            </button>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <button class="btn-edit" onclick={handleEdit}>
+                            <lightning-icon
+                                icon-name="utility:edit"
+                                size="xx-small"
+                            ></lightning-icon>
+                            <span>עריכה</span>
+                        </button>
+                    </template>
+                </template>
+            </div>
+
+            <template lwc:if={isExpanded}>
+                <div class="fields-grid">
+                    <template for:each={fields} for:item="field">
+                        <div class="field-item" key={field.key}>
+                            <div class="field-icon-wrap">
+                                <lightning-icon
+                                    icon-name={field.icon}
+                                    size="xx-small"
+                                ></lightning-icon>
+                            </div>
+                            <div class="field-content">
+                                <span class="field-label">{field.label}</span>
+                                <template lwc:if={isEditing}>
+                                    <input
+                                        type="text"
+                                        class="field-input"
+                                        value={field.value}
+                                        data-field={field.key}
+                                        onchange={handleChange}
+                                    />
+                                </template>
+                                <template lwc:else>
+                                    <span class="field-value">
+                                        <template lwc:if={field.value}
+                                            >{field.value}</template
+                                        >
+                                        <template lwc:else
+                                            ><em class="empty-value"
+                                                >לא הוגדר</em
+                                            ></template
+                                        >
+                                    </span>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+
+        <!-- Section: Agency License Upload -->
+        <div class="panel-section">
+            <h3 class="section-title">
+                <lightning-icon
+                    icon-name="utility:file"
+                    size="xx-small"
+                    class="section-icon"
+                ></lightning-icon>
+                רישיון סוכן
+            </h3>
+            <div class="license-section">
+                <template lwc:if={hasLicenseFile}>
+                    <div class="license-file-info">
+                        <lightning-icon
+                            icon-name="doctype:pdf"
+                            size="small"
+                        ></lightning-icon>
+                        <div class="license-file-details">
+                            <span class="license-file-name"
+                                >{licenseFileName}</span
+                            >
+                            <span class="license-file-date"
+                                >הועלה: {licenseFileDate}</span
+                            >
+                        </div>
+                        <button
+                            class="btn-reupload"
+                            onclick={handleRemoveLicense}
+                        >
+                            <lightning-icon
+                                icon-name="utility:refresh"
+                                size="xx-small"
+                            ></lightning-icon>
+                            <span>החלף קובץ</span>
+                        </button>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <div class="upload-area">
+                        <lightning-file-upload
+                            label="העלאת רישיון סוכן"
+                            name="licenseFile"
+                            accept={acceptedFormats}
+                            record-id={userId}
+                            onuploadfinished={handleUploadFinished}
+                        ></lightning-file-upload>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

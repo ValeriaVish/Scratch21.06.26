@@ -1,0 +1,968 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Life_Policy_to_Collection</name>
+        <label>Assign Life Policy to Collection</label>
+        <locationX>402</locationX>
+        <locationY>1106</locationY>
+        <assignmentItems>
+            <assignToReference>LifePoliciesCollection</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>LifePolicyVar</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Throug_Repeater</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Life_Policy_to_Collection2</name>
+        <label>Assign Life Policy to Collection</label>
+        <locationX>666</locationX>
+        <locationY>1214</locationY>
+        <assignmentItems>
+            <assignToReference>LifePoliciesCollection</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>LifePolicyVar</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Throug_Repeater</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_New_Life_Policy_to_Create</name>
+        <label>Assign New Life Policy to Create</label>
+        <locationX>666</locationX>
+        <locationY>1106</locationY>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Insured_Person__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Create_New_Client</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Policy_Number__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Throug_Repeater.Policy_Number_text</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Premium__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Throug_Repeater.Premium</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>LifePolicyNameNewClient</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Life_Policy_to_Collection2</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_New_Life_Policy_to_Create2</name>
+        <label>Assign New Life Policy to Create</label>
+        <locationX>402</locationX>
+        <locationY>998</locationY>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Insured_Person__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Client_if_Exist.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Policy_Number__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Throug_Repeater.Policy_Number_text</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Premium__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Throug_Repeater.Premium</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>LifePolicyNameExistClient</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Life_Policy_to_Collection</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_New_Life_Policy_to_Create_default_Values</name>
+        <label>Assign New Life Policy to Create default Values</label>
+        <locationX>314</locationX>
+        <locationY>566</locationY>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.RecordTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Life_Policy_Record_Type.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Account__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Account__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Account__r.Owner.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Actual_Accumulation__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Actual_Accumulation__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Actual_One_Time_Deposit__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Actual_One_Time_Deposit__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Actual_Ongoing_Deposit__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Actual_Ongoing_Deposit__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Actual_Pension_Transfers__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Actual_Pension_Transfers__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Agent_Number__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Agent_Number__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Agent__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Agent__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Carrier__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Insurance_Company__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Category__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Category__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.First_Joining_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Effective_Date__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Household__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Account__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Insurance_Company__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Insurance_Company__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Life_Application__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Mortgage_Bank__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Mortgage_Bank__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Offer__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Offer__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Profit_Center__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Profit_Center__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Report_Category_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Report_Category_Type__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Sell_Rep__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.Sales_Representative__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>LifePolicyVar.Source__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>From Application</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Throug_Repeater</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_if_Client_Already_Exist</name>
+        <label>Check if Client Already Exist</label>
+        <locationX>534</locationX>
+        <locationY>890</locationY>
+        <defaultConnector>
+            <targetReference>Create_New_Client</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>New Client</defaultConnectorLabel>
+        <rules>
+            <name>Client_Already_Exist</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Client_if_Exist.Id</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_New_Life_Policy_to_Create2</targetReference>
+            </connector>
+            <label>Client Already Exist</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_There_are_Life_Policies_to_Create</name>
+        <label>Check if There are Life Policies to Create</label>
+        <locationX>314</locationX>
+        <locationY>1622</locationY>
+        <defaultConnectorLabel>End</defaultConnectorLabel>
+        <rules>
+            <name>There_are_Life_Policies_to_Create</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>LifePoliciesCollection</leftValueReference>
+                <operator>IsEmpty</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_New_Life_Policies</targetReference>
+            </connector>
+            <label>There are Life Policies to Create</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>LifePolicyNameExistClient</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+    {!Get_Life_Policy_Record_Type.Name},
+    &quot;Business&quot;, &quot;עסק&quot;,
+    &quot;Car&quot;, &quot;רכב&quot;,
+    &quot;Critical Illness Insurance&quot;, &quot;מחלות קשות&quot;,
+    &quot;Investment Portfolio&quot;, &quot;תיק השקעות&quot;,
+    &quot;Collateralized Risk&quot;, &quot;ריסק משועבד&quot;,
+    &quot;Education Fund&quot;, &quot;קרן השתלמות&quot;,
+    &quot;Health Critical Illness Insurance&quot;, &quot;בריאות + מחלות קשות&quot;,
+    &quot;Cancer Compensation&quot;, &quot;פיצוי סרטן&quot;,
+    &quot;Executive Insurance&quot;, &quot;ביטוח מנהלים&quot;,
+    &quot;Fund Consolidation&quot;, &quot;איחוד קופות&quot;,
+    &quot;Health&quot;, &quot;בריאות&quot;,
+    &quot;Home&quot;, &quot;דירה&quot;,
+    &quot;Insurance Umbrella&quot;, &quot;מטריה ביטוחית&quot;,
+    &quot;Investment Provident Fund&quot;, &quot;גמל להשקעה&quot;,
+    &quot;Loans&quot;, &quot;הלוואות&quot;,
+    &quot;Long-Term Care Insurance&quot;, &quot;ביטוח סיעודי&quot;,
+    &quot;Loss of Working Capacity&quot;, &quot;אובדן כושר עבודה&quot;,
+    &quot;Pension Fund&quot;, &quot;קרן פנסיה&quot;,
+    &quot;Mortgage Risk&quot;, &quot;ריסק משכנתא&quot;,
+    &quot;Personal Accident Insurance&quot;, &quot;תאונות אישיות&quot;,
+    &quot;Provident Funds&quot;, &quot;גמל&quot;,
+    &quot;Savings Policies&quot;, &quot;פוליסות חיסכון&quot;,
+    &quot;Savings Plan&quot;, &quot;תוכנית חיסכון&quot;,
+    &quot;Service Letters&quot;, &quot;כתב שירות&quot;, 
+    &quot;Risk&quot;, &quot;ריסק&quot;,
+    &quot;Child Savings Plan Policy&quot;, &quot;פוליסת חסכון לילד&quot;,
+    &quot;Collective Health Policy&quot;, &quot;פוליסת בריאות קולקטיבי&quot;,
+    &quot;Collective Master Health Policy&quot;, &quot;פוליסת בריאות קולקטיבי (מאסטר)&quot;,
+    &quot;Collective Risk Policy&quot;, &quot;פוליסת ריסק קולקטיב&quot;,
+    &quot;Elementary&quot;, &quot;אלמנטרי&quot;,
+    &quot;Health 365 Policy&quot;, &quot;פוליסת ביטוח 365&quot;,
+    &quot;Individual Care Policy&quot;, &quot;פוליסת בריאות&quot;,
+    &quot;Individual Disability Policy&quot;, &quot;פוליסת נכות&quot;,
+    &quot;Individual Executive Insurance Policy&quot;, &quot;פוליסת מנהלים&quot;,
+    &quot;Individual Health Policy&quot;, &quot;פוליסת ביטוח לפרט&quot;,
+    &quot;Individual Insurance Policy&quot;, &quot;פוליסת ביטוח פרט&quot;,
+    &quot;Individual Life Policy&quot;, &quot;פוליסת פרט חיים&quot;,
+    &quot;Individual Pension Policy&quot;, &quot;פוליסת פנסיה לפרט&quot;,
+    &quot;Individual Serious Illness Policy&quot;, &quot;פוליסת מחלות קשות לפרט&quot;,
+    &quot;Individual STD Policy&quot;, &quot;פוליסת פרט למחלות מין&quot;,
+    &quot;Individual Education Fund Policy&quot;, &quot;פוליסת פרט עבור השכלה&quot;,
+    &quot;Investment Fund Policy&quot;, &quot;פוליסה להשקעה&quot;,
+    &quot;Investment Provident Fund Policy&quot;, &quot;פוליסה לקופות גמל להשקעה&quot;,
+    &quot;Life&quot;, &quot;חיים&quot;,
+    &quot;Managed Portfolio&quot;, &quot;תיק מנוהל&quot;,
+    &quot;Mortgage Risk Policy&quot;, &quot;פוליסת ריסק משכנתא&quot;,
+    &quot;Pension&quot;, &quot;פנסיה&quot;,
+    &quot;Prat&quot;, &quot;פרט&quot;,
+    &quot;Provident Fund Policy&quot;, &quot;פוליסת קופות גמל&quot;,
+    &quot;Real Estate Insurance Policy&quot;, &quot;פוליסת נדל\&quot;ן&quot;,
+    &quot;Savings Plan Policy&quot;, &quot;פוליסת חיסכון&quot;,
+    {!Get_Life_Policy_Record_Type.Name}
+)
+&amp; &quot; - &quot; &amp; {!Get_Client_if_Exist.FirstName}  &amp; &quot; &quot; &amp; {!Get_Client_if_Exist.LastName}</expression>
+    </formulas>
+    <formulas>
+        <name>LifePolicyNameNewClient</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+    {!Get_Life_Policy_Record_Type.Name},
+    &quot;Business&quot;, &quot;עסק&quot;,
+    &quot;Car&quot;, &quot;רכב&quot;,
+    &quot;Critical Illness Insurance&quot;, &quot;מחלות קשות&quot;,
+    &quot;Investment Portfolio&quot;, &quot;תיק השקעות&quot;,
+    &quot;Collateralized Risk&quot;, &quot;ריסק משועבד&quot;,
+    &quot;Education Fund&quot;, &quot;קרן השתלמות&quot;,
+    &quot;Health Critical Illness Insurance&quot;, &quot;בריאות + מחלות קשות&quot;,
+    &quot;Cancer Compensation&quot;, &quot;פיצוי סרטן&quot;,
+    &quot;Executive Insurance&quot;, &quot;ביטוח מנהלים&quot;,
+    &quot;Fund Consolidation&quot;, &quot;איחוד קופות&quot;,
+    &quot;Health&quot;, &quot;בריאות&quot;,
+    &quot;Home&quot;, &quot;דירה&quot;,
+    &quot;Insurance Umbrella&quot;, &quot;מטריה ביטוחית&quot;,
+    &quot;Investment Provident Fund&quot;, &quot;גמל להשקעה&quot;,
+    &quot;Loans&quot;, &quot;הלוואות&quot;,
+    &quot;Long-Term Care Insurance&quot;, &quot;ביטוח סיעודי&quot;,
+    &quot;Loss of Working Capacity&quot;, &quot;אובדן כושר עבודה&quot;,
+    &quot;Pension Fund&quot;, &quot;קרן פנסיה&quot;,
+    &quot;Mortgage Risk&quot;, &quot;ריסק משכנתא&quot;,
+    &quot;Personal Accident Insurance&quot;, &quot;תאונות אישיות&quot;,
+    &quot;Provident Funds&quot;, &quot;גמל&quot;,
+    &quot;Savings Policies&quot;, &quot;פוליסות חיסכון&quot;,
+    &quot;Savings Plan&quot;, &quot;תוכנית חיסכון&quot;,
+    &quot;Service Letters&quot;, &quot;כתב שירות&quot;, 
+    &quot;Risk&quot;, &quot;ריסק&quot;,
+    &quot;Child Savings Plan Policy&quot;, &quot;פוליסת חסכון לילד&quot;,
+    &quot;Collective Health Policy&quot;, &quot;פוליסת בריאות קולקטיבי&quot;,
+    &quot;Collective Master Health Policy&quot;, &quot;פוליסת בריאות קולקטיבי (מאסטר)&quot;,
+    &quot;Collective Risk Policy&quot;, &quot;פוליסת ריסק קולקטיב&quot;,
+    &quot;Elementary&quot;, &quot;אלמנטרי&quot;,
+    &quot;Health 365 Policy&quot;, &quot;פוליסת ביטוח 365&quot;,
+    &quot;Individual Care Policy&quot;, &quot;פוליסת בריאות&quot;,
+    &quot;Individual Disability Policy&quot;, &quot;פוליסת נכות&quot;,
+    &quot;Individual Executive Insurance Policy&quot;, &quot;פוליסת מנהלים&quot;,
+    &quot;Individual Health Policy&quot;, &quot;פוליסת ביטוח לפרט&quot;,
+    &quot;Individual Insurance Policy&quot;, &quot;פוליסת ביטוח פרט&quot;,
+    &quot;Individual Life Policy&quot;, &quot;פוליסת פרט חיים&quot;,
+    &quot;Individual Pension Policy&quot;, &quot;פוליסת פנסיה לפרט&quot;,
+    &quot;Individual Serious Illness Policy&quot;, &quot;פוליסת מחלות קשות לפרט&quot;,
+    &quot;Individual STD Policy&quot;, &quot;פוליסת פרט למחלות מין&quot;,
+    &quot;Individual Education Fund Policy&quot;, &quot;פוליסת פרט עבור השכלה&quot;,
+    &quot;Investment Fund Policy&quot;, &quot;פוליסה להשקעה&quot;,
+    &quot;Investment Provident Fund Policy&quot;, &quot;פוליסה לקופות גמל להשקעה&quot;,
+    &quot;Life&quot;, &quot;חיים&quot;,
+    &quot;Managed Portfolio&quot;, &quot;תיק מנוהל&quot;,
+    &quot;Mortgage Risk Policy&quot;, &quot;פוליסת ריסק משכנתא&quot;,
+    &quot;Pension&quot;, &quot;פנסיה&quot;,
+    &quot;Prat&quot;, &quot;פרט&quot;,
+    &quot;Provident Fund Policy&quot;, &quot;פוליסת קופות גמל&quot;,
+    &quot;Real Estate Insurance Policy&quot;, &quot;פוליסת נדל\&quot;ן&quot;,
+    &quot;Savings Plan Policy&quot;, &quot;פוליסת חיסכון&quot;,
+    {!Get_Life_Policy_Record_Type.Name}
+)
+&amp; &quot; - &quot; &amp; {!Loop_Throug_Repeater.First_Name}  &amp; &quot; &quot; &amp; {!Loop_Throug_Repeater.Last_Name}</expression>
+    </formulas>
+    <interviewLabel>Application - Link Policies to the Application {!$Flow.CurrentDateTime}</interviewLabel>
+    <isTemplate>true</isTemplate>
+    <label>Application - Link Policies to the Application</label>
+    <loops>
+        <name>Loop_Throug_Repeater</name>
+        <label>Loop Throug Repeater</label>
+        <locationX>314</locationX>
+        <locationY>674</locationY>
+        <collectionReference>NewPolicyRepeater.AllItems</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Get_Client_if_Exist</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Check_if_There_are_Life_Policies_to_Create</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>Create_New_Client</name>
+        <label>Create New Client</label>
+        <locationX>666</locationX>
+        <locationY>998</locationY>
+        <connector>
+            <targetReference>Assign_New_Life_Policy_to_Create</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_Records2</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>Get_Triggered_Application.Account__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Email</field>
+            <value>
+                <elementReference>Get_Triggered_Application.Insured_Person__r.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>FirstName</field>
+            <value>
+                <elementReference>Loop_Throug_Repeater.First_Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Id_Type__c</field>
+            <value>
+                <stringValue>Id</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>LastName</field>
+            <value>
+                <elementReference>Loop_Throug_Repeater.Last_Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>MailingCity</field>
+            <value>
+                <elementReference>Get_Triggered_Application.Insured_Person__r.MailingCity</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>MailingCountry</field>
+            <value>
+                <elementReference>Get_Triggered_Application.Insured_Person__r.MailingCountry</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>MailingState</field>
+            <value>
+                <elementReference>Get_Triggered_Application.Insured_Person__r.MailingState</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>MailingStreet</field>
+            <value>
+                <elementReference>Get_Triggered_Application.Insured_Person__r.MailingStreet</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>MobilePhone</field>
+            <value>
+                <elementReference>Get_Triggered_Application.Insured_Person__r.MobilePhone</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>National_ID__c</field>
+            <value>
+                <elementReference>Loop_Throug_Repeater.National_Id_text</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Triggered_Application.Account__r.Owner.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Profit_Center__c</field>
+            <value>
+                <elementReference>Get_Triggered_Application.Profit_Center__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Get_Client_Record_Type.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_New_Life_Policies</name>
+        <label>Create New Life Policies</label>
+        <locationX>50</locationX>
+        <locationY>1730</locationY>
+        <faultConnector>
+            <targetReference>Roll_Back_Records</targetReference>
+        </faultConnector>
+        <inputReference>LifePoliciesCollection</inputReference>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Client_if_Exist</name>
+        <label>Get Client if Exist</label>
+        <locationX>534</locationX>
+        <locationY>782</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_if_Client_Already_Exist</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Client_Record_Type.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>FirstName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Loop_Throug_Repeater.First_Name</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>LastName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Loop_Throug_Repeater.Last_Name</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>National_ID__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Loop_Throug_Repeater.National_Id_text</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>National_ID__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Client_Record_Type</name>
+        <label>Get Client Record Type</label>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Life_Policy_Record_Type</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error_Screen2</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Contact</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Client</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Life_Policy_Record_Type</name>
+        <label>Get Life Policy Record Type</label>
+        <locationX>314</locationX>
+        <locationY>458</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_New_Life_Policy_to_Create_default_Values</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ProFin__Life_Policy__c</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Triggered_Application.RecordType.DeveloperName</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Triggered_Application</name>
+        <label>Get Triggered Application</label>
+        <locationX>314</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Policies</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Life_Application__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordRollbacks>
+        <name>Roll_Back_Records</name>
+        <label>Roll Back Records</label>
+        <locationX>314</locationX>
+        <locationY>1838</locationY>
+        <connector>
+            <targetReference>Error_Screen4</targetReference>
+        </connector>
+    </recordRollbacks>
+    <recordRollbacks>
+        <name>Roll_Back_Records2</name>
+        <label>Roll Back Records</label>
+        <locationX>930</locationX>
+        <locationY>1106</locationY>
+        <connector>
+            <targetReference>Error_Screen3</targetReference>
+        </connector>
+    </recordRollbacks>
+    <screens>
+        <name>Error_Screen</name>
+        <label>Error Screen</label>
+        <locationX>842</locationX>
+        <locationY>566</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>displayError</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 16px; color: rgb(244, 7, 7);&quot;&gt;{!$Flow.FaultMessage}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Error_Screen2</name>
+        <label>Error Screen</label>
+        <locationX>1106</locationX>
+        <locationY>458</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>Copy_1_of_displayError</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 16px; color: rgb(244, 7, 7);&quot;&gt;{!$Flow.FaultMessage}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Error_Screen3</name>
+        <label>Error Screen</label>
+        <locationX>930</locationX>
+        <locationY>1214</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>Copy_2_of_displayError</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 16px; color: rgb(244, 7, 7);&quot;&gt;{!$Flow.FaultMessage}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Error_Screen4</name>
+        <label>Error Screen</label>
+        <locationX>314</locationX>
+        <locationY>1946</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>Copy_3_of_displayError</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 16px; color: rgb(244, 7, 7);&quot;&gt;{!$Flow.FaultMessage}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Policies</name>
+        <label>Policies</label>
+        <locationX>314</locationX>
+        <locationY>242</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Get_Client_Record_Type</targetReference>
+        </connector>
+        <fields>
+            <name>NewPolicyRepeater</name>
+            <fieldType>Repeater</fieldType>
+            <fields>
+                <name>Policy_Number_text</name>
+                <dataType>String</dataType>
+                <fieldText>Policy Number</fieldText>
+                <fieldType>InputField</fieldType>
+                <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                <isRequired>true</isRequired>
+                <styleProperties>
+                    <verticalAlignment>
+                        <stringValue>top</stringValue>
+                    </verticalAlignment>
+                    <width>
+                        <stringValue>12</stringValue>
+                    </width>
+                </styleProperties>
+            </fields>
+            <fields>
+                <name>Premium</name>
+                <dataType>Number</dataType>
+                <fieldText>Premium</fieldText>
+                <fieldType>InputField</fieldType>
+                <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                <isRequired>true</isRequired>
+                <scale>0</scale>
+                <styleProperties>
+                    <verticalAlignment>
+                        <stringValue>top</stringValue>
+                    </verticalAlignment>
+                    <width>
+                        <stringValue>12</stringValue>
+                    </width>
+                </styleProperties>
+            </fields>
+            <fields>
+                <name>First_Name</name>
+                <dataType>String</dataType>
+                <fieldText>First Name</fieldText>
+                <fieldType>InputField</fieldType>
+                <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                <isRequired>true</isRequired>
+                <styleProperties>
+                    <verticalAlignment>
+                        <stringValue>top</stringValue>
+                    </verticalAlignment>
+                    <width>
+                        <stringValue>12</stringValue>
+                    </width>
+                </styleProperties>
+            </fields>
+            <fields>
+                <name>Last_Name</name>
+                <dataType>String</dataType>
+                <defaultValue>
+                    <elementReference>Get_Triggered_Application.Insured_Person__r.LastName</elementReference>
+                </defaultValue>
+                <fieldText>Last Name</fieldText>
+                <fieldType>InputField</fieldType>
+                <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                <isRequired>true</isRequired>
+                <styleProperties>
+                    <verticalAlignment>
+                        <stringValue>top</stringValue>
+                    </verticalAlignment>
+                    <width>
+                        <stringValue>12</stringValue>
+                    </width>
+                </styleProperties>
+            </fields>
+            <fields>
+                <name>National_Id_text</name>
+                <dataType>String</dataType>
+                <fieldText>National Id</fieldText>
+                <fieldType>InputField</fieldType>
+                <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                <isRequired>true</isRequired>
+                <styleProperties>
+                    <verticalAlignment>
+                        <stringValue>top</stringValue>
+                    </verticalAlignment>
+                    <width>
+                        <stringValue>12</stringValue>
+                    </width>
+                </styleProperties>
+            </fields>
+            <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Create New Policies</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Triggered_Application</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>LifePoliciesCollection</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Life_Policy__c</objectType>
+    </variables>
+    <variables>
+        <name>LifePolicyVar</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Life_Policy__c</objectType>
+    </variables>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

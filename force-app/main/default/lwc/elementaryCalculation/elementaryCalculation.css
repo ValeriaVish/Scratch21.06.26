@@ -1,0 +1,221 @@
+/* newElementaryProductForm.css */
+
+/* ---------- base + theme ---------- */
+:host {
+    --nepf-radius: 14px;
+    --nepf-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    --nepf-shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.1);
+    --nepf-accent: #0176d3; /* SLDS brand blue */
+    --nepf-accent-2: #32b5e6; /* lighter teal/blue */
+    --nepf-bg: #ffffff;
+    --nepf-header: #f3f6f9;
+    --nepf-border: #e5e7eb;
+    --nepf-text-muted: #5f6a7a;
+    /* כותרת (header) */
+    --slds-c-accordion-summary-color-background: #f3f4f6; /* האפור של הכותרת */
+    --slds-c-accordion-summary-text-color: #1f2937; /* טקסט כהה */
+    --slds-c-accordion-summary-font-weight: 600;
+    --slds-c-accordion-summary-padding-block-start: 0.75rem;
+    --slds-c-accordion-summary-padding-block-end: 0.75rem;
+    --slds-c-accordion-summary-padding-inline-start: 1rem;
+    --slds-c-accordion-summary-padding-inline-end: 1rem;
+
+    /* מסגרת/רדיוס */
+    --slds-c-accordion-color-border: #e5e7eb;
+    --slds-c-accordion-sizing-border: 1px;
+    --slds-c-accordion-radius-border: 6px;
+
+    /* תוכן (content) */
+    --slds-c-accordion-content-color-background: #ffffff;
+    --slds-c-accordion-content-padding-block-start: 1rem;
+    --slds-c-accordion-content-padding-block-end: 1rem;
+    --slds-c-accordion-content-padding-inline-start: 1rem;
+    --slds-c-accordion-content-padding-inline-end: 1rem;
+
+    /* ריווח בין סקשנים */
+    --slds-c-accordion-section-spacing-block-start: 0.5rem;
+    --slds-c-accordion-section-spacing-block-end: 0.5rem;
+    --nepf-footer-pad: 0.5rem; /* vertical padding for sticky area */
+}
+
+/* smooth fade-in for modal */
+@keyframes nepfFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.custom-grid {
+    max-width: 90rem;
+    width: 100%;
+}
+
+.custom-footer {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.slds-modal_large {
+    max-width: 60rem !important;
+    width: 60rem !important;
+}
+
+/* Center the modal in the viewport regardless of parent layout */
+.nepf-modal {
+    position: fixed;
+    inset: 0; /* top:0; right:0; bottom:0; left:0 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9001; /* above backdrop */
+}
+
+/* Size the container and keep within viewport */
+.nepf-modal .slds-modal__container {
+    width: min(60rem, 95vw);
+    max-height: 90vh;
+    box-shadow: var(--nepf-shadow, 0 10px 25px rgba(0, 0, 0, 0.12));
+    border-radius: 0.5rem;
+}
+
+/* Make content scroll if tall, keep header/footer visible */
+.nepf-modal .slds-modal__content {
+    max-height: calc(90vh - 7rem); /* header+footer approx */
+    overflow: auto;
+}
+
+/* Ensure the backdrop covers the whole screen */
+.nepf-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+}
+
+/* הופך את כל הרדיו אינליין עם רווח */
+.radio-custom {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: right;
+    gap: 2rem; /* רווח בין האפשרויות */
+}
+
+.slds-radio {
+    margin: 0; /* מסיר רווחים מיותרים */
+}
+
+.radio-wrapper {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.radio-label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    text-align: right;
+    margin: 1rem;
+}
+
+.radio-inline .slds-form-element__control {
+    display: flex !important;
+    justify-content: center;
+    gap: 2rem;
+}
+
+/* Optional: keep your large width helper */
+.slds-modal_large {
+    max-width: 60rem !important;
+    width: 60rem !important;
+}
+
+.slds-modal__container {
+    min-width: 90vw !important;
+}
+
+/* ריווח חיצוני סביב כל סקשן (מחוץ לשאדו דום מותר) */
+.nepf-accordion-section {
+    margin: 0.25rem 0;
+}
+
+.rtl {
+    direction: rtl !important;
+    text-align: right;
+}
+
+.ltr {
+    direction: ltr !important;
+    text-align: left;
+}
+
+.checkbox-row {
+    margin: 5px;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.checkbox-row .slds-form-element {
+    margin-right: 1.5rem; /* רווח בין הצ'קבוקסים */
+    display: inline-block;
+}
+
+/* yourComponent.css */
+
+/* Red border for any input flagged invalid (works with lightning-* and native inputs) */
+.invalid-input,
+.invalid-field .slds-input,
+.invalid-field .slds-select,
+.invalid-field lightning-input,
+.invalid-field lightning-combobox {
+    outline: none;
+}
+
+/* Better: target the actual input element inside base components */
+.invalid-field .slds-input,
+.invalid-field .slds-select {
+    border-color: #f19999 !important;
+    box-shadow: 0 0 0 1px #f19999 inset !important;
+}
+
+/* Red asterisk on labels we tag */
+.required-asterisk::after {
+    content: ' *';
+    color: #e74c3c;
+    font-weight: 700;
+    margin-inline-start: 2px;
+}
+
+/* Optional small hint under field (if you want inline text instead of tooltip) */
+.field-wrapper .hint {
+    font-size: 0.75rem;
+    color: #e74c3c;
+    margin-top: 2px;
+}
+
+/* SOLID sticky footer inside the modal scroll area */
+.nepf-sticky-footer {
+    position: sticky;
+    position: -webkit-sticky;
+    bottom: 0;
+    z-index: 2; /* above form rows */
+    background: #fff; /* <-- solid background */
+    padding: var(--nepf-footer-pad) 0
+        calc(var(--nepf-footer-pad) + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.06);
+    /* match modal's rounded corners so it looks attached */
+    border-bottom-left-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+}
+
+.nepf-sticky-footer__inner {
+    width: min(60rem, 95vw);
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+}

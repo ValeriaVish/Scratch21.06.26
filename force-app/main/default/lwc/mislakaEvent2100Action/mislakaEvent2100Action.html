@@ -1,0 +1,252 @@
+<template>
+    <div class="upload-container" dir="rtl">
+        <!-- ═══ NOT AUTHORIZED ═══ -->
+        <template lwc:if={isNotAuthorized}>
+            <div class="card fade-in center-card">
+                <div class="center-content">
+                    <div class="error-icon-wrap">
+                        <lightning-icon
+                            icon-name="utility:lock"
+                            size="large"
+                        ></lightning-icon>
+                    </div>
+                    <h3 class="center-title">אין חיבור למסלקה</h3>
+                    <p class="center-subtitle">
+                        יש להגדיר חיבור למסלקה בהגדרות המשתמש לפני שליחת בקשות
+                        2100.
+                    </p>
+                    <button class="btn-back" onclick={handleClose}>
+                        <lightning-icon
+                            icon-name="utility:chevronright"
+                            size="xx-small"
+                        ></lightning-icon>
+                        <span>חזרה</span>
+                    </button>
+                </div>
+            </div>
+        </template>
+
+        <!-- ═══ SELECT STATE ═══ -->
+        <template lwc:if={isSelectState}>
+            <div class="card fade-in">
+                <div class="card-header">
+                    <div class="header-accent"></div>
+                    <div class="header-content">
+                        <div class="header-icon">
+                            <lightning-icon
+                                icon-name="utility:send"
+                                size="x-small"
+                                variant="inverse"
+                            ></lightning-icon>
+                        </div>
+                        <div>
+                            <h2 class="card-title">
+                                שליחת פרודוקציה מסלקה 2100
+                            </h2>
+                            <p class="card-subtitle">
+                                בחר חברות ביטוח לשליחת בקשת מידע
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <!-- Carrier Multi-Select -->
+                    <div class="field-group">
+                        <label class="field-label required-label"
+                            >חברות ביטוח</label
+                        >
+
+                        <!-- Select All -->
+                        <div class="select-all-row">
+                            <button
+                                class="btn-select-all"
+                                onclick={handleSelectAll}
+                            >
+                                <lightning-icon
+                                    icon-name={selectAllIcon}
+                                    size="xx-small"
+                                ></lightning-icon>
+                                <span>{selectAllLabel}</span>
+                            </button>
+                        </div>
+
+                        <!-- Search -->
+                        <div class="search-wrap">
+                            <lightning-input
+                                type="search"
+                                placeholder="חפש יצרן..."
+                                value={searchTerm}
+                                onchange={handleSearch}
+                                variant="label-hidden"
+                                class="search-input"
+                            ></lightning-input>
+                        </div>
+
+                        <!-- Carrier Grid -->
+                        <div class="carrier-grid">
+                            <template for:each={carriers} for:item="carrier">
+                                <button
+                                    key={carrier.value}
+                                    class={carrier.className}
+                                    data-vat={carrier.value}
+                                    onclick={handleCarrierToggle}
+                                >
+                                    <span class="carrier-check">
+                                        <template lwc:if={carrier.selected}>
+                                            <lightning-icon
+                                                icon-name="utility:check"
+                                                size="xx-small"
+                                                variant="inverse"
+                                            ></lightning-icon>
+                                        </template>
+                                    </span>
+                                    <span class="carrier-name"
+                                        >{carrier.label}</span
+                                    >
+                                </button>
+                            </template>
+                        </div>
+
+                        <!-- Load More -->
+                        <template lwc:if={hasMore}>
+                            <div class="load-more-wrap">
+                                <button
+                                    class="btn-load-more"
+                                    onclick={handleLoadMore}
+                                >
+                                    <lightning-icon
+                                        icon-name="utility:chevrondown"
+                                        size="xx-small"
+                                    ></lightning-icon>
+                                    <span>{loadMoreLabel}</span>
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="selected-count-footer">
+                        <template lwc:if={selectedCount}>
+                            <span
+                                >{selectedCount} מתוך {totalCarrierCount}</span
+                            >
+                        </template>
+                        <template lwc:else>
+                            <span>{totalCarrierCount} יצרנים</span>
+                        </template>
+                    </div>
+                    <button
+                        class="btn-submit"
+                        onclick={handleSubmit}
+                        disabled={isSubmitDisabled}
+                    >
+                        <lightning-icon
+                            icon-name="utility:send"
+                            size="xx-small"
+                            variant="inverse"
+                        ></lightning-icon>
+                        <span>שלח בקשה</span>
+                    </button>
+                    <template lwc:if={isSubmitDisabled}>
+                        <p class="footer-hint">יש לבחור לפחות חברת ביטוח אחת</p>
+                    </template>
+                    <button class="btn-back" onclick={handleClose}>
+                        <lightning-icon
+                            icon-name="utility:chevronright"
+                            size="xx-small"
+                        ></lightning-icon>
+                        <span>חזרה</span>
+                    </button>
+                </div>
+            </div>
+        </template>
+
+        <!-- ═══ PROCESSING STATE ═══ -->
+        <template lwc:if={isProcessingState}>
+            <div class="card fade-in center-card">
+                <div class="center-content">
+                    <div class="spinner-ring"></div>
+                    <h3 class="center-title">שולח בקשה למסלקה</h3>
+                    <p class="center-subtitle">
+                        הבקשה נשלחת לגופים המוסדיים, אנא המתן...
+                    </p>
+                </div>
+            </div>
+        </template>
+
+        <!-- ═══ SUCCESS STATE ═══ -->
+        <template lwc:if={isSuccessState}>
+            <div class="card fade-in center-card">
+                <div class="center-content">
+                    <div class="success-check">
+                        <svg viewBox="0 0 52 52" class="checkmark-svg">
+                            <circle
+                                class="checkmark-circle"
+                                cx="26"
+                                cy="26"
+                                r="25"
+                                fill="none"
+                            />
+                            <path
+                                class="checkmark-path"
+                                fill="none"
+                                d="M14.1 27.2l7.1 7.2 16.7-16.8"
+                            />
+                        </svg>
+                    </div>
+                    <h3 class="center-title success-color">
+                        הבקשה נשלחה בהצלחה!
+                    </h3>
+                    <p class="center-subtitle">
+                        בקשת 2100 נשלחה ל-<strong>{selectedCount}</strong>
+                        חברות.<br />
+                        הנתונים יתקבלו בדקות הקרובות.
+                    </p>
+                    <button class="btn-outline" onclick={handleReset}>
+                        <lightning-icon
+                            icon-name="utility:refresh"
+                            size="xx-small"
+                        ></lightning-icon>
+                        <span>שליחת בקשה נוספת</span>
+                    </button>
+                    <button class="btn-back" onclick={handleClose}>
+                        <lightning-icon
+                            icon-name="utility:home"
+                            size="xx-small"
+                        ></lightning-icon>
+                        <span>חזרה לדף הבית</span>
+                    </button>
+                </div>
+            </div>
+        </template>
+
+        <!-- ═══ ERROR STATE ═══ -->
+        <template lwc:if={isErrorState}>
+            <div class="card fade-in center-card">
+                <div class="center-content">
+                    <div class="error-icon-wrap">
+                        <lightning-icon
+                            icon-name="utility:warning"
+                            size="large"
+                        ></lightning-icon>
+                    </div>
+                    <h3 class="center-title error-color">אירעה שגיאה</h3>
+                    <p class="center-subtitle">
+                        לא ניתן היה לשלוח את הבקשה. אנא נסה שוב.
+                    </p>
+                    <div class="error-detail">{errorMessage}</div>
+                    <button class="btn-submit" onclick={handleRetry}>
+                        <lightning-icon
+                            icon-name="utility:refresh"
+                            size="xx-small"
+                            variant="inverse"
+                        ></lightning-icon>
+                        <span>נסה שוב</span>
+                    </button>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

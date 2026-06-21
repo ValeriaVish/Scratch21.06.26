@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Initial Meeting – Building A Pension Savings, Financial Management, And Investment Plan</fullName>
+        <default>false</default>
+        <label>Initial Meeting – Building A Pension Savings, Financial Management, And Investment Plan</label>
+    </customValue>
+    <customValue>
+        <fullName>Periodic Meeting – Update Of Savings And Investment Plan</fullName>
+        <default>false</default>
+        <label>Periodic Meeting – Update Of Savings And Investment Plan</label>
+    </customValue>
+    <masterLabel>Financial And Pension Planning Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

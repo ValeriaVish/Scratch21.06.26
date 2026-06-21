@@ -1,0 +1,106 @@
+/* Outer wrapper — no padding, fills the flexipage region */
+.indicators-wrapper {
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+    overflow: hidden;
+}
+
+/* Three indicator cards side-by-side, small gaps */
+.indicators-row {
+    display: flex;
+    flex-direction: row;
+    gap: 0.375rem;
+    padding: 0.375rem;
+    background-color: #f3f3f3;
+}
+
+.step-card {
+    flex: 1;
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 0.25rem;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.step-card.action-required {
+    border-top: 4px solid #c23934;
+    background-color: #fff;
+}
+
+.step-card.completed {
+    border-top: 4px solid #027e46;
+    background-color: #fafffd;
+}
+
+.status-text {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.status-subtext {
+    font-size: 0.75rem;
+    color: #706e6b;
+    margin-top: 0.125rem;
+}
+
+/* Full-width button below the indicators */
+.action-button {
+    margin-top: 0.375rem;
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: #0176d3;
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.action-button:hover:not(:disabled) {
+    background-color: #014486;
+}
+
+.action-button:disabled {
+    background-color: #c9c9c9;
+    cursor: not-allowed;
+}
+
+/* Debug panel styling */
+.debug-panel {
+    border: 2px dashed #706e6b;
+    background-color: #fffbe6;
+}
+
+/* Upload flow container styling */
+.flow-container {
+    background-color: #fff;
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* Inline error block — used when license upload fails (validation rule, etc.).
+   Light red background with dark readable text. SLDS theme_error renders too
+   pale in this org's SLDS version, so we style explicitly for contrast. */
+.upload-error-block {
+    background-color: #fef1f2;
+    border: 1px solid #ea001e;
+    border-left: 4px solid #ba0517;
+    border-radius: 0.25rem;
+    padding: 0.75rem 1rem;
+    color: #2e2e2e;
+}
+
+.upload-error-block .upload-error-title {
+    color: #ba0517;
+    font-weight: 700;
+}
+
+.upload-error-block p {
+    color: #2e2e2e;
+    line-height: 1.4;
+}

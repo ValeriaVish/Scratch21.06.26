@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_Mortgage_Consult_Record_Type</name>
+        <label>Check Mortgage Consult Record Type</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Update_Loaner_Names</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Financial</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Mortgage_Consult__r.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Financial_Consult</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Loaner_Names_Financial</targetReference>
+            </connector>
+            <label>Financial</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>FinancialConsultClientName</name>
+        <dataType>String</dataType>
+        <expression>&apos;  ייעוץ פיננסי -  &apos; + {!$Record.ProFin__Last_Name__c} + &apos; &apos; +
+            {!$Record.ProFin__First_Name__c}</expression>
+    </formulas>
+    <formulas>
+        <name>LoanerNames</name>
+        <dataType>String</dataType>
+        <expression>&apos; תהליך ייעוץ משכנתא &apos; + {!$Record.ProFin__Last_Name__c} + &apos; &apos; +
+            {!$Record.ProFin__First_Name__c}+ &apos; &apos; + {!$Record.ProFin__ID_Number__c}</expression>
+    </formulas>
+    <formulas>
+        <name>LoanerNamesFinancial</name>
+        <dataType>String</dataType>
+        <expression>&apos; תהליך ייעוץ פיננסי -  &apos; + {!$Record.ProFin__Last_Name__c} + &apos; &apos; +
+            {!$Record.ProFin__First_Name__c}+ &apos; &apos; + {!$Record.ProFin__ID_Number__c}</expression>
+    </formulas>
+    <formulas>
+        <name>MortgageConsultClientName</name>
+        <dataType>String</dataType>
+        <expression>&apos; תהליך ייעוץ משכנתא &apos; + {!$Record.ProFin__Last_Name__c} + &apos; &apos; +
+            {!$Record.ProFin__First_Name__c}</expression>
+    </formulas>
+    <interviewLabel>Update The Field Loaners Names As Subject For Template - Mortgage Consult
+        {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update The Field Loaners Names As Subject For Template - Mortgage Consult</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Loaner_Names</name>
+        <label>Update Loaner Names</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Financial_Consulting__c</field>
+            <value>
+                <elementReference>MortgageConsultClientName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Loaners_Names_As_Subject_For_Template__c</field>
+            <value>
+                <elementReference>LoanerNames</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Mortgage_Consulting__c</field>
+            <value>
+                <elementReference>MortgageConsultClientName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Mortgage_Consult__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Loaner_Names_Financial</name>
+        <label>Update Loaner Names Financial</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Financial_Consulting__c</field>
+            <value>
+                <elementReference>FinancialConsultClientName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Loaners_Names_As_Subject_For_Template__c</field>
+            <value>
+                <elementReference>LoanerNamesFinancial</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Mortgage_Consulting__c</field>
+            <value>
+                <elementReference>FinancialConsultClientName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Mortgage_Consult__r</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Mortgage_Consult_Record_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Family_Role__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Primary Loaner</stringValue>
+            </value>
+        </filters>
+        <object>Mortgage_borrower_family_member__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

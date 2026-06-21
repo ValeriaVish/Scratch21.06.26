@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Avg_Mgmt_Fees_from_Deposits_Last_12_Mths__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <label>Avg Mgmt Fees from Deposits Last 12 Mths</label>
+    <precision>17</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

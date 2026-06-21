@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Life_insurance_date_required</fullName>
+    <active>true</active>
+    <description>If  life insurance required only is required then it is mandatory to fill in the date on which the insurance is required</description>
+    <errorConditionFormula>ISPICKVAL( Are_mortgage_insurances_required__c, &quot;Life insurance required only&quot; ) &amp;&amp; ISBLANK(Insurance_Lead_Required_Date__c )</errorConditionFormula>
+    <errorDisplayField>Insurance_Lead_Required_Date__c</errorDisplayField>
+    <errorMessage>If  life insurance required only is required then it is mandatory to fill in the date on which the insurance is required</errorMessage>
+</ValidationRule>

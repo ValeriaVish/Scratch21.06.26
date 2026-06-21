@@ -1,0 +1,35 @@
+<template>
+    <lightning-card title="מוצרים" icon-name="standard:document">
+        <div class="slds-p-horizontal_small slds-p-top_x-small">
+            <lightning-input
+                type="search"
+                name="search"
+                label="חיפוש"
+                placeholder="חפש לפי שם/יצרן/מס׳/המלצה"
+                value={searchTerm}
+                onchange={handleSearchInput}
+            >
+            </lightning-input>
+        </div>
+
+        <template if:true={lifePolicies}>
+            <lightning-datatable
+                key-field="Id"
+                data={lifePolicies}
+                columns={columns}
+                hide-checkbox-column
+                draft-values={draftValues}
+                onsave={onSaveButtonClicked}
+                oncancel={onCancelButtonClicked}
+                onsort={onSortButtonClicked}
+                onrowaction={handleRowAction}
+                sorted-by={sortedBy}
+                sorted-direction={sortedDirection}
+            >
+            </lightning-datatable>
+        </template>
+        <template if:false={lifePolicies}>
+            אין מוצרים מקושרים ללקוח זה
+        </template>
+    </lightning-card>
+</template>

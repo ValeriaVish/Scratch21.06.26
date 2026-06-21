@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Status__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Sub Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Status__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>New</fullName>
+                <default>false</default>
+                <label>New</label>
+            </value>
+            <value>
+                <fullName>In the care of the insurance company</fullName>
+                <default>false</default>
+                <label>In the care of the insurance company</label>
+            </value>
+            <value>
+                <fullName>Rejected - Agent</fullName>
+                <default>false</default>
+                <label>Rejected - Agent</label>
+            </value>
+            <value>
+                <fullName>Reject Handled</fullName>
+                <default>false</default>
+                <label>Reject Handled</label>
+            </value>
+            <value>
+                <fullName>Waiting For Reflection</fullName>
+                <default>false</default>
+                <label>Waiting For Reflection</label>
+            </value>
+            <value>
+                <fullName>Finished Reflection</fullName>
+                <default>false</default>
+                <label>Finished Reflection</label>
+            </value>
+            <value>
+                <fullName>Reflection Rejected</fullName>
+                <default>false</default>
+                <label>Reflection Rejected</label>
+            </value>
+            <value>
+                <fullName>Reflection Reject Handled</fullName>
+                <default>false</default>
+                <label>Reflection Reject Handled</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>New</controllingFieldValue>
+            <valueName>New</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>In the care of the insurance company</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Rejected - Agent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Reject Handled</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Waiting For Reflection</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Finished Reflection</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Reflection Rejected</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Reflection Reject Handled</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Are_mortgage_insurances_required__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Are mortgage insurances required</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No insurance needed</fullName>
+                <default>false</default>
+                <label>No insurance needed</label>
+            </value>
+            <value>
+                <fullName>Life insurance required only</fullName>
+                <default>false</default>
+                <label>Life insurance required only</label>
+            </value>
+            <value>
+                <fullName>Property insurance required only</fullName>
+                <default>false</default>
+                <label>Property insurance required only</label>
+            </value>
+            <value>
+                <fullName>Life and property insurance required</fullName>
+                <default>false</default>
+                <label>Life and property insurance required</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

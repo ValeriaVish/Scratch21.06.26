@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Is_status_Approval_in_principle_from_the_center</name>
+        <label>Is status Approval in principle from the center</label>
+        <locationX>776</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Is_status_Equal_to_Interest_rate_auction_stage</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Bid_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approval in principle from the center</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Records_4</targetReference>
+            </connector>
+            <label>yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_status_Equal_to_Interest_rate_auction_stage</name>
+        <label>Is status Equal to Interest rate auction stage</label>
+        <locationX>974</locationX>
+        <locationY>647</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Correct</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Bid_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Interest rate auction stage</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Records_3</targetReference>
+            </connector>
+            <label>Correct</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_status_Sent_to_the_bank</name>
+        <label>Is status Sent to the bank</label>
+        <locationX>297</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Is_status_won</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>accurate</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Bid_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Sent to the bank</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>update_MC_status</targetReference>
+            </connector>
+            <label>accurate</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_status_won</name>
+        <label>Is status won</label>
+        <locationX>545</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Is_status_Approval_in_principle_from_the_center</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>true</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Bid_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>won</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_M_C_Status_1</targetReference>
+            </connector>
+            <label>true</label>
+        </rules>
+    </decisions>
+    <description>34.סטטוס ראשי לא מתעדכן כאשר סטטוס של רשומה מקושרת של משכנתא הגשה לבנק הופכת ל
+        ״זכה״ צריך להיות &quot;בנק נבחר&quot; -אוטומציה חדשה
+
+
+        35.סטטוס ראשי לא מתעדכן כאשר סטטוס של רשומה מקושרת של משכנתא הגשה לבנק הופכת ל ״אישור
+        עקרוני״ צריך להיות &quot;אישור עקרוני&quot; -אוטומציה חדשה
+
+        36.סטטוס ראשי לא מתעדכן כאשר סטטוס של רשומה מקושרת של משכנתא הגשה לבנק הופכת ל ״מכרז ריביות״
+        צריך להיות &quot;מכרז ריביות&quot; -אוטומציה חדשה</description>
+    <environments>Default</environments>
+    <interviewLabel>Mortagage Cunsult {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Mortgage Consult Status According to Mortgages Submission to the Bank Big Status</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_M_C_Status_1</name>
+        <label>Update M_C Status_1</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Mortgage_Consult__r.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Bank Chosen</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Mortgage_Consult__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_MC_status</name>
+        <label>update MC status</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Mortgage_Consult__r.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Send To Banks</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Mortgage_Consult__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Records_3</name>
+        <label>Update Records 3</label>
+        <locationX>842</locationX>
+        <locationY>755</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Mortgage_Consult__r.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Bank Interests Bid</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Mortgage_Consult__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Records_4</name>
+        <label>Update M_C Status_2</label>
+        <locationX>578</locationX>
+        <locationY>647</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Mortgage_Consult__r.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Approval in Principle</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Mortgage_Consult__r</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>171</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_status_Sent_to_the_bank</targetReference>
+        </connector>
+        <object>Mortgage_Submission_to_the_bank__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

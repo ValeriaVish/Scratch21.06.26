@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Deposit_Details__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <label>Last Deposit Details</label>
+    <referenceTo>Last_Deposit_Details__c</referenceTo>
+    <relationshipLabel>Details of Last Deposits</relationshipLabel>
+    <relationshipName>Details_of_Last_Deposits</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

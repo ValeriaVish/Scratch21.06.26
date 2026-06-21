@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>profession_required_creating_client</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+Create_Client__c ,
+ISBLANK(Profession__c)
+)</errorConditionFormula>
+    <errorDisplayField>Profession__c</errorDisplayField>
+    <errorMessage>This field must be filled - Profession</errorMessage>
+</ValidationRule>

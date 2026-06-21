@@ -1,0 +1,389 @@
+<template>
+    <div class={directionClass}>
+        <!-- Policy create Modal/Popup -->
+        <!-- Spinner -->
+        <template lwc:if={isCalcLoading}>
+            <lightning-spinner
+                alternative-text="Loading"
+                size="medium"
+            ></lightning-spinner>
+        </template>
+
+        <!-- Dynamic Fields -->
+        <template lwc:if={openModal}>
+            <!-- Accordion לכל הקבוצות -->
+            <lightning-accordion
+                allow-multiple-sections-open
+                active-section-name={activeSections}
+            >
+                <template for:each={sections} for:item="sec">
+                    <lightning-accordion-section
+                        key={sec.title}
+                        name={sec.title}
+                        label={sec.title}
+                        class="nepf-accordion-section"
+                    >
+                        <!--   אם זו קבוצת "פרטי הביטוח" -->
+                        <template if:true={sec.isInsuranceSection}>
+                            <lightning-combobox
+                                label="מסלול מבוקש"
+                                name="plan"
+                                data-key="plan"
+                                data-label-for="plan"
+                                options={planOptions}
+                                value={currentPlan}
+                                onchange={handlePlanChange}
+                            >
+                            </lightning-combobox>
+                        </template>
+
+                        <!-- אם זו קבוצת "פרטי הרכב" נכניס את בחירת מצב חיפוש -->
+                        <template if:true={sec.isCarSection}>
+                            <lightning-combobox
+                                label="אתר רכב לפי"
+                                name="searchMode"
+                                data-key="searchMode"
+                                data-label-for="searchMode"
+                                options={searchByOptions}
+                                value={formData.searchModelDescriptionBy}
+                                onchange={handleSearchModeChange}
+                            >
+                            </lightning-combobox>
+                        </template>
+
+                        <!-- בתוך accordion של פרטי הנהגים -->
+                        <template if:true={sec.isDriversSection}>
+                            <lightning-combobox
+                                name="driversCount"
+                                data-key="driversCount"
+                                data-label-for="driversCount"
+                                options={driverCountOptions}
+                                value={driversSelection}
+                                onchange={handleDriversChange}
+                                label="רשאים לנהוג"
+                            >
+                            </lightning-combobox>
+
+                            <!-- כל נהג -->
+                            <template if:true={isAllDrivers}>
+                                <lightning-input
+                                    type="date"
+                                    data-key="primaryDriverBirthDate"
+                                    data-label-for="primaryDriverBirthDate"
+                                    label="ת. לידה נהג עיקרי"
+                                    name="primaryDriverBirthDate"
+                                    value={formData.primaryDriverBirthDate}
+                                    onchange={handleFormInputChange}
+                                >
+                                </lightning-input>
+                            </template>
+
+                            <!-- נהג נקוב -->
+                            <template if:true={isOneDriver}>
+                                <lightning-input
+                                    type="text"
+                                    label="שם נהג"
+                                    data-key="namedDriverName"
+                                    data-label-for="namedDriverName"
+                                    name="namedDriverName"
+                                    onchange={handleFormInputChange}
+                                ></lightning-input>
+                                <lightning-input
+                                    type="date"
+                                    label="ת. לידה נהג"
+                                    data-key="primaryDriverBirthDate"
+                                    data-label-for="primaryDriverBirthDate"
+                                    name="primaryDriverBirthDate"
+                                    value={formData.primaryDriverBirthDate}
+                                    onchange={handleFormInputChange}
+                                ></lightning-input>
+                            </template>
+
+                            <!-- 2 נהגים -->
+                            <template if:true={isTwoDrivers}>
+                                <lightning-input
+                                    type="date"
+                                    label="ת. לידה נהג עיקרי"
+                                    data-key="primaryDriverBirthDate"
+                                    data-label-for="primaryDriverBirthDate"
+                                    name="primaryDriverBirthDate"
+                                    value={formData.primaryDriverBirthDate}
+                                    onchange={handleFormInputChange}
+                                ></lightning-input>
+                                <lightning-input
+                                    type="date"
+                                    label="ת. לידה נהג נוסף"
+                                    data-key="youngDriverBirthDate"
+                                    data-label-for="youngDriverBirthDate"
+                                    name="youngDriverBirthDate"
+                                    value={formData.youngDriverBirthDate}
+                                    onchange={handleFormInputChange}
+                                ></lightning-input>
+                            </template>
+
+                            <!-- 3 נהגים -->
+                            <template if:true={isThreeDrivers}>
+                                <lightning-input
+                                    type="date"
+                                    label="ת. לידה נהג עיקרי"
+                                    data-key="primaryDriverBirthDate"
+                                    data-label-for="primaryDriverBirthDate"
+                                    name="primaryDriverBirthDate"
+                                    value={formData.primaryDriverBirthDate}
+                                    onchange={handleFormInputChange}
+                                ></lightning-input>
+                                <lightning-input
+                                    type="date"
+                                    label="ת. לידה נהג נוסף"
+                                    data-key="youngDriverBirthDate"
+                                    data-label-for="youngDriverBirthDate"
+                                    name="youngDriverBirthDate"
+                                    value={formData.youngDriverBirthDate}
+                                    onchange={handleFormInputChange}
+                                ></lightning-input>
+                                <lightning-input
+                                    type="date"
+                                    label="ת. לידה נהג שלישי"
+                                    data-key="thirdDriverBirthDate"
+                                    data-label-for="thirdDriverBirthDate"
+                                    name="thirdDriverBirthDate"
+                                    value={formData.thirdDriverBirthDate}
+                                    onchange={handleFormInputChange}
+                                ></lightning-input>
+                            </template>
+                        </template>
+                        <div
+                            class="slds-grid slds-wrap slds-gutters custom-grid"
+                        >
+                            <template for:each={sec.fields} for:item="field">
+                                <div
+                                    key={field.key}
+                                    class="slds-col slds-size_1-of-2 slds-p-around_x-small"
+                                >
+                                    <!-- COMBOBOX -->
+                                    <template if:true={field.isCombobox}>
+                                        <lightning-combobox
+                                            label={field.label}
+                                            name={field.key}
+                                            data-key={field.key}
+                                            data-label-for={field.key}
+                                            value={field.value}
+                                            options={field.options}
+                                            onchange={handleFormInputChange}
+                                        >
+                                        </lightning-combobox>
+                                    </template>
+
+                                    <!-- CHECKBOX -->
+                                    <!-- <template if:true={field.isCheckbox}>
+                                        <lightning-input
+                                            type="checkbox"
+                                            label={field.label}
+                                            name={field.key}
+                                            checked={field.checked}
+                                            onchange={handleFormInputChange}
+                                            
+                                        >
+                                        </lightning-input>
+                                    </template> -->
+
+                                    <!-- DATE -->
+                                    <template if:true={field.isDate}>
+                                        <lightning-input
+                                            type="date"
+                                            label={field.label}
+                                            name={field.key}
+                                            data-key={field.key}
+                                            data-label-for={field.key}
+                                            value={field.value}
+                                            onchange={handleFormInputChange}
+                                        >
+                                        </lightning-input>
+                                    </template>
+
+                                    <!-- NUMBER -->
+                                    <template if:true={field.isNumber}>
+                                        <lightning-input
+                                            type="number"
+                                            label={field.label}
+                                            name={field.key}
+                                            data-key={field.key}
+                                            data-label-for={field.key}
+                                            value={field.value}
+                                            onchange={handleFormInputChange}
+                                            required={field.isRequired}
+                                        >
+                                        </lightning-input>
+                                    </template>
+
+                                    <!-- כפתור "חפש פרטי רכב" ליד Vehicle Number -->
+                                    <template if:true={field.isVehicleNumber}>
+                                        <lightning-button
+                                            label="חפש פרטי רכב"
+                                            variant="brand"
+                                            class="slds-m-top_x-small"
+                                            onclick={handleFetchCarDetails}
+                                        >
+                                        </lightning-button>
+                                    </template>
+
+                                    <template if:true={field.isZipCode}>
+                                        <lightning-button
+                                            label="מצא מיקוד באתר דואר ישראל"
+                                            variant="brand"
+                                            class="slds-m-top_x-small"
+                                            onclick={handleOpenZipLocator}
+                                        >
+                                        </lightning-button>
+                                    </template>
+
+                                    <!-- EMAIL -->
+                                    <template if:true={field.isEmail}>
+                                        <lightning-input
+                                            type="email"
+                                            data-key={field.key}
+                                            data-label-for={field.key}
+                                            label={field.label}
+                                            name={field.key}
+                                            value={field.value}
+                                            onchange={handleFormInputChange}
+                                        >
+                                        </lightning-input>
+                                    </template>
+
+                                    <!-- TEL -->
+                                    <template if:true={field.isTel}>
+                                        <lightning-input
+                                            type="tel"
+                                            label={field.label}
+                                            data-key={field.key}
+                                            data-label-for={field.key}
+                                            name={field.key}
+                                            value={field.value}
+                                            onchange={handleFormInputChange}
+                                        >
+                                        </lightning-input>
+                                    </template>
+
+                                    <!-- TEXT -->
+                                    <template if:true={field.isText}>
+                                        <lightning-input
+                                            type="text"
+                                            label={field.label}
+                                            data-key={field.key}
+                                            data-label-for={field.key}
+                                            name={field.key}
+                                            value={field.value}
+                                            onchange={handleFormInputChange}
+                                        >
+                                        </lightning-input>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                        <div
+                            class="slds-grid slds-wrap slds-gutters checkbox-row"
+                        >
+                            <template for:each={sec.fields} for:item="field">
+                                <template if:true={field.isCheckbox}>
+                                    <div
+                                        key={field.key}
+                                        class="slds-m-right_medium"
+                                    >
+                                        <lightning-input
+                                            type="checkbox"
+                                            label={field.label}
+                                            data-key={field.key}
+                                            data-label-for={field.key}
+                                            name={field.key}
+                                            checked={field.checked}
+                                            onchange={handleFormInputChange}
+                                        >
+                                        </lightning-input>
+                                    </div>
+                                </template>
+                            </template>
+                        </div>
+                    </lightning-accordion-section>
+                </template>
+            </lightning-accordion>
+
+            <div class="nepf-sticky-footer">
+                <div class="nepf-sticky-footer__inner">
+                    <lightning-button
+                        variant="neutral"
+                        label="ביטול"
+                        onclick={handleCancelClick}
+                    ></lightning-button>
+                    <lightning-button
+                        variant="brand"
+                        label="שליחה"
+                        onclick={handleSubmitClick}
+                    ></lightning-button>
+                </div>
+            </div>
+        </template>
+        <!-- Iframe result  Modal/Popup -->
+        <template if:true={isIframeModalOpen}>
+            <section
+                role="dialog"
+                tabindex="-1"
+                class="slds-modal slds-fade-in-open nepf-modal"
+            >
+                <div
+                    class="slds-modal__container custom-modal"
+                    style="height: 95vh; display: flex; flex-direction: column"
+                >
+                    <header class="slds-modal__header">
+                        <button
+                            class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close"
+                            onclick={closeIframeModal}
+                        >
+                            <lightning-icon
+                                icon-name="utility:close"
+                                alternative-text="close"
+                                size="small"
+                            ></lightning-icon>
+                            <span class="slds-assistive-text">סגור</span>
+                        </button>
+                        <h2 class="slds-text-heading_medium">תצוגת תוצאה</h2>
+                    </header>
+
+                    <div
+                        class="slds-modal__content slds-p-around_medium"
+                        style="flex: 1; overflow: hidden; padding: 0"
+                    >
+                        <template lwc:if={isCalcLoading}>
+                            <lightning-spinner
+                                alternative-text="Loading"
+                                size="medium"
+                            ></lightning-spinner>
+                        </template>
+                        <iframe
+                            src={iframeUrl}
+                            width="100%"
+                            height="100%"
+                            style="
+                                width: 100%;
+                                height: 100%;
+                                border: 0;
+                                display: block;
+                            "
+                            frameborder="0"
+                            onload={handleIframeLoad}
+                        ></iframe>
+                    </div>
+
+                    <footer class="slds-modal__footer">
+                        <lightning-button
+                            label="סגור"
+                            onclick={closeIframeModal}
+                        ></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open nepf-backdrop"></div>
+        </template>
+    </div>
+</template>

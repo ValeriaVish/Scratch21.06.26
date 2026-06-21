@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Form 161 Part B Employee - Tax Settlement For Retirement And Severance Grants - Current Employer</fullName>
+        <default>false</default>
+        <label>Form 161 Part B Employee - Tax Settlement For Retirement And Severance Grants - Current Employer</label>
+    </customValue>
+    <customValue>
+        <fullName>Form 161 Part B Employee - Tax Settlement For Retirement And Severance Grants - Additional/Previous Employer</fullName>
+        <default>false</default>
+        <label>Form 161 Part B Employee - Tax Settlement For Retirement And Severance Grants - Additional/Previous Employer</label>
+    </customValue>
+    <customValue>
+        <fullName>Tax Spread For Severance Pay</fullName>
+        <default>false</default>
+        <label>Tax Spread For Severance Pay</label>
+    </customValue>
+    <customValue>
+        <fullName>Tax Spread For Benefit / Pension Capitalization</fullName>
+        <default>false</default>
+        <label>Tax Spread For Benefit / Pension Capitalization</label>
+    </customValue>
+    <customValue>
+        <fullName>Tax Spread For Salary Differences</fullName>
+        <default>false</default>
+        <label>Tax Spread For Salary Differences</label>
+    </customValue>
+    <customValue>
+        <fullName>Withdrawal / Cancellation Of Pension Continuity</fullName>
+        <default>false</default>
+        <label>Withdrawal / Cancellation Of Pension Continuity</label>
+    </customValue>
+    <customValue>
+        <fullName>Withdrawal / Termination Of Severance Continuity</fullName>
+        <default>false</default>
+        <label>Withdrawal / Termination Of Severance Continuity</label>
+    </customValue>
+    <customValue>
+        <fullName>Tax Settlement For Deceased Heirs - Severance Pay</fullName>
+        <default>false</default>
+        <label>Tax Settlement For Deceased Heirs - Severance Pay</label>
+    </customValue>
+    <customValue>
+        <fullName>Planning And Execution Of Budgetary Pension For Controlling Owners</fullName>
+        <default>false</default>
+        <label>Planning And Execution Of Budgetary Pension For Controlling Owners</label>
+    </customValue>
+    <customValue>
+        <fullName>Mental Preparation For Retirement</fullName>
+        <default>false</default>
+        <label>Mental Preparation For Retirement</label>
+    </customValue>
+    <masterLabel>Termination Taxation Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

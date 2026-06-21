@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_if_Found_Life_Policy</name>
+        <label>Check if Found Life Policy</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_There_is_Related_Application2</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Found_Life_Policy</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_life_policy.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_if_There_is_Related_Application</targetReference>
+            </connector>
+            <label>Found Life Policy</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_There_is_Related_Application</name>
+        <label>Check if There is Related Application</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Update_Triggered_Record</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>There_is_Related_Application</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Triggered_Record.Related_Private_Application__r.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Related_Application</targetReference>
+            </connector>
+            <label>There is Related Application</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_There_is_Related_Application2</name>
+        <label>Check if There is Related Application</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Update_Triggered_Record2</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>There_is_Related_Application2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Triggered_Record.Related_Private_Application__r.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Related_Application2</targetReference>
+            </connector>
+            <label>There is Related Application</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>Cancellation_Transfer_During_Sale_Formula</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  ISPICKVAL({!Get_Triggered_Record.Related_Private_Application__r.Cancellation_Transfer_During_Sale__c}, &quot;Cancellation/Internal Transfer&quot;),
+  &quot;Cancellation/Internal Transfer&quot;,
+  &quot;Cancellation/External Transfer&quot;
+)</expression>
+    </formulas>
+    <interviewLabel>Cancel {!$Flow.CurrentDateTime}</interviewLabel>
+    <isTemplate>true</isTemplate>
+    <label>Cancel Policy In Application - if Prat Create Policy Operation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_life_policy</name>
+        <label>Get life policy</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_if_Found_Life_Policy</targetReference>
+        </connector>
+        <filterLogic>((1 OR 3) AND 2)</filterLogic>
+        <filters>
+            <field>Insurance_Company__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Triggered_Record.Policy_Carrier_for_Cancellation_Transfer__r.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Policy_Number__c</field>
+            <operator>Contains</operator>
+            <value>
+                <elementReference>Get_Triggered_Record.Policy_Number__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Carrier__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Triggered_Record.Policy_Carrier_for_Cancellation_Transfer__r.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Life_Policy__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Triggered_Record</name>
+        <label>Get Triggered Record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_life_policy</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Cancel_Policy_In_Application__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Related_Application</name>
+        <label>Update Related Application</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Triggered_Record</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Cancellation_Transfer_During_Sale__c</field>
+            <value>
+                <stringValue>Cancellation/Internal Transfer</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Related_Private_Application__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Related_Application2</name>
+        <label>Update Related Application</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Triggered_Record2</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Cancellation_Transfer_During_Sale__c</field>
+            <value>
+                <elementReference>Cancellation_Transfer_During_Sale_Formula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Related_Private_Application__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Triggered_Record</name>
+        <label>Update Triggered Record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Internal_Policy_for_Cancellation_Inter__c</field>
+            <value>
+                <elementReference>Get_life_policy.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Triggered_Record2</name>
+        <label>Update Triggered Record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Extern_Policy_To_Be_Deleted_Number__c</field>
+            <value>
+                <elementReference>Get_Triggered_Record.Policy_Number__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Triggered_Record</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Policy_Carrier_for_Cancellation_Transfer__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Policy_Number__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Cancel_Policy_In_Application__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

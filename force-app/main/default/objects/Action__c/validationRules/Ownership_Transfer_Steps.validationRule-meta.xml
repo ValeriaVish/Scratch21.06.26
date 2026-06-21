@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ownership_Transfer_Steps</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(Ownership_Transfer_Steps__c),
+    OR(
+        AND(
+            ISPICKVAL(Ownership_Transfer_Steps__c, &quot;Verification of Entry into Work Queue&quot;),
+            NOT(Has_Stage_1_Been_Completed__c)
+        ),
+        AND(
+            ISPICKVAL(Ownership_Transfer_Steps__c, &quot;Sending Appendix V to Employer / Employee&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c)
+            )
+        ),
+        AND(
+            ISPICKVAL(Ownership_Transfer_Steps__c, &quot;Follow-up on First Deposit&quot;),
+            OR(
+                NOT(Has_Stage_1_Been_Completed__c),
+                NOT(Has_Stage_2_Been_Completed__c),
+                NOT(Has_Stage_3_Been_Completed__c)
+            )
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>You must complete the previous steps before proceeding to this step!</errorMessage>
+</ValidationRule>

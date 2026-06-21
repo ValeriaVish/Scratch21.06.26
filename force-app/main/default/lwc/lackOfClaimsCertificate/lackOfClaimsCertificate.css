@@ -1,0 +1,51 @@
+.hint-text {
+    color: #706e6b;
+}
+
+.status-msg--success {
+    color: #2e844a;
+    font-weight: 500;
+}
+
+.status-msg--error {
+    color: #ba0517;
+    font-weight: 500;
+}
+
+.error-msg {
+    color: #ba0517;
+    font-size: 0.8125rem;
+    margin-top: 0.5rem;
+}
+
+.file-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.file-link {
+    flex: 1;
+    font-size: 0.875rem;
+    color: #0070d2;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: start;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-link:hover {
+    text-decoration: underline;
+}
+
+.file-date {
+    font-size: 0.75rem;
+    color: #706e6b;
+    white-space: nowrap;
+}

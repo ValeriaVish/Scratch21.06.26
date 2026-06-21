@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_appointment_result__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Last appointment result</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Client did not show up</fullName>
+                <default>false</default>
+                <label>Client did not show up</label>
+            </value>
+            <value>
+                <fullName>Unsuccessful Appointment</fullName>
+                <default>false</default>
+                <label>Unsuccessful Appointment</label>
+            </value>
+            <value>
+                <fullName>Convert to an Application</fullName>
+                <default>false</default>
+                <label>Convert to an Application</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

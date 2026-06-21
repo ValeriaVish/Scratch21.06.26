@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Send_Message_Code__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Send Message Code</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Address of the insured at home</fullName>
+                <default>false</default>
+                <label>Address of the insured at home</label>
+            </value>
+            <value>
+                <fullName>Address of the insured at work</fullName>
+                <default>false</default>
+                <label>Address of the insured at work</label>
+            </value>
+            <value>
+                <fullName>Customer&apos;s home address</fullName>
+                <default>false</default>
+                <label>Customer&apos;s home address</label>
+            </value>
+            <value>
+                <fullName>The client&apos;s address at work</fullName>
+                <default>false</default>
+                <label>The client&apos;s address at work</label>
+            </value>
+            <value>
+                <fullName>Special shipping address  Messages</fullName>
+                <default>false</default>
+                <label>Special shipping address  Messages</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

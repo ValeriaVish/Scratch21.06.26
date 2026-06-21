@@ -1,0 +1,31 @@
+:host {
+    /* ! */
+}
+
+.file-input .slds-form-element__control {
+    position: relative;
+}
+
+.file-input .slds-input[readonly] {
+    padding: 0 var(--lwc-spacingMedium, 1rem) 0 var(--lwc-spacingSmall, 0.75rem);
+    background-color: var(--lwc-colorBackgroundInput, white);
+    border: var(--lwc-borderWidthThin, 1px) solid
+        var(--lwc-colorBorderInput, #dddbda);
+}
+
+.file-input .slds-input:disabled {
+    background-color: var(--lwc-colorBackgroundInputDisabled, #ecebea);
+    border-color: var(--lwc-colorBorderInputDisabled, #c9c7c5);
+}
+
+.file-input .upload-btn-wrapper .upload-btn {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 40px;
+    padding: 0;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}

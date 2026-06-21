@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_Number_Type</name>
+        <label>Check Number Type</label>
+        <locationX>314</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Copy_2_of_Copy_2_of_Update_Agent_Number_Name</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Primary</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Number_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Primary</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Agent_Number_Name</targetReference>
+            </connector>
+            <label>Primary</label>
+        </rules>
+        <rules>
+            <name>Personal</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Number_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Personal</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_2_of_Update_Agent_Number_Name</targetReference>
+            </connector>
+            <label>Personal</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>HebrewType</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+  TEXT({!$Record.ProFin__Number_Type__c}),
+  &quot;Joint&quot;, &quot;משותף&quot;,
+  &quot;Personal&quot;, &quot;אישי&quot;,
+  &quot;Primary&quot;, &quot;ראשי&quot;,
+  &quot;Partnership&quot;, &quot;שת״פ&quot;,
+  &quot;Elementary&quot;, &quot;אלמנטרי&quot;,
+  TEXT({!$Record.ProFin__Number_Type__c})
+)</expression>
+    </formulas>
+    <formulas>
+        <name>PersonalName</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.ProFin__Agent_Number_in_the_Insure__c} &amp;
+&quot; - אישי - &quot; &amp;
+IF(
+  LEN({!$Record.ProFin__Contact_Person_Joint_Agent_Name__r.FirstName}) &gt; 0,
+  {!$Record.ProFin__Contact_Person_Joint_Agent_Name__r.FirstName} &amp;
+  &quot; &quot; &amp; {!$Record.ProFin__Contact_Person_Joint_Agent_Name__r.LastName} &amp; &quot;, &quot;,
+  &quot;&quot;
+) &amp;
+{!$Record.ProFin__Insurance_Company__r.Name}</expression>
+    </formulas>
+    <formulas>
+        <name>PrimaryName</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  LEN(
+    {!$Record.ProFin__Agent_Number_in_the_Insure__c} &amp;
+    &quot; - ראשי, &quot; &amp;
+    {!$Record.ProFin__Insurance_Company__r.Name} &amp;
+    &quot;, &quot; &amp; {!$Record.ProFin__Profit_Center__r.Name}
+  ) &gt; 80,
+
+  {!$Record.ProFin__Agent_Number_in_the_Insure__c} &amp;
+    &quot; - ראשי, &quot; &amp;
+    {!$Record.ProFin__Insurance_Company__r.Name},
+
+  {!$Record.ProFin__Agent_Number_in_the_Insure__c} &amp;
+    &quot; - ראשי, &quot; &amp;
+    {!$Record.ProFin__Insurance_Company__r.Name} &amp;
+    &quot;, &quot; &amp; {!$Record.ProFin__Profit_Center__r.Name}
+)</expression>
+    </formulas>
+    <formulas>
+        <name>StandardName</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.ProFin__Agent_Number_in_the_Insure__c} &amp;
+&quot; - &quot; &amp; {!HebrewType} &amp;
+&quot; - &quot; &amp;
+IF(
+  LEN({!$Record.ProFin__Contact_Person_Joint_Agent_Name__r.FirstName}) &gt; 0,
+  {!$Record.ProFin__Contact_Person_Joint_Agent_Name__r.FirstName} &amp;
+  &quot; &quot; &amp; {!$Record.ProFin__Contact_Person_Joint_Agent_Name__r.LastName} &amp; &quot;, &quot;,
+  &quot;&quot;
+) &amp;
+{!$Record.ProFin__Insurance_Company__r.Name} &amp;
+&quot;, &quot; &amp; {!$Record.ProFin__Profit_Center__r.Name}</expression>
+    </formulas>
+    <interviewLabel>Agent Number - Init Name Field {!$Flow.CurrentDateTime}</interviewLabel>
+    <isTemplate>true</isTemplate>
+    <label>Agent Number - Init Name Field</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Copy_2_of_Copy_2_of_Update_Agent_Number_Name</name>
+        <label>Copy 2 of Copy 2 of Update Agent Number Name</label>
+        <locationX>578</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>StandardName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Copy_2_of_Update_Agent_Number_Name</name>
+        <label>Copy 2 of Update Agent Number Name</label>
+        <locationX>314</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>PersonalName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Agent_Number_Name</name>
+        <label>Update Agent Number Name</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>PrimaryName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Number_Type</targetReference>
+        </connector>
+        <object>Agent_Number__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

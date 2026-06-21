@@ -1,0 +1,37 @@
+<template>
+    <div class={formElementClassName}>
+        <label class="slds-form-element__label">
+            <abbr if:true={required} title="required" class="slds-required"
+                >*</abbr
+            >
+            <slot name="label"> {label} </slot>
+        </label>
+        <div class="slds-form-element__control" onclick={uploadClickHandler}>
+            <input
+                class="slds-input"
+                value={fileName}
+                readonly
+                disabled={disabled}
+                type="text"
+                placeholder=""
+            />
+        </div>
+        <div class="slds-hide">
+            <label data-uploader-label>
+                <lightning-file-upload
+                    record-id={recordId}
+                    label={label}
+                    name="file"
+                    accept={accept}
+                    disabled={disabled}
+                    onuploadfinished={fileUploadedHandler}
+                ></lightning-file-upload>
+            </label>
+        </div>
+        <div if:true={error} class="slds-has-error">
+            <div role="alert" class="form-error slds-form-element__help">
+                {error}
+            </div>
+        </div>
+    </div>
+</template>

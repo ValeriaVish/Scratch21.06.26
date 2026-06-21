@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mortgage_Consult__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Mortgage Consult</label>
+    <referenceTo>Mortgage_Consult__c</referenceTo>
+    <relationshipLabel>Mortgages - borrowers/family members</relationshipLabel>
+    <relationshipName>Mortgages_borrowers_family_members</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

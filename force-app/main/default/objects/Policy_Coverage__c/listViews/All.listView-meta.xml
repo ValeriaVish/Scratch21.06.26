@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Insured_Amount_Cur__c</columns>
+    <columns>Actual_Insurance_Payment_Cur__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Actual_Insurance_Payment_Cur__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <label>All</label>
+</ListView>

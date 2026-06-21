@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>First_Opened_By__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <description>The user who first opened this email in the Ongoing handling view.</description>
+    <label>First Opened By</label>
+    <referenceTo>User</referenceTo>
+    <relationshipLabel>Emails First Opened</relationshipLabel>
+    <relationshipName>Emails_First_Opened</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

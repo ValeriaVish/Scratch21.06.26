@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <formulas>
+        <name>TotalReceiptsAmount</name>
+        <dataType>Currency</dataType>
+        <expression>IF(
+    ISBLANK($Record.ProFin__Claim__r.ProFin__Receipts_Total_Amount__c),
+    $Record.ProFin__Amount__c,
+    $Record.ProFin__Claim__r.ProFin__Receipts_Total_Amount__c + $Record.ProFin__Amount__c
+)</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>Receipts - Add Amount to Related Claim {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Receipts - Add Amount to Related Claim</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Related_Claim</name>
+        <label>Update Related Claim</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Receipts_Total_Amount__c</field>
+            <value>
+                <elementReference>TotalReceiptsAmount</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Claim__r</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Related_Claim</targetReference>
+        </connector>
+        <object>Receipt__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

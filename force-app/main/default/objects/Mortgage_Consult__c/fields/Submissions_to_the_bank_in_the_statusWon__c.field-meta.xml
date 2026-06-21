@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Submissions_to_the_bank_in_the_statusWon__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Submissions to the bank in the statusWon</label>
+    <summaryFilterItems>
+        <field>Mortgage_Submission_to_the_bank__c.Bid_Status__c</field>
+        <operation>equals</operation>
+        <value>won</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Mortgage_Submission_to_the_bank__c.Mortgage_Consult__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

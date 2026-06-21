@@ -1,0 +1,56 @@
+<aura:component
+    implements="lightning:recordHomeTemplate"
+    description="Custom Record Page"
+    access="global"
+>
+    <!-- Header -->
+    <aura:attribute name="left" type="Aura.Component[]" access="global" />
+    <aura:attribute name="right" type="Aura.Component[]" access="global" />
+
+    <!-- Body -->
+    <aura:attribute name="left_col" type="Aura.Component[]" access="global" />
+    <aura:attribute name="right_col" type="Aura.Component[]" access="global" />
+    <aura:attribute name="mid_left" type="Aura.Component[]" access="global" />
+    <aura:attribute name="mid_right" type="Aura.Component[]" access="global" />
+
+    <!-- Footer -->
+    <aura:attribute name="footer" type="Aura.Component[]" access="global" />
+
+    <div>
+        <lightning:layout>
+            <lightning:layoutItem
+                size="7"
+                class="slds-m-vertical_small slds-p-right_small"
+            >
+                {!v.left}
+            </lightning:layoutItem>
+            <lightning:layoutItem size="5" class="slds-m-vertical_small">
+                {!v.right}
+            </lightning:layoutItem>
+        </lightning:layout>
+        <lightning:layout>
+            <lightning:layoutItem size="7">
+                {!v.left_col}
+            </lightning:layoutItem>
+            <lightning:layoutItem size="5">
+                {!v.right_col}
+            </lightning:layoutItem>
+        </lightning:layout>
+        <lightning:layout>
+            <lightning:layoutItem
+                size="9"
+                class="slds-p-top_small slds-p-right_small"
+            >
+                {!v.mid_left}
+            </lightning:layoutItem>
+            <lightning:layoutItem size="3" class="slds-p-top_small">
+                {!v.mid_right}
+            </lightning:layoutItem>
+        </lightning:layout>
+        <lightning:layout>
+            <lightning:layoutItem size="12" class="slds-p-top_small">
+                {!v.footer}
+            </lightning:layoutItem>
+        </lightning:layout>
+    </div>
+</aura:component>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AgentNumber_MustBeNumeric</fullName>
+    <active>true</active>
+    <errorConditionFormula>NOT(ISBLANK(Agent_Number_in_the_Insure__c)) &amp;&amp;
+NOT(ISNUMBER(Agent_Number_in_the_Insure__c))</errorConditionFormula>
+    <errorDisplayField>Agent_Number_in_the_Insure__c</errorDisplayField>
+    <errorMessage>Agent Number must contain numbers only.</errorMessage>
+</ValidationRule>

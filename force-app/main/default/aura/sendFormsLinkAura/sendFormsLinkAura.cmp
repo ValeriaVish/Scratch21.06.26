@@ -1,0 +1,4 @@
+<aura:component implements="force:lightningQuickAction">
+    <aura:handler name="render" value="{!this}" action="{!c.onRender}" />
+    <c:sendFormsLink onclose="{!c.onClose}"></c:sendFormsLink>
+</aura:component>

@@ -1,0 +1,190 @@
+<template>
+    <div class={containerClass}>
+        <!-- Loading State -->
+        <template lwc:if={isLoading}>
+            <div class="slds-align_absolute-center slds-p-around_large">
+                <lightning-spinner
+                    alternative-text="Loading..."
+                    size="medium"
+                ></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error State -->
+        <template lwc:elseif={error}>
+            <div class="slds-p-around_medium">
+                <div
+                    class="slds-notify slds-notify_alert slds-alert_error"
+                    role="alert"
+                >
+                    <span class="slds-assistive-text">error</span>
+                    <h2>{error}</h2>
+                </div>
+            </div>
+        </template>
+
+        <!-- Empty State -->
+        <template lwc:elseif={hasNoData}>
+            <div class="policy-documents-container">
+                <!-- Documents Section with Empty State -->
+                <div class="documents-section documents-section-full">
+                    <div class="empty-state">
+                        <lightning-icon
+                            icon-name="utility:file"
+                            size="large"
+                            class="slds-m-bottom_small"
+                        ></lightning-icon>
+                        <p class="slds-text-heading_medium">
+                            {labelNoPolicyDocuments}
+                        </p>
+                        <p class="slds-text-color_weak">
+                            {labelNoFilesFoundForCarriers}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Main Content -->
+        <template lwc:else>
+            <div class="policy-documents-container has-data">
+                <!-- Documents Table (Left) -->
+                <div class="documents-section">
+                    <h2 class="section-header">{labelPolicyCopies}</h2>
+
+                    <!-- Show empty state when no files, show table when there are files -->
+                    <template lwc:if={isTableEmpty}>
+                        <div class="empty-state">
+                            <lightning-icon
+                                icon-name="utility:file"
+                                size="large"
+                                class="slds-m-bottom_small"
+                            ></lightning-icon>
+                            <p class="slds-text-heading_medium">
+                                {labelNoPolicyDocuments}
+                            </p>
+                            <p class="slds-text-color_weak">
+                                {labelNoDocumentsUploaded}
+                            </p>
+                        </div>
+                    </template>
+
+                    <template lwc:else>
+                        <div class="table-container">
+                            <table class="documents-table">
+                                <thead>
+                                    <tr class="table-header-row">
+                                        <th class="table-header">
+                                            {labelDocumentName}
+                                        </th>
+                                        <th class="table-header type-col">
+                                            {labelType}
+                                        </th>
+                                        <th class="table-header date-col">
+                                            {labelDate}
+                                        </th>
+                                        <th class="table-header action-col">
+                                            {labelAction}
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template
+                                        for:each={selectedCarrierFiles}
+                                        for:item="file"
+                                    >
+                                        <tr
+                                            key={file.contentDocumentId}
+                                            class="table-row"
+                                        >
+                                            <td class="table-cell">
+                                                <a
+                                                    href="#"
+                                                    class="document-link"
+                                                    onclick={handleDocumentClick}
+                                                    data-id={file.contentDocumentId}
+                                                >
+                                                    {file.title}
+                                                </a>
+                                            </td>
+                                            <td class="table-cell">
+                                                <div class="type-cell">
+                                                    <lightning-icon
+                                                        icon-name={file.iconName}
+                                                        size="small"
+                                                        class={file.iconClass}
+                                                    >
+                                                    </lightning-icon>
+                                                    <span class="type-text"
+                                                        >{file.typeDisplay}</span
+                                                    >
+                                                </div>
+                                            </td>
+                                            <td class="table-cell date-cell">
+                                                {file.formattedDate}
+                                            </td>
+                                            <td class="table-cell">
+                                                <button
+                                                    class="download-button"
+                                                    onclick={handleDownload}
+                                                    data-id={file.contentDocumentId}
+                                                    title={labelDownload}
+                                                >
+                                                    <lightning-icon
+                                                        icon-name="utility:download"
+                                                        size="x-small"
+                                                    >
+                                                    </lightning-icon>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Carrier Sidebar (Right) -->
+                <div class="carriers-section">
+                    <h2 class="section-header">{labelInsuranceCompanies}</h2>
+                    <nav class="carriers-nav">
+                        <ul class="carriers-list">
+                            <template for:each={carriers} for:item="carrier">
+                                <li key={carrier.carrierId}>
+                                    <button
+                                        class={carrier.buttonClass}
+                                        onclick={handleCarrierSelect}
+                                        data-id={carrier.carrierId}
+                                    >
+                                        <div class="carrier-logo">
+                                            <template lwc:if={carrier.hasLogo}>
+                                                <img
+                                                    src={carrier.logoUrl}
+                                                    alt={carrier.carrierName}
+                                                    class="carrier-logo-image"
+                                                    onerror={handleLogoError}
+                                                    data-id={carrier.carrierId}
+                                                />
+                                            </template>
+                                            <template lwc:else>
+                                                <lightning-icon
+                                                    icon-name="standard:account"
+                                                    size="medium"
+                                                >
+                                                </lightning-icon>
+                                            </template>
+                                        </div>
+                                        <span class="carrier-name"
+                                            >{carrier.carrierName}</span
+                                        >
+                                    </button>
+                                </li>
+                            </template>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

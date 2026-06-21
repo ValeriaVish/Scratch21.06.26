@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>The_Insurance_Coverage_Provided__c</fullName>
+    <deprecated>false</deprecated>
+    <label>הכיסוי הביטוחי הניתן</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>כיסוי למקרה מוות</fullName>
+                <default>false</default>
+                <label>כיסוי למקרה מוות</label>
+            </value>
+            <value>
+                <fullName>נכות מקצועית</fullName>
+                <default>false</default>
+                <label>נכות מקצועית</label>
+            </value>
+            <value>
+                <fullName>מוות מתאונה</fullName>
+                <default>false</default>
+                <label>מוות מתאונה</label>
+            </value>
+            <value>
+                <fullName>נכות מתאונה</fullName>
+                <default>false</default>
+                <label>נכות מתאונה</label>
+            </value>
+            <value>
+                <fullName>אבדן כושר עבודה</fullName>
+                <default>false</default>
+                <label>אבדן כושר עבודה</label>
+            </value>
+            <value>
+                <fullName>מחלות קשות</fullName>
+                <default>false</default>
+                <label>מחלות קשות</label>
+            </value>
+            <value>
+                <fullName>אחר</fullName>
+                <default>false</default>
+                <label>אחר</label>
+            </value>
+            <value>
+                <fullName>שחרור</fullName>
+                <default>false</default>
+                <label>שחרור</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

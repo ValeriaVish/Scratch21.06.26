@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deposit_Allocation_Steps__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Deposit Allocation - Steps</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Submission to the Company</fullName>
+                <default>true</default>
+                <label>Submission to the Company</label>
+            </value>
+            <value>
+                <fullName>Monitoring Allocation on the Website Based on Amount Accuracy and Value Date</fullName>
+                <default>false</default>
+                <label>Monitoring Allocation on the Website Based on Amount Accuracy and Value Date</label>
+            </value>
+            <value>
+                <fullName>Sending an Updated Deposit Report to the Agent/Client</fullName>
+                <default>false</default>
+                <label>Sending an Updated Deposit Report to the Agent/Client</label>
+            </value>
+            <value>
+                <fullName>Has the Task Been Completed?</fullName>
+                <default>false</default>
+                <label>Has the Task Been Completed?</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

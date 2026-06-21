@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Status__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Sub Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Status__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No Answer</fullName>
+                <default>false</default>
+                <label>No Answer</label>
+            </value>
+            <value>
+                <fullName>Call Again Later</fullName>
+                <default>false</default>
+                <label>Call Again Later</label>
+            </value>
+            <value>
+                <fullName>Prices</fullName>
+                <default>false</default>
+                <label>Prices</label>
+            </value>
+            <value>
+                <fullName>No Need</fullName>
+                <default>false</default>
+                <label>No Need</label>
+            </value>
+            <value>
+                <fullName>Insured not interested - Underwriting</fullName>
+                <default>false</default>
+                <label>Insured not interested - Underwriting</label>
+            </value>
+            <value>
+                <fullName>Waiting for signed forms</fullName>
+                <default>false</default>
+                <label>Waiting for signed forms</label>
+            </value>
+            <value>
+                <fullName>Wrong details</fullName>
+                <default>false</default>
+                <label>Wrong details</label>
+            </value>
+            <value>
+                <fullName>Agency blocked due to collection</fullName>
+                <default>false</default>
+                <label>Agency blocked due to collection</label>
+            </value>
+            <value>
+                <fullName>Agency blocked due to many claims</fullName>
+                <default>false</default>
+                <label>Agency blocked due to many claims</label>
+            </value>
+            <value>
+                <fullName>Policy exists via employer</fullName>
+                <default>false</default>
+                <label>Policy exists via employer</label>
+            </value>
+            <value>
+                <fullName>Sent offer to insured</fullName>
+                <default>false</default>
+                <label>Sent offer to insured</label>
+            </value>
+            <value>
+                <fullName>Sent for policy creation</fullName>
+                <default>false</default>
+                <label>Sent for policy creation</label>
+            </value>
+            <value>
+                <fullName>Complete shield</fullName>
+                <default>false</default>
+                <label>Complete shield</label>
+            </value>
+            <value>
+                <fullName>Insured satisfied with current agency</fullName>
+                <default>false</default>
+                <label>Insured satisfied with current agency</label>
+            </value>
+            <value>
+                <fullName>Waiting for Client Renewal date</fullName>
+                <default>false</default>
+                <label>Waiting for Client Renewal date</label>
+            </value>
+            <value>
+                <fullName>Waiting For Document Completion</fullName>
+                <default>false</default>
+                <label>Waiting For Document Completion</label>
+            </value>
+            <value>
+                <fullName>Documents Completed</fullName>
+                <default>false</default>
+                <label>Documents Completed</label>
+            </value>
+            <value>
+                <fullName>Insured Not Interested - Service</fullName>
+                <default>false</default>
+                <label>Insured Not Interested - Service</label>
+            </value>
+            <value>
+                <fullName>Insured Not Interested - Sale</fullName>
+                <default>false</default>
+                <label>Insured Not Interested - Sale</label>
+            </value>
+            <value>
+                <fullName>Renewed</fullName>
+                <default>false</default>
+                <label>Renewed</label>
+            </value>
+            <value>
+                <fullName>In Progress</fullName>
+                <default>false</default>
+                <label>In Progress</label>
+            </value>
+            <value>
+                <fullName>Renewal Letter was Sent</fullName>
+                <default>false</default>
+                <label>Renewal Letter was Sent</label>
+            </value>
+            <value>
+                <fullName>Renewal Application Created</fullName>
+                <default>false</default>
+                <label>Renewal Application Created</label>
+            </value>
+            <value>
+                <fullName>Not Renewed</fullName>
+                <default>false</default>
+                <label>Not Renewed</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>In process</controllingFieldValue>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <valueName>No Answer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In process</controllingFieldValue>
+            <valueName>Call Again Later</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In process</controllingFieldValue>
+            <valueName>Prices</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In process</controllingFieldValue>
+            <valueName>Waiting for signed forms</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In process</controllingFieldValue>
+            <valueName>Sent offer to insured</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In process</controllingFieldValue>
+            <valueName>Sent for policy creation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In process</controllingFieldValue>
+            <valueName>Complete shield</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In process</controllingFieldValue>
+            <valueName>Waiting for Client Renewal date</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In process</controllingFieldValue>
+            <valueName>Waiting For Document Completion</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In process</controllingFieldValue>
+            <valueName>Documents Completed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <valueName>No Need</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <valueName>Insured not interested - Underwriting</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <valueName>Agency blocked due to collection</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <valueName>Agency blocked due to many claims</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <valueName>Insured satisfied with current agency</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <valueName>Insured Not Interested - Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <valueName>Insured Not Interested - Sale</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Renewal</controllingFieldValue>
+            <valueName>Renewed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Renewal</controllingFieldValue>
+            <valueName>In Progress</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Renewal</controllingFieldValue>
+            <valueName>Renewal Letter was Sent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Renewal</controllingFieldValue>
+            <valueName>Renewal Application Created</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Renewal</controllingFieldValue>
+            <valueName>Not Renewed</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Cancellation of Policy</fullName>
+                <default>false</default>
+                <label>Cancellation of Policy</label>
+            </value>
+            <value>
+                <fullName>Cancellations, Transfers</fullName>
+                <default>false</default>
+                <label>Cancellations, Transfers</label>
+            </value>
+            <value>
+                <fullName>Collection, Delinquency, Debts</fullName>
+                <default>false</default>
+                <label>Collection, Delinquency, Debts</label>
+            </value>
+            <value>
+                <fullName>Eligibility Check</fullName>
+                <default>false</default>
+                <label>Eligibility Check</label>
+            </value>
+            <value>
+                <fullName>Pension Policy Transactions and Changes</fullName>
+                <default>false</default>
+                <label>Pension Policy Transactions and Changes</label>
+            </value>
+            <value>
+                <fullName>Request for Discount Benefits</fullName>
+                <default>false</default>
+                <label>Request for Discount Benefits</label>
+            </value>
+            <value>
+                <fullName>Request for Information on Individual Policies</fullName>
+                <default>false</default>
+                <label>Request for Information on Individual Policies</label>
+            </value>
+            <value>
+                <fullName>Update client information</fullName>
+                <default>false</default>
+                <label>Update client information</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

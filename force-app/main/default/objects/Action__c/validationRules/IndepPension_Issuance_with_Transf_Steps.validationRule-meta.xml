@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IndepPension_Issuance_with_Transf_Steps</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISCHANGED(IndepPension_Issuance_with_Transf_Steps__c),
+OR(
+AND(
+ISPICKVAL(IndepPension_Issuance_with_Transf_Steps__c, &quot;Verification of Issuance Accuracy for Investment Track and Management Fees&quot;),
+NOT(Has_Stage_1_Been_Completed__c)
+),
+AND(
+ISPICKVAL(IndepPension_Issuance_with_Transf_Steps__c, &quot;Sending Standing Order to the Company and Confirming First Payment Collection Timeline&quot;),
+OR(
+NOT(Has_Stage_1_Been_Completed__c),
+NOT(Has_Stage_2_Been_Completed__c)
+)
+),
+AND(
+ISPICKVAL(IndepPension_Issuance_with_Transf_Steps__c, &quot;Follow-up on First Payment Collection&quot;),
+OR(
+NOT(Has_Stage_1_Been_Completed__c),
+NOT(Has_Stage_2_Been_Completed__c),
+NOT(Has_Stage_3_Been_Completed__c)
+)
+),
+AND(
+ISPICKVAL(IndepPension_Issuance_with_Transf_Steps__c, &quot;Monitoring Fund Transfer (If Multiple Transfers Exist, Add Manual Step Details)&quot;),
+OR(
+NOT(Has_Stage_1_Been_Completed__c),
+NOT(Has_Stage_2_Been_Completed__c),
+NOT(Has_Stage_3_Been_Completed__c),
+NOT(Has_Stage_4_Been_Completed__c)
+)
+)
+)
+)</errorConditionFormula>
+    <errorMessage>You must complete the previous steps before proceeding to this step!</errorMessage>
+</ValidationRule>

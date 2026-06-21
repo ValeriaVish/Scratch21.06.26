@@ -1,0 +1,1 @@
+export { LightningElementWithNavigation } from './LightningElementWithNavigation';

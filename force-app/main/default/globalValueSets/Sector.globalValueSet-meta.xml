@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Pension Products</fullName>
+        <default>false</default>
+        <label>Pension Products</label>
+    </customValue>
+    <customValue>
+        <fullName>Non-Pension Products (Savings And Investments)</fullName>
+        <default>false</default>
+        <label>Non-Pension Products (Savings And Investments)</label>
+    </customValue>
+    <customValue>
+        <fullName>Termination Payments</fullName>
+        <default>false</default>
+        <label>Termination Payments</label>
+    </customValue>
+    <customValue>
+        <fullName>Life, Health, And Accident Insurance</fullName>
+        <default>false</default>
+        <label>Life, Health, And Accident Insurance</label>
+    </customValue>
+    <customValue>
+        <fullName>Travel Insurance Abroad</fullName>
+        <default>false</default>
+        <label>Travel Insurance Abroad</label>
+    </customValue>
+    <customValue>
+        <fullName>General Insurance</fullName>
+        <default>false</default>
+        <label>General Insurance</label>
+    </customValue>
+    <customValue>
+        <fullName>Income Tax</fullName>
+        <default>false</default>
+        <label>Income Tax</label>
+    </customValue>
+    <customValue>
+        <fullName>Referrals For Additional / Complementary Services</fullName>
+        <default>false</default>
+        <label>Referrals For Additional / Complementary Services</label>
+    </customValue>
+    <customValue>
+        <fullName>Meetings</fullName>
+        <default>false</default>
+        <label>Meetings</label>
+    </customValue>
+    <masterLabel>Sector</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

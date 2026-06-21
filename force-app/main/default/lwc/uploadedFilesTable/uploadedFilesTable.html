@@ -1,0 +1,50 @@
+<template>
+    <div class="slds-is-relative">
+        <div class="slds-m-bottom_medium header-buttons">
+            <lightning-button
+                type="button"
+                class=""
+                label={labels.Add}
+                variant="brand"
+                icon-name={iconNames.add}
+                onclick={addFileClickHandler}
+            ></lightning-button>
+
+            <lightning-button
+                if:true={hasTableRows}
+                type="button"
+                class="slds-m-left_xx-small delete-btn"
+                variant="destructive"
+                icon-name={iconNames.delete}
+                disabled={isMultipleFileRemoveDisabled}
+                onclick={multipleFileRemoveClickHandler}
+            ></lightning-button>
+        </div>
+
+        <div
+            if:true={hasTableRows}
+            class="slds-m-bottom_medium table-wrapper"
+            style={tableStyles}
+        >
+            <c-datatable
+                data-table
+                key-field="id"
+                columns={tableColumns}
+                data={tableRows}
+                onrowaction={rowActionHandler}
+                onrowselection={rowSelectionHandler}
+                show-row-number-column
+            ></c-datatable>
+        </div>
+
+        <div if:false={hasTableRows} class="">
+            {labels.NoFilesInThisCategory}
+        </div>
+
+        <lightning-spinner
+            if:true={isLoading}
+            variant="brand"
+            alternative-text="Loading"
+        ></lightning-spinner>
+    </div>
+</template>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Policy_Carrier__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <formula>HYPERLINK(
+  LEFT($Api.Partner_Server_URL_260, FIND(&quot;/services&quot;, $Api.Partner_Server_URL_260) - 1) &amp; 
+  &quot;/lightning/r/&quot; &amp; 
+  Life_Policy__r.Carrier__r.Id &amp; 
+  &quot;/view&quot;,
+  Life_Policy__r.Carrier__r.Name,
+  &quot;_blank&quot;
+)</formula>
+    <label>Policy Carrier</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

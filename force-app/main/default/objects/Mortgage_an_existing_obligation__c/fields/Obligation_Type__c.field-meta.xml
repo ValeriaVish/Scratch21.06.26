@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Obligation_Type__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Obligation Type</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Loan</fullName>
+                <default>false</default>
+                <label>Loan</label>
+            </value>
+            <value>
+                <fullName>Other Obligation</fullName>
+                <default>false</default>
+                <label>Other Obligation</label>
+            </value>
+            <value>
+                <fullName>Mortgage</fullName>
+                <default>false</default>
+                <label>Mortgage</label>
+            </value>
+            <value>
+                <fullName>Payment For Rent</fullName>
+                <default>false</default>
+                <label>Payment For Rent</label>
+            </value>
+            <value>
+                <fullName>Alimony</fullName>
+                <default>false</default>
+                <label>Alimony</label>
+            </value>
+            <value>
+                <fullName>Else</fullName>
+                <default>false</default>
+                <label>Else</label>
+            </value>
+            <value>
+                <fullName>Future Loan</fullName>
+                <default>false</default>
+                <label>Future Loan</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

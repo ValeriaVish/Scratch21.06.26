@@ -1,0 +1,17 @@
+<template>
+    <div class="text-align">
+        <lightning-layout>
+            <lightning-layout-item size="3">
+                {account.Name}
+            </lightning-layout-item>
+            <lightning-layout-item size="3">
+                <lightning-button
+                    variant="brand"
+                    label={label.MERGE_LABEL}
+                    title="Primary action"
+                    onclick={handleMergeBtn}
+                ></lightning-button>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+</template>

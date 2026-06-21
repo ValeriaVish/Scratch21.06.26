@@ -1,0 +1,66 @@
+<template>
+    <lightning-card
+        title={label.SELECT_THE_ACCOUNTS_TO_MERGE_LABEL}
+        icon-name="custom:custom63"
+    >
+        <div class="slds-var-m-around_medium">
+            <div class="slds-var-m-bottom_medium">
+                <lightning-layout>
+                    <lightning-layout-item size="6">
+                        <lightning-input
+                            placeholder={label.ENTER_ACCOUNT_TO_SEARCH_LABEL}
+                            value={searchTerm}
+                            onchange={handleSearchInputChange}
+                        ></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="2">
+                        <div
+                            class="slds-var-m-left_medium slds-var-m-top_medium"
+                        >
+                            <lightning-button
+                                label={label.SEARCH_LABEL}
+                                variant="brand"
+                                onclick={handleSearchBtn}
+                            ></lightning-button>
+                        </div>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+
+            <template lwc:if={error}>
+                <c-error-panel
+                    errors={error}
+                    friendly-message={label.AN_ERROR_OCCURED}
+                    type="inlineMessage"
+                    error-button-label={label.SHOW_DETAILS}
+                ></c-error-panel>
+            </template>
+
+            <template lwc:elseif={accountsIsEmpty}
+                >{label.NO_ACCOUNT_FOUND_LABEL}</template
+            >
+
+            <template lwc:elseif={accounts}>
+                <div class="slds-var-m-bottom_medium font-weight text-align">
+                    <lightning-layout>
+                        <lightning-layout-item size="3">
+                            {label.ACCOUNT_NAME}
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3">
+                            {label.ACTION_LABEL}
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+                <template for:each={accounts} for:item="account">
+                    <div key={account.Id} class="slds-var-m-bottom_medium">
+                        <c-household-account-detail
+                            account={account}
+                            label={label}
+                            onmerge={handleMerge}
+                        ></c-household-account-detail>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

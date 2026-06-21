@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FCA_Classification__c</fullName>
+    <deprecated>false</deprecated>
+    <label>FCA Classification</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>None EEA</fullName>
+                <default>false</default>
+                <label>None EEA</label>
+            </value>
+            <value>
+                <fullName>Retail</fullName>
+                <default>false</default>
+                <label>Retail</label>
+            </value>
+            <value>
+                <fullName>Retail exempt</fullName>
+                <default>false</default>
+                <label>Retail exempt</label>
+            </value>
+            <value>
+                <fullName>Commercial</fullName>
+                <default>false</default>
+                <label>Commercial</label>
+            </value>
+            <value>
+                <fullName>Large risk</fullName>
+                <default>false</default>
+                <label>Large risk</label>
+            </value>
+            <value>
+                <fullName>Group risks</fullName>
+                <default>false</default>
+                <label>Group risks</label>
+            </value>
+            <value>
+                <fullName>Reinsurance</fullName>
+                <default>false</default>
+                <label>Reinsurance</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

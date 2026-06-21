@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Provident Fund For Savings - Non-Pension Paying</fullName>
+        <default>false</default>
+        <label>Provident Fund For Savings - Non-Pension Paying</label>
+    </customValue>
+    <customValue>
+        <fullName>Savings For Every Child</fullName>
+        <default>false</default>
+        <label>Savings For Every Child</label>
+    </customValue>
+    <masterLabel>Provident Fund Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

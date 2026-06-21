@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Redemption_Steps__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Redemption - Steps</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Submission to the Company</fullName>
+                <default>true</default>
+                <label>Submission to the Company</label>
+            </value>
+            <value>
+                <fullName>Clarification of Expected Redemption Timeline</fullName>
+                <default>false</default>
+                <label>Clarification of Expected Redemption Timeline</label>
+            </value>
+            <value>
+                <fullName>Sending Redemption Confirmation to the Customer</fullName>
+                <default>false</default>
+                <label>Sending Redemption Confirmation to the Customer</label>
+            </value>
+            <value>
+                <fullName>Has the Task Been Completed?</fullName>
+                <default>false</default>
+                <label>Has the Task Been Completed?</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

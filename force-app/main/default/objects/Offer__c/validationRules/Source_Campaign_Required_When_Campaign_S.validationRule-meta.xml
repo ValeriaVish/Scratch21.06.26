@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source_Campaign_Required_When_Campaign_S</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Source__c, &quot;Campaign&quot;),
+    ISBLANK(Source_Campaign_Custom__c)
+)</errorConditionFormula>
+    <errorDisplayField>Source_Campaign_Custom__c</errorDisplayField>
+    <errorMessage>Source Campaign is required when Source is Campaign.</errorMessage>
+</ValidationRule>

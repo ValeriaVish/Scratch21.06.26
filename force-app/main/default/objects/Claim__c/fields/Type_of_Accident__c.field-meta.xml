@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type_of_Accident__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Type of Accident</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Fractures Due to Accident</fullName>
+                <default>false</default>
+                <label>Fractures Due to Accident</label>
+            </value>
+            <value>
+                <fullName>Burns Resulting from Accident</fullName>
+                <default>false</default>
+                <label>Burns Resulting from Accident</label>
+            </value>
+            <value>
+                <fullName>Daily Compensation for Hospitalization Due to Accident</fullName>
+                <default>false</default>
+                <label>Daily Compensation for Hospitalization Due to Accident</label>
+            </value>
+            <value>
+                <fullName>Compensation for Long-Term Care Condition Resulting from Accident</fullName>
+                <default>false</default>
+                <label>Compensation for Long-Term Care Condition Resulting from Accident</label>
+            </value>
+            <value>
+                <fullName>Disability Due to Accident</fullName>
+                <default>false</default>
+                <label>Disability Due to Accident</label>
+            </value>
+            <value>
+                <fullName>Death Due to Accident</fullName>
+                <default>false</default>
+                <label>Death Due to Accident</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

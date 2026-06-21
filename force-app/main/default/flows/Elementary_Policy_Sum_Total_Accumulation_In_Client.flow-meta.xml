@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <formulas>
+        <name>Total_Accumulation</name>
+        <dataType>Number</dataType>
+        <expression>IF(
+    ISBLANK({!$Record__Prior.ProFin__Premium_Amount__c}),
+    IF(
+        ISBLANK({!$Record.ProFin__Insured_Person__r.ProFin__Total_Accumulation__c}),
+        0 + {!$Record.ProFin__Premium_Amount__c},
+        {!$Record.ProFin__Insured_Person__r.ProFin__Total_Accumulation__c} + {!$Record.ProFin__Premium_Amount__c}
+    ),
+    IF(
+        ISBLANK({!$Record.ProFin__Insured_Person__r.ProFin__Total_Accumulation__c}),
+        0 + {!$Record.ProFin__Premium_Amount__c},
+        ({!$Record.ProFin__Insured_Person__r.ProFin__Total_Accumulation__c} - {!$Record__Prior.ProFin__Premium_Amount__c}) + {!$Record.ProFin__Premium_Amount__c}
+    )
+)</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>Elementary Policy - Sum Total Accumulation In Client {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Elementary Policy - Sum Total Accumulation In Client</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Related_Insured_Person</name>
+        <label>Update Related Insured Person</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Insured_Person__r.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Total_Accumulation__c</field>
+            <value>
+                <elementReference>Total_Accumulation</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Contact</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Related_Insured_Person</targetReference>
+        </connector>
+        <filterFormula>(ISNEW() || ISCHANGED({!$Record.Premium_Amount__c})) &amp;&amp;
+NOT(ISBLANK({!$Record.Insured_Person__c}))</filterFormula>
+        <object>Elementary_Policy__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Replaced_By_If_Alternative_Creat</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Archive_Reason__c, &quot;Alternative Application Created&quot;),
+    ISBLANK(Archived_Application_Replaced_By__c)
+)</errorConditionFormula>
+    <errorDisplayField>Archived_Application_Replaced_By__c</errorDisplayField>
+    <errorMessage>Archived Application Replaced By is required when Archive Reason is &apos;Alternative Application Created&apos;.</errorMessage>
+</ValidationRule>

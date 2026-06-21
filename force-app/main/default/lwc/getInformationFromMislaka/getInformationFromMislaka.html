@@ -1,0 +1,32 @@
+<template>
+    <template if:true={isInternalUser}>
+        <div>
+            <template if:true={havePWA}>
+                <lightning-card>
+                    <lightning-button
+                        label={sendButtonLabel}
+                        onclick={getInformationFromMislaka}
+                        disabled={isButtonDisabled}
+                        class="slds-var-m-left_medium"
+                    ></lightning-button>
+                </lightning-card>
+            </template>
+            <template if:false={havePWA}>
+                <div
+                    class="slds-var-p-around_medium slds-theme_info slds-text-align_center"
+                >
+                    <div class="slds-align_absolute-center">
+                        <lightning-icon
+                            icon-name="utility:warning"
+                            alternative-text="אזהרה"
+                            size="x-small"
+                            variant="warning"
+                            class="slds-var-m-right_x-small"
+                        ></lightning-icon>
+                        <span>{powerOfAttorneyMessage}</span>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </template>
+</template>

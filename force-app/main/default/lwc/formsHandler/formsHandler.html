@@ -1,0 +1,70 @@
+<template>
+    <!-- Progress Modal -->
+    <template if:true={showProgressModal}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            class="slds-modal slds-fade-in-open"
+        >
+            <div class="slds-modal__container">
+                <!-- Header -->
+                <header class="slds-modal__header">
+                    <h2 class="slds-modal__title slds-hyphenate">
+                        מילוי טפסים
+                    </h2>
+                </header>
+
+                <!-- Body -->
+                <div
+                    class="slds-modal__content slds-p-around_medium"
+                    id="modal-content"
+                >
+                    <div
+                        class="slds-align_absolute-center slds-m-bottom_medium"
+                    >
+                        <lightning-spinner
+                            if:true={isPolling}
+                            alternative-text="טוען..."
+                            size="medium"
+                        >
+                        </lightning-spinner>
+                    </div>
+
+                    <div class="slds-text-align_center">
+                        <p class="slds-text-heading_small slds-m-bottom_small">
+                            {progressMessage}
+                        </p>
+                        <p class="slds-text-body_regular">
+                            <strong>סטטוס:</strong> {statusLabel}
+                        </p>
+
+                        <template if:true={errorMessage}>
+                            <div
+                                class="slds-box slds-theme_error slds-m-top_medium"
+                            >
+                                <p class="slds-text-color_error">
+                                    {errorMessage}
+                                </p>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        variant="neutral"
+                        label={buttonLabel}
+                        title={buttonLabel}
+                        onclick={handleAbort}
+                    >
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+
+        <!-- Backdrop -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

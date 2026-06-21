@@ -1,0 +1,192 @@
+<template>
+    <div class="container" dir="rtl">
+        <!-- Main Form -->
+        <template lwc:if={isReady}>
+            <div class="card fade-in">
+                <div class="card-header">
+                    <div class="header-accent"></div>
+                    <div class="header-content">
+                        <div class="header-icon">
+                            <lightning-icon
+                                icon-name="utility:link"
+                                size="x-small"
+                                variant="inverse"
+                            ></lightning-icon>
+                        </div>
+                        <div>
+                            <h2 class="card-title">שלח קליטה והחתמה</h2>
+                            <p class="card-subtitle">
+                                בחר ערוץ שליחה ומלא את הפרטים
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <!-- Channel Selection -->
+                    <p class="section-label">ערוצי שליחה</p>
+                    <div class="channels-grid">
+                        <div class={whatsappClass} onclick={toggleWhatsapp}>
+                            <lightning-icon
+                                icon-name="utility:chat"
+                                size="xx-small"
+                            ></lightning-icon>
+                            <span>WhatsApp</span>
+                        </div>
+                        <div class={smsClass} onclick={toggleSms}>
+                            <lightning-icon
+                                icon-name="utility:sms"
+                                size="xx-small"
+                            ></lightning-icon>
+                            <span>SMS</span>
+                        </div>
+                        <div class={emailClass} onclick={toggleEmail}>
+                            <lightning-icon
+                                icon-name="utility:email"
+                                size="xx-small"
+                            ></lightning-icon>
+                            <span>Email</span>
+                        </div>
+                        <div class={linkClass} onclick={toggleLink}>
+                            <lightning-icon
+                                icon-name="utility:copy"
+                                size="xx-small"
+                            ></lightning-icon>
+                            <span>יצירת קישור</span>
+                        </div>
+                    </div>
+
+                    <!-- Phone field (for WhatsApp / SMS) -->
+                    <template lwc:if={needsPhone}>
+                        <div class="field-group fade-in">
+                            <label class="field-label required-label"
+                                >מספר טלפון</label
+                            >
+                            <lightning-input
+                                type="tel"
+                                value={phone}
+                                onchange={handlePhone}
+                                variant="label-hidden"
+                                placeholder="050-0000000"
+                                class="styled-input"
+                            ></lightning-input>
+                        </div>
+                    </template>
+
+                    <!-- Email field -->
+                    <template lwc:if={needsEmail}>
+                        <div class="field-group fade-in">
+                            <label class="field-label required-label"
+                                >כתובת אימייל</label
+                            >
+                            <lightning-input
+                                type="email"
+                                value={email}
+                                onchange={handleEmail}
+                                variant="label-hidden"
+                                placeholder="email@example.com"
+                                class="styled-input"
+                            ></lightning-input>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="card-footer">
+                    <button
+                        class="btn-submit"
+                        onclick={handleSend}
+                        disabled={isSendDisabled}
+                    >
+                        <template lwc:if={isSending}>
+                            <lightning-spinner
+                                size="small"
+                                variant="inverse"
+                            ></lightning-spinner>
+                        </template>
+                        <template lwc:else>
+                            <span>שלח</span>
+                        </template>
+                    </button>
+                    <template lwc:if={isSendDisabled}>
+                        <p class="footer-hint">{sendHint}</p>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- Generated Link (copy mode) -->
+        <template lwc:if={generatedUrl}>
+            <div class="link-card fade-in">
+                <p class="link-label">הקישור נוצר:</p>
+                <div class="link-row">
+                    <input
+                        type="text"
+                        value={generatedUrl}
+                        readonly
+                        class="link-input"
+                    />
+                    <button class="btn-copy" onclick={handleCopyUrl}>
+                        <lightning-icon
+                            icon-name="utility:copy"
+                            size="xx-small"
+                        ></lightning-icon>
+                    </button>
+                </div>
+                <template lwc:if={copied}>
+                    <p class="copied-msg">הקישור הועתק!</p>
+                </template>
+            </div>
+        </template>
+
+        <!-- WhatsApp redirect -->
+        <template lwc:if={whatsappUrl}>
+            <div class="link-card fade-in">
+                <a href={whatsappUrl} target="_blank" class="btn-wa">
+                    <lightning-icon
+                        icon-name="utility:chat"
+                        size="xx-small"
+                        variant="inverse"
+                    ></lightning-icon>
+                    <span>פתח WhatsApp</span>
+                </a>
+            </div>
+        </template>
+
+        <!-- Success -->
+        <template lwc:if={successMessage}>
+            <div class="toast success-toast fade-in">
+                <lightning-icon
+                    icon-name="utility:success"
+                    size="xx-small"
+                    variant="inverse"
+                ></lightning-icon>
+                <span>{successMessage}</span>
+            </div>
+        </template>
+
+        <!-- Error -->
+        <template lwc:if={errorMessage}>
+            <div class="toast error-toast fade-in">
+                <lightning-icon
+                    icon-name="utility:error"
+                    size="xx-small"
+                    variant="inverse"
+                ></lightning-icon>
+                <span>{errorMessage}</span>
+            </div>
+        </template>
+
+        <!-- No Slug -->
+        <template lwc:if={noSlugError}>
+            <div class="toast warning-toast">
+                <lightning-icon
+                    icon-name="utility:warning"
+                    size="xx-small"
+                ></lightning-icon>
+                <span
+                    >לא הוגדר Forms Slug למשתמש. יש להגדיר בהגדרות המשתמש.</span
+                >
+            </div>
+        </template>
+    </div>
+</template>

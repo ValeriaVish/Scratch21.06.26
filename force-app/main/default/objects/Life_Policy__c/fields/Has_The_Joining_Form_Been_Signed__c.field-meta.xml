@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Has_The_Joining_Form_Been_Signed__c</fullName>
+    <deprecated>false</deprecated>
+    <label>האם נחתם טופס הצטרפות</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>כן</fullName>
+                <default>false</default>
+                <label>כן</label>
+            </value>
+            <value>
+                <fullName>לא</fullName>
+                <default>false</default>
+                <label>לא</label>
+            </value>
+            <value>
+                <fullName>לא ידוע</fullName>
+                <default>false</default>
+                <label>לא ידוע</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

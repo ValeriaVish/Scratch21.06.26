@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Policy_Age_Is_More_Than_One_Year__c</fullName>
+    <deprecated>false</deprecated>
+    <formula>AND(
+NOT(ISBLANK( Life_Policy__c )),
+DATEVALUE( CreatedDate ) - Life_Policy__r.Effective_Date__c &lt; 455)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Policy Age Is More Than One Year</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

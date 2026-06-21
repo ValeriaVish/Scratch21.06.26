@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Communication_Methods_For_Service__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Communication Methods For Service</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Israel Post</fullName>
+                <default>false</default>
+                <label>Israel Post</label>
+            </value>
+            <value>
+                <fullName>Email Post</fullName>
+                <default>false</default>
+                <label>Email Post</label>
+            </value>
+            <value>
+                <fullName>SMS WhatsApp</fullName>
+                <default>false</default>
+                <label>SMS WhatsApp</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

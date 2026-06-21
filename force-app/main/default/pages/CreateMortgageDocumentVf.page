@@ -1,0 +1,7 @@
+<apex:page standardController="Mortgage_Consult__c"
+    extensions="MortgageDocumentRequestVFController"
+    standardStylesheets="false"
+    lightningStylesheets="false"
+    action="{!initializeDocumentSendAction}"
+>
+</apex:page>

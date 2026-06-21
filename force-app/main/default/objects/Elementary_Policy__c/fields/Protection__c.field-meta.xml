@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Protection__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Protection</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Open</fullName>
+                <default>false</default>
+                <label>Open</label>
+            </value>
+            <value>
+                <fullName>Transferred to Customer Handling</fullName>
+                <default>false</default>
+                <label>Transferred to Customer Handling</label>
+            </value>
+            <value>
+                <fullName>Sent to Insurance Company</fullName>
+                <default>false</default>
+                <label>Sent to Insurance Company</label>
+            </value>
+            <value>
+                <fullName>Updated with Insurance Company</fullName>
+                <default>false</default>
+                <label>Updated with Insurance Company</label>
+            </value>
+            <value>
+                <fullName>No Protection Required</fullName>
+                <default>false</default>
+                <label>No Protection Required</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

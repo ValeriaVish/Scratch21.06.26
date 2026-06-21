@@ -1,0 +1,15 @@
+.dashboard-container {
+    width: 100%;
+}
+
+.flows-row {
+    display: flex;
+    justify-content: flex-start; /* or center, as you prefer */
+    gap: 1rem; /* space between flows */
+}
+
+.flow-container {
+    flex: 1 1 0; /* Both flows take equal width, shrink/grow as needed */
+    min-width: 250px; /* You can adjust this */
+    max-width: 400px; /* Keep them smaller, adjust to preference */
+}

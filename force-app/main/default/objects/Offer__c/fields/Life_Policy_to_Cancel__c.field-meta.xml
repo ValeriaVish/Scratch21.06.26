@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Life_Policy_to_Cancel__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <label>Life Policy to Cancel</label>
+    <referenceTo>Life_Policy__c</referenceTo>
+    <relationshipLabel>Offers (Life Policy to Cancel)</relationshipLabel>
+    <relationshipName>Life_Policies_to_Cancel</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

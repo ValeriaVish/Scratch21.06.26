@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mislaka_Record_Level_Response__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Mislaka Record-Level Response</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1001</fullName>
+                <default>false</default>
+                <label>Member not recognized in the system</label>
+            </value>
+            <value>
+                <fullName>1002</fullName>
+                <default>false</default>
+                <label>Member has no rights in the system</label>
+            </value>
+            <value>
+                <fullName>1003</fullName>
+                <default>false</default>
+                <label>Employer does not exist</label>
+            </value>
+            <value>
+                <fullName>1004</fullName>
+                <default>false</default>
+                <label>Account number does not exist</label>
+            </value>
+            <value>
+                <fullName>1005</fullName>
+                <default>false</default>
+                <label>Account number does not match ID number</label>
+            </value>
+            <value>
+                <fullName>1006</fullName>
+                <default>false</default>
+                <label>Account canceled</label>
+            </value>
+            <value>
+                <fullName>1007</fullName>
+                <default>false</default>
+                <label>No power of attorney for license holder</label>
+            </value>
+            <value>
+                <fullName>1008</fullName>
+                <default>false</default>
+                <label>Employee signed section 14</label>
+            </value>
+            <value>
+                <fullName>1009</fullName>
+                <default>false</default>
+                <label>Form not signed</label>
+            </value>
+            <value>
+                <fullName>1010</fullName>
+                <default>false</default>
+                <label>Incorrect uniform coding number</label>
+            </value>
+            <value>
+                <fullName>1011</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>1012</fullName>
+                <default>false</default>
+                <label>Power of attorney for another agent</label>
+            </value>
+            <value>
+                <fullName>1013</fullName>
+                <default>false</default>
+                <label>No rights registered for the member regarding compensation money</label>
+            </value>
+            <value>
+                <fullName>1014</fullName>
+                <default>false</default>
+                <label>Request for granting power of attorney (action 1700) approved by carrier</label>
+            </value>
+            <value>
+                <fullName>1015</fullName>
+                <default>false</default>
+                <label>Request for granting power of attorney (action 1700) rejected in full by carrier</label>
+            </value>
+            <value>
+                <fullName>1016</fullName>
+                <default>false</default>
+                <label>Processing of request 9201 has been stopped Initiated by carrier</label>
+            </value>
+            <value>
+                <fullName>1017</fullName>
+                <default>false</default>
+                <label>Request for power of attorney (1700) partially approved by carrier</label>
+            </value>
+            <value>
+                <fullName>1018</fullName>
+                <default>false</default>
+                <label>Data in our possession indicates that the member for whom the information is requested has passed away</label>
+            </value>
+            <value>
+                <fullName>1019</fullName>
+                <default>false</default>
+                <label>Member receives a Allowance</label>
+            </value>
+            <value>
+                <fullName>1020</fullName>
+                <default>false</default>
+                <label>Forms received and forwarded for processing</label>
+            </value>
+            <value>
+                <fullName>1021</fullName>
+                <default>false</default>
+                <label>Request cannot be processed based on the forms received</label>
+            </value>
+            <value>
+                <fullName>1022</fullName>
+                <default>false</default>
+                <label>Supported parent details cannot be updated</label>
+            </value>
+            <value>
+                <fullName>1023</fullName>
+                <default>false</default>
+                <label>Not all required documents received</label>
+            </value>
+            <value>
+                <fullName>1024</fullName>
+                <default>false</default>
+                <label>Distributor does not have an agreement with carrier</label>
+            </value>
+            <value>
+                <fullName>1025</fullName>
+                <default>false</default>
+                <label>Request to cancel power of attorney rejected by carrier</label>
+            </value>
+            <value>
+                <fullName>1026</fullName>
+                <default>false</default>
+                <label>Request to cancel power of attorney processed by carrier</label>
+            </value>
+            <value>
+                <fullName>1027</fullName>
+                <default>false</default>
+                <label>Details updated</label>
+            </value>
+            <value>
+                <fullName>1028</fullName>
+                <default>false</default>
+                <label>The request cannot be made, the insurance coverage was purchased from an external insurer (according to the Financial Services Supervision Regulations (Provident Fund) (Insurance Coverage in Provident Funds), 2013))</label>
+            </value>
+            <value>
+                <fullName>1029</fullName>
+                <default>false</default>
+                <label>The request was rejected due to a mismatch between the interface and the attached form</label>
+            </value>
+            <value>
+                <fullName>1030</fullName>
+                <default>false</default>
+                <label>Processing of an ongoing production request (2100/1, 2200/1, 2300/1, 2400/1) was terminated on an initiative basis by the carrier</label>
+            </value>
+            <value>
+                <fullName>1031</fullName>
+                <default>false</default>
+                <label>A distributor&apos;s request to cancel a produkzia report was approved (2500)</label>
+            </value>
+            <value>
+                <fullName>1032</fullName>
+                <default>false</default>
+                <label>A produkzia report cannot be provided for the requesting distributor</label>
+            </value>
+            <value>
+                <fullName>1033</fullName>
+                <default>false</default>
+                <label>A distributor&apos;s request to cancel a produkzia report was not approved</label>
+            </value>
+            <value>
+                <fullName>1040</fullName>
+                <default>false</default>
+                <label>Response to a power of attorney request - all member accounts managed by a carrier are excluded in the block Exceptions, exceptions approved</label>
+            </value>
+            <value>
+                <fullName>1101</fullName>
+                <default>false</default>
+                <label>Member does not have a fund with the status &quot;Non-depositing member&quot;</label>
+            </value>
+            <value>
+                <fullName>1102</fullName>
+                <default>false</default>
+                <label>There is a product with the status &quot;Non-depositing member&quot; in a comprehensive fund only</label>
+            </value>
+            <value>
+                <fullName>1103</fullName>
+                <default>false</default>
+                <label>There is a product with the status &quot;Non-depositing member&quot; in a general fund only</label>
+            </value>
+            <value>
+                <fullName>1104</fullName>
+                <default>false</default>
+                <label>There is a product with the status &quot;Non-depositing member&quot; in a comprehensive fund and a general fund</label>
+            </value>
+            <value>
+                <fullName>1105</fullName>
+                <default>false</default>
+                <label>Appendix D does not exist / Appendix D that was transferred is not signed</label>
+            </value>
+            <value>
+                <fullName>1106</fullName>
+                <default>false</default>
+                <label>The employer details reported in the &quot;Employer details&quot; block in the events interface do not match the statement attached to the request</label>
+            </value>
+            <value>
+                <fullName>1107</fullName>
+                <default>false</default>
+                <label>Request to cancel an ongoing event has been approved.</label>
+            </value>
+            <value>
+                <fullName>1108</fullName>
+                <default>false</default>
+                <label>Request to cancel an ongoing event has been rejected</label>
+            </value>
+            <value>
+                <fullName>1109</fullName>
+                <default>false</default>
+                <label>Form illegible</label>
+            </value>
+            <value>
+                <fullName>1110</fullName>
+                <default>false</default>
+                <label>Form expired</label>
+            </value>
+            <value>
+                <fullName>1111</fullName>
+                <default>false</default>
+                <label>No relevant information for the employer</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

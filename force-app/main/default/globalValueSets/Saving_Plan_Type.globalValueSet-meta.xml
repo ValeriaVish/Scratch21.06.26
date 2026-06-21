@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Alternative Investment Fund</fullName>
+        <default>false</default>
+        <label>Alternative Investment Fund</label>
+    </customValue>
+    <customValue>
+        <fullName>Financial Savings Policy</fullName>
+        <default>false</default>
+        <label>Financial Savings Policy</label>
+    </customValue>
+    <masterLabel>Saving Plan Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

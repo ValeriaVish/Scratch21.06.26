@@ -1,0 +1,606 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Get_Action_Record_Types_With_Translation</name>
+        <label>Get Action Record Types With Translation</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>RecordTypesWithTranslation</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Get_Finance_Consult_Related_Life_Policies</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>objectName</name>
+            <value>
+                <stringValue>ProFin__Action__c</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>RecordTypesWithTranslation</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Action_Default_Fields</name>
+        <label>Assign Action Default Fields</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>ActionVar.Finance_Consult__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Finance_Consult.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ActionVar.Insured_Person__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Finance_Consult.Insured_Person__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ActionVar.Household__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triggered_Finance_Consult.Client__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ActionVar.Referent__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Referent.recordId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ActionVar.Agent__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Agent.recordId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Throug_Selected_Actions</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_New_Action_to_Collection</name>
+        <label>Assign New Action to Collection</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>ActionCollection</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>ActionVar</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Throug_Selected_Actions</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_New_Action_Variable</name>
+        <label>Assign New Action Variable</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>ActionVar.RecordTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Throug_Selected_Actions.Action_Type</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ActionVar.Life_Policy__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Throug_Selected_Actions.Life_Policy_Data_Table.firstSelectedRow.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ActionVar.Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ActionName</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_New_Action_to_Collection</targetReference>
+        </connector>
+    </assignments>
+    <dynamicChoiceSets>
+        <name>ActionTypeCoiceReource</name>
+        <collectionReference>Get_Action_Record_Types_With_Translation</collectionReference>
+        <dataType>String</dataType>
+        <displayField>Name</displayField>
+        <object>RecordType</object>
+        <valueField>Id</valueField>
+    </dynamicChoiceSets>
+    <environments>Default</environments>
+    <formulas>
+        <name>ActionName</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+    {!Get_Selected_Action_Record_Type.Name},
+    &quot;Appointment of a Specific Private Agent&quot;, &quot;מינוי סוכן פרט ספציפי&quot;,
+    &quot;Appointment of a Private Agent for All Policies in the Company&quot;, &quot;מינוי סוכן פרט על כל הפוליסות בחברה&quot;,
+    &quot;Appointment of a Pension Agent in 2&quot;, &quot;מינוי סוכן פנסיוני ב2&quot;,
+    &quot;Appointment of a Pension Agent in 1&quot;, &quot;מינוי סוכן פנסיוני ב1&quot;,
+    &quot;Redemption&quot;, &quot;פדיון&quot;,
+    &quot;Cancellation&quot;, &quot;ביטול&quot;,
+    &quot;Reversal of Cancellation&quot;, &quot;חרטה מביטול&quot;,
+    &quot;Ownership Transfer&quot;, &quot;קבלת בעלות&quot;,
+    &quot;Track Change&quot;, &quot;שינוי מסלול&quot;,
+    &quot;Deposit Allocation&quot;, &quot;שיוך הפקדה&quot;,
+    &quot;Claim&quot;, &quot;תביעה&quot;,
+    &quot;Suspension of Self-Employed Deposits&quot;, &quot;עצירת הפקדות עצמאי&quot;,
+    &quot;Deposit Amount Change&quot;, &quot;שינוי סכום הפקדה&quot;,
+    &quot;Deposit Allocation&quot;, &quot;שיוך הפקדה&quot;,
+    &quot;Employee Pension Issuance with Transfer&quot;, &quot;הפקה פנסיה שכיר עם ניוד&quot;,
+    &quot;New Employee Pension Issuance&quot;, &quot;הפקה פנסיה שכיר חדש&quot;,
+    &quot;Active Employee Provident Fund Issuance with Transfer&quot;, &quot;הפקה השתלמות שכיר פעיל עם ניוד&quot;,
+    &quot;New Employee Provident Fund Issuance&quot;, &quot;הפקה השתלמות שכיר חדש&quot;,
+    &quot;Active Employee Gemel Fund Issuance with Transfer&quot;, &quot;הפקה גמל שכיר פעיל עם ניוד&quot;,
+    &quot;New Employee Gemel Fund Issuance&quot;, &quot;הפקה גמל שכיר חדש&quot;,
+    &quot;New Health Insurance Issuance&quot;, &quot;הפקה בריאות חדשה&quot;,
+    &quot;New Health Insurance Issuance + Cancellation of Old Policy&quot;, &quot;הפקה בריאות + ביטול פוליסה ישנה&quot;,
+    &quot;New Risk Insurance Issuance&quot;, &quot;הפקה ריסק חדש&quot;,
+    &quot;Independent Pension Issuance with Transfer&quot;, &quot;הפקה פנסיה עצמאי עם ניוד&quot;,
+    &quot;New Independent Pension Issuance&quot;, &quot;הפקה פנסיה עצמאי חדש&quot;,
+    &quot;Independent Provident Fund Issuance with Transfer and Standing Order Deposit&quot;, &quot;הפקה השתלמות עצמאי עם ניוד והפקדה בהוק&quot;,
+    &quot;Independent Provident Fund Issuance with Transfer and One-Time Deposit&quot;, &quot;הפקה השתלמות עצמאי עם ניוד והפקדה ח\&quot;פ&quot;,
+    &quot;New Independent Provident Fund Issuance&quot;, &quot;הפקה השתלמות עצמאי חדש&quot;,
+    &quot;Issuance for Inactive Independent with Transfer / Fund Consolidation&quot;, &quot;הפקה עצמאי לא פעיל עם ניוד / איחוד קופות&quot;,
+    &quot;Investment Provident Fund Issuance with Transfer and One-Time Deposit&quot;, &quot;הפקה גמל להשקעה עם ניוד והפקדה ח\&quot;פ&quot;,
+    &quot;Investment Provident Fund Issuance with Transfer and Standing Order Deposit&quot;, &quot;הפקה גמל להשקעה עם ניוד והפקדה בהוק&quot;,
+    &quot;New Independent Investment Provident Fund Issuance&quot;, &quot;הפקה גמל להשקעה עצמאי חדש&quot;,
+    &quot;New Risk Insurance Issuance + Cancellation of Old Policy&quot;, &quot;הפקה ריסק + ביטול פוליסה ישנה&quot;,
+    &quot;Insurance Umbrella Issuance&quot;, &quot;הפקה מטריה ביטוחית&quot;,
+    &quot;SA - Disability Insurance Issuance&quot;, &quot;הפקה אכ\&quot;ע - SA&quot;,
+    &quot;Disability Insurance Issuance - SA Under Employer&quot;, &quot;הפקה אכ\&quot;ע - SA תחת מעסיק&quot;,
+    &quot;Financial Savings Issuance - One-Time Deposit&quot;, &quot;הפקה חיסכון פיננסי הפקדה ח\&quot;פ&quot;,
+    &quot;Financial Savings Issuance - Standing Order Deposit&quot;, &quot;הפקה חיסכון פיננסי הפקדה הו\&quot;ק&quot;,
+    &quot;Financial Savings Issuance - One-Time Deposit + Standing Order Deposit&quot;, &quot;הפקה חיסכון פיננסי הפקדה ח\&quot;פ + הו\&quot;ק&quot;,
+    &quot;Inactive Employee Gemel Fund Issuance with Transfer&quot;, &quot;הפקה גמל שכיר לא פעיל עם ניוד&quot;,
+    &quot;Inactive Employee Provident Fund Issuance with Transfer&quot;, &quot;הפקה השתלמות שכיר לא פעיל עם ניוד&quot;,
+    {!Get_Selected_Action_Record_Type.Name})
+&amp; &quot; - &quot; &amp; {!Get_Triggered_Finance_Consult.ProFin__First_Name__c} &amp; &quot; &quot; &amp; {!Get_Triggered_Finance_Consult.ProFin__Last_Name__c}</expression>
+    </formulas>
+    <interviewLabel>Finance Consult - Create Multiple Actions {!$Flow.CurrentDateTime}</interviewLabel>
+    <isTemplate>true</isTemplate>
+    <label>Finance Consult - Create Multiple Actions</label>
+    <loops>
+        <name>Loop_Throug_Selected_Actions</name>
+        <label>Loop Throug Selected Actions</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>NewActionRepeater.AllItems</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Get_Selected_Action_Record_Type</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Create_New_Actions</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>Create_New_Actions</name>
+        <label>Create New Actions</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>SuccessScreen</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
+        <inputReference>ActionCollection</inputReference>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Finance_Consult_Related_Life_Policies</name>
+        <label>Get Finance Consult Related Life Policies</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>New_Action_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Potential__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Triggered_Finance_Consult.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Life_Policy__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Selected_Action_Record_Type</name>
+        <label>Get Selected Action Record Type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_New_Action_Variable</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ProFin__Action__c</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Loop_Throug_Selected_Actions.Action_Type</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Triggered_Finance_Consult</name>
+        <label>Get Triggered Finance Consult</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Action_Record_Types_With_Translation</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Finance_Consult__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Error_Screen</name>
+        <label>Error Screen</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>displayError</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 18px; color: rgb(234, 10, 10);&quot;&gt;{!$Flow.FaultMessage}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>New_Action_Screen</name>
+        <label>New Action Screen</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Assign_Action_Default_Fields</targetReference>
+        </connector>
+        <fields>
+            <name>New_Action_Screen_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>New_Action_Screen_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Agent</name>
+                    <extensionName>flowruntime:lookup</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>fieldApiName</name>
+                        <value>
+                            <stringValue>ProFin__Agent__c</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value>
+                            <stringValue>Agent</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>objectApiName</name>
+                        <value>
+                            <stringValue>ProFin__Action__c</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>required</name>
+                        <value>
+                            <booleanValue>true</booleanValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>recordId</name>
+                        <value>
+                            <elementReference>Get_Triggered_Finance_Consult.Agent__r.Id</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>New_Action_Screen_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Referent</name>
+                    <extensionName>flowruntime:lookup</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>fieldApiName</name>
+                        <value>
+                            <stringValue>ProFin__Referent__c</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>label</name>
+                        <value>
+                            <stringValue>Referent</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>objectApiName</name>
+                        <value>
+                            <stringValue>ProFin__Action__c</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputParameters>
+                        <name>required</name>
+                        <value>
+                            <booleanValue>true</booleanValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>NewActionRepeater</name>
+            <fieldType>Repeater</fieldType>
+            <fields>
+                <name>Life_Policy_Data_Table</name>
+                <dataTypeMappings>
+                    <typeName>T</typeName>
+                    <typeValue>Life_Policy__c</typeValue>
+                </dataTypeMappings>
+                <extensionName>flowruntime:datatable</extensionName>
+                <fieldType>ComponentInstance</fieldType>
+                <inputParameters>
+                    <name>label</name>
+                    <value>
+                        <stringValue>Life Policies</stringValue>
+                    </value>
+                </inputParameters>
+                <inputParameters>
+                    <name>selectionMode</name>
+                    <value>
+                        <stringValue>SINGLE_SELECT</stringValue>
+                    </value>
+                </inputParameters>
+                <inputParameters>
+                    <name>minRowSelection</name>
+                    <value>
+                        <numberValue>0.0</numberValue>
+                    </value>
+                </inputParameters>
+                <inputParameters>
+                    <name>shouldDisplayLabel</name>
+                    <value>
+                        <booleanValue>true</booleanValue>
+                    </value>
+                </inputParameters>
+                <inputParameters>
+                    <name>tableData</name>
+                    <value>
+                        <elementReference>Get_Finance_Consult_Related_Life_Policies</elementReference>
+                    </value>
+                </inputParameters>
+                <inputParameters>
+                    <name>isShowSearchBar</name>
+                    <value>
+                        <booleanValue>true</booleanValue>
+                    </value>
+                </inputParameters>
+                <inputParameters>
+                    <name>maxRowSelection</name>
+                    <value>
+                        <numberValue>1.0</numberValue>
+                    </value>
+                </inputParameters>
+                <inputParameters>
+                    <name>columns</name>
+                    <value>
+                        <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-b99a&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;{!$Label.ProFin__Life_Policy}&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Life Policy Name&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;ProFin__Policy_Number__c&quot;,&quot;guid&quot;:&quot;column-f0b9&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;{!$Label.ProFin__Policy_Number}&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Policy Number&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;ProFin__Carrier_Name_Formula__c&quot;,&quot;guid&quot;:&quot;column-5dc8&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;{!$Label.ProFin__Carrier_Name}&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:2,&quot;label&quot;:&quot;Carrier Name Formula&quot;,&quot;type&quot;:&quot;customRichText&quot;},{&quot;apiName&quot;:&quot;ProFin__Policy_Status__c&quot;,&quot;guid&quot;:&quot;column-b3c7&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;{!$Label.ProFin__Status}&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:3,&quot;label&quot;:&quot;Policy Status&quot;,&quot;type&quot;:&quot;text&quot;}]</stringValue>
+                    </value>
+                </inputParameters>
+                <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                <isRequired>true</isRequired>
+                <storeOutputAutomatically>true</storeOutputAutomatically>
+                <styleProperties>
+                    <verticalAlignment>
+                        <stringValue>top</stringValue>
+                    </verticalAlignment>
+                    <width>
+                        <stringValue>12</stringValue>
+                    </width>
+                </styleProperties>
+            </fields>
+            <fields>
+                <name>Action_Type</name>
+                <choiceReferences>ActionTypeCoiceReource</choiceReferences>
+                <dataType>String</dataType>
+                <fieldText>Action Type</fieldText>
+                <fieldType>DropdownBox</fieldType>
+                <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                <isRequired>true</isRequired>
+                <styleProperties>
+                    <verticalAlignment>
+                        <stringValue>top</stringValue>
+                    </verticalAlignment>
+                    <width>
+                        <stringValue>12</stringValue>
+                    </width>
+                </styleProperties>
+            </fields>
+            <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>SuccessScreen</name>
+        <label>Success Screen</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Success_Display_Text</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;New Actions Successfully Created&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Triggered_Finance_Consult</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>ActionCollection</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Action__c</objectType>
+    </variables>
+    <variables>
+        <name>ActionVar</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Action__c</objectType>
+    </variables>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

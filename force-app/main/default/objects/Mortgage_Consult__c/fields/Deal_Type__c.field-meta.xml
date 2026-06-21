@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deal_Type__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Deal Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Second Hand</fullName>
+                <default>false</default>
+                <label>Second Hand</label>
+            </value>
+            <value>
+                <fullName>Price For The Mishtaken</fullName>
+                <default>false</default>
+                <label>Price For The Mishtaken</label>
+            </value>
+            <value>
+                <fullName>Buying From Contractor</fullName>
+                <default>false</default>
+                <label>Buying From Contractor</label>
+            </value>
+            <value>
+                <fullName>AllTarget Loan</fullName>
+                <default>false</default>
+                <label>AllTarget Loan</label>
+            </value>
+            <value>
+                <fullName>Recycle</fullName>
+                <default>false</default>
+                <label>Recycle</label>
+            </value>
+            <value>
+                <fullName>Recycle + Addition</fullName>
+                <default>false</default>
+                <label>Recycle + Addition</label>
+            </value>
+            <value>
+                <fullName>Opposite Mortgage</fullName>
+                <default>false</default>
+                <label>Opposite Mortgage</label>
+            </value>
+            <value>
+                <fullName>extension</fullName>
+                <default>false</default>
+                <label>extension</label>
+            </value>
+            <value>
+                <fullName>Else</fullName>
+                <default>false</default>
+                <label>Else</label>
+            </value>
+            <value>
+                <fullName>drag</fullName>
+                <default>false</default>
+                <label>drag</label>
+            </value>
+            <value>
+                <fullName>drag and drop</fullName>
+                <default>false</default>
+                <label>drag and drop</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

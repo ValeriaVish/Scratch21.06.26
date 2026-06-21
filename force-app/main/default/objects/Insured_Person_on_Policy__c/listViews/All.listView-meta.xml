@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Insured_Person__c</columns>
+    <columns>Life_Policy__c</columns>
+    <columns>Policy_Carrier__c</columns>
+    <columns>Policy_Status__c</columns>
+    <columns>Policy_Start_Date__c</columns>
+    <columns>Policy_Agent_Number__c</columns>
+    <columns>Policy_Household__c</columns>
+    <columns>Policy_Is_A_Borrower__c</columns>
+    <columns>Policy_Record_Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

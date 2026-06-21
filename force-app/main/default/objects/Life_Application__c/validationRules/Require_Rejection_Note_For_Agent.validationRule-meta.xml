@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Rejection_Note_For_Agent</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Sub_Status__c, &quot;Rejected - Agent&quot;),
+    ISBLANK(Rejection_Note_for_the_Agent__c)
+)</errorConditionFormula>
+    <errorDisplayField>Rejection_Note_for_the_Agent__c</errorDisplayField>
+    <errorMessage>Rejection Note for the Agent must be filled out when the Sub Status is &apos;Rejected - Agent&apos;.&quot;</errorMessage>
+</ValidationRule>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rejection_reason__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Rejection reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Sub_Status__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not Interested in an Appointment</fullName>
+                <default>false</default>
+                <label>Not Interested in an Appointment</label>
+            </value>
+            <value>
+                <fullName>Not Interested in an Offer</fullName>
+                <default>false</default>
+                <label>Not Interested in an Offer</label>
+            </value>
+            <value>
+                <fullName>No Money</fullName>
+                <default>false</default>
+                <label>No Money</label>
+            </value>
+            <value>
+                <fullName>Not Relevant</fullName>
+                <default>false</default>
+                <label>Not Relevant</label>
+            </value>
+            <value>
+                <fullName>Already Insured as a Subsidiary</fullName>
+                <default>false</default>
+                <label>Already Insured as a Subsidiary</label>
+            </value>
+            <value>
+                <fullName>Satisfied in Current Agency</fullName>
+                <default>false</default>
+                <label>Satisfied in Current Agency</label>
+            </value>
+            <value>
+                <fullName>Price</fullName>
+                <default>false</default>
+                <label>Price</label>
+            </value>
+            <value>
+                <fullName>Shield</fullName>
+                <default>false</default>
+                <label>Shield</label>
+            </value>
+            <value>
+                <fullName>Poor Service</fullName>
+                <default>false</default>
+                <label>Poor Service</label>
+            </value>
+            <value>
+                <fullName>Multiple Claims</fullName>
+                <default>false</default>
+                <label>Multiple Claims</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Not Renewed</controllingFieldValue>
+            <valueName>Price</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Renewed</controllingFieldValue>
+            <valueName>Shield</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Renewed</controllingFieldValue>
+            <valueName>Poor Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Renewed</controllingFieldValue>
+            <valueName>Multiple Claims</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Not Renewed</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

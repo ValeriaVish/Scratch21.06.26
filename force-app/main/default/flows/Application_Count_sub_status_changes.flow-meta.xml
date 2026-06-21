@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_Sub_Status_Value</name>
+        <label>Check Sub Status Value</label>
+        <locationX>974</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>In_the_care_of_the_insurance_company</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>In the care of the insurance company</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Triggering_record</targetReference>
+            </connector>
+            <label>In the care of the insurance company</label>
+        </rules>
+        <rules>
+            <name>Rejected_Agent</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Rejected - Agent</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Triggering_record2</targetReference>
+            </connector>
+            <label>Rejected - Agent</label>
+        </rules>
+        <rules>
+            <name>Reject_Handled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Reject Handled</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Triggering_record3</targetReference>
+            </connector>
+            <label>Reject Handled</label>
+        </rules>
+        <rules>
+            <name>Waiting_For_Reflection</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Waiting For Reflection</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Triggering_record4</targetReference>
+            </connector>
+            <label>Waiting For Reflection</label>
+        </rules>
+        <rules>
+            <name>Finished_Reflection</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Finished Reflection</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Triggering_record5</targetReference>
+            </connector>
+            <label>Finished Reflection</label>
+        </rules>
+        <rules>
+            <name>Reflection_Rejected</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Reflection Rejected</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Triggering_record6</targetReference>
+            </connector>
+            <label>Reflection Rejected</label>
+        </rules>
+        <rules>
+            <name>Reflection_Reject_Handled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ProFin__Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Reflection Reject Handled</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Triggering_record7</targetReference>
+            </connector>
+            <label>Reflection Reject Handled</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>Agnet_clicks</name>
+        <dataType>Number</dataType>
+        <expression>IF(ISBLANK({!$Record.ProFin__Clicks_on_Sub_Status_Rejection_for_Agent__c}), 1, {!$Record.ProFin__Clicks_on_Sub_Status_Rejection_for_Agent__c}  + 1)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>Handeled_clicks</name>
+        <dataType>Number</dataType>
+        <expression>IF(ISBLANK({!$Record.ProFin__Clicks_on_Sub_Status_for_Rejection_Handl__c} ), 1, {!$Record.ProFin__Clicks_on_Sub_Status_for_Rejection_Handl__c}  + 1)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>in_care_value</name>
+        <dataType>Number</dataType>
+        <expression>IF(ISBLANK({!$Record.ProFin__Clicks_on_Sub_Status_in_Insurance_Compan__c}), 1, {!$Record.ProFin__Clicks_on_Sub_Status_in_Insurance_Compan__c} + 1)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>Ref_Reg_Clicks</name>
+        <dataType>Number</dataType>
+        <expression>IF(ISBLANK({!$Record.ProFin__Clicks_on_Sub_Status_Reflection_Failed__c}), 1, {!$Record.ProFin__Clicks_on_Sub_Status_Reflection_Failed__c} + 1)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>Ref_Rej_Han_Clicks</name>
+        <dataType>Number</dataType>
+        <expression>IF(ISBLANK({!$Record.ProFin__Clicks_on_Sub_Status_Reflection_Rejectio__c}), 1, {!$Record.ProFin__Clicks_on_Sub_Status_Reflection_Rejectio__c} + 1)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>Success_Clicks</name>
+        <dataType>Number</dataType>
+        <expression>IF(ISBLANK({!$Record.ProFin__Clicks_on_Sub_Status_Reflection_Successf__c}), 1, {!$Record.ProFin__Clicks_on_Sub_Status_Reflection_Successf__c} + 1)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>Waiting_Clicks</name>
+        <dataType>Number</dataType>
+        <expression>IF(ISBLANK({!$Record.ProFin__Clicks_on_Sub_Status_Awaiting_Reflection__c}), 1, {!$Record.ProFin__Clicks_on_Sub_Status_Awaiting_Reflection__c}+ 1)</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>Application - Count sub status changes {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Application - Count sub status changes</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Triggering_record</name>
+        <label>Update Triggering record</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Clicks_on_Sub_Status_in_Insurance_Compan__c</field>
+            <value>
+                <elementReference>in_care_value</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Triggering_record2</name>
+        <label>Update Triggering record2</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Clicks_on_Sub_Status_Rejection_for_Agent__c</field>
+            <value>
+                <elementReference>Agnet_clicks</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Triggering_record3</name>
+        <label>Update Triggering record3</label>
+        <locationX>578</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Clicks_on_Sub_Status_for_Rejection_Handl__c</field>
+            <value>
+                <elementReference>Handeled_clicks</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Triggering_record4</name>
+        <label>Update Triggering record4</label>
+        <locationX>842</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Clicks_on_Sub_Status_Awaiting_Reflection__c</field>
+            <value>
+                <elementReference>Waiting_Clicks</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Triggering_record5</name>
+        <label>Update Triggering record5</label>
+        <locationX>1106</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Clicks_on_Sub_Status_Reflection_Successf__c</field>
+            <value>
+                <elementReference>Success_Clicks</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Triggering_record6</name>
+        <label>Update Triggering record6</label>
+        <locationX>1370</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Clicks_on_Sub_Status_Reflection_Failed__c</field>
+            <value>
+                <elementReference>Ref_Reg_Clicks</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Triggering_record7</name>
+        <label>Update Triggering record7</label>
+        <locationX>1634</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Clicks_on_Sub_Status_Reflection_Rejectio__c</field>
+            <value>
+                <elementReference>Ref_Rej_Han_Clicks</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>848</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Sub_Status_Value</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Sub_Status__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Sub_Status__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </filters>
+        <object>Life_Application__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

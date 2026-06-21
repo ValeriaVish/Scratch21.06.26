@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Rejection_Handling_Note</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Sub_Status__c, &quot;Reject Handled&quot;),
+    ISBLANK(Rejection_Handling_Note__c)
+)</errorConditionFormula>
+    <errorDisplayField>Rejection_Handling_Note__c</errorDisplayField>
+    <errorMessage>Rejection Handling Note must be filled out when the Sub Status is &apos;Reject Handled&apos;.&quot;</errorMessage>
+</ValidationRule>

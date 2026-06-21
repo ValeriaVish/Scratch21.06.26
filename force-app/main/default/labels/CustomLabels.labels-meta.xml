@@ -1,0 +1,1960 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Account_Details</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Account Details</shortDescription>
+        <value>Account Details</value>
+    </labels>
+    <labels>
+        <fullName>Account_Information</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Account Information</shortDescription>
+        <value>Account Information</value>
+    </labels>
+    <labels>
+        <fullName>Account_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account Name</shortDescription>
+        <value>Account Name</value>
+    </labels>
+    <labels>
+        <fullName>Account_and_Contacts_Successfully_Created</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account and Contacts Successfully Created</shortDescription>
+        <value>Account and Contacts Successfully Created</value>
+    </labels>
+    <labels>
+        <fullName>Account_merge_failed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account merge failed</shortDescription>
+        <value>Account merge failed</value>
+    </labels>
+    <labels>
+        <fullName>Account_merged_successfully</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account merged successfully</shortDescription>
+        <value>Account merged successfully</value>
+    </labels>
+    <labels>
+        <fullName>Accumalation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Accumalation</shortDescription>
+        <value>Accumalation</value>
+    </labels>
+    <labels>
+        <fullName>Action</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Action</shortDescription>
+        <value>Action</value>
+    </labels>
+    <labels>
+        <fullName>Action_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Action Name</shortDescription>
+        <value>Action Name</value>
+    </labels>
+    <labels>
+        <fullName>Add_Action</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Action</shortDescription>
+        <value>Add Action</value>
+    </labels>
+    <labels>
+        <fullName>Add_Recommendation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Recommendation</shortDescription>
+        <value>Add Recommendation</value>
+    </labels>
+    <labels>
+        <fullName>Add_a_Family_Member_Button_Label</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add a Family Member Button Label</shortDescription>
+        <value>Add Family Member</value>
+    </labels>
+    <labels>
+        <fullName>Address_And_Contact_Information</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Address And Contact Information</shortDescription>
+        <value>Address And Contact Information</value>
+    </labels>
+    <labels>
+        <fullName>Address_And_Information_Details</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Address And Information Details</shortDescription>
+        <value>Address And Information Details</value>
+    </labels>
+    <labels>
+        <fullName>Address_Information</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Address Information</shortDescription>
+        <value>Address Information</value>
+    </labels>
+    <labels>
+        <fullName>Agent_License_Not_Uploaded_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agent License Not Uploaded Status</shortDescription>
+        <value>Agent license not uploaded</value>
+    </labels>
+    <labels>
+        <fullName>Agent_License_Uploaded_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Agent License Uploaded Status</shortDescription>
+        <value>Agent license uploaded to system</value>
+    </labels>
+    <labels>
+        <fullName>Agent_Recommendations</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Agent Recommendations</shortDescription>
+        <value>Agent Recommendations</value>
+    </labels>
+    <labels>
+        <fullName>All_Documents</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>All Documents</shortDescription>
+        <value>All Documents</value>
+    </labels>
+    <labels>
+        <fullName>An_error_occurred</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>An error occurred</shortDescription>
+        <value>An error occurred!</value>
+    </labels>
+    <labels>
+        <fullName>Annual_Deposits</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Annual Deposits</shortDescription>
+        <value>Annual Deposits</value>
+    </labels>
+    <labels>
+        <fullName>Application_Management</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Application Management</shortDescription>
+        <value>Application Management</value>
+    </labels>
+    <labels>
+        <fullName>Arrears</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Arrears</shortDescription>
+        <value>Arrears</value>
+    </labels>
+    <labels>
+        <fullName>Balance_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Balance Details</shortDescription>
+        <value>Balance Details</value>
+    </labels>
+    <labels>
+        <fullName>Balance_Details_for_End_of_Previous_Year</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Balance Details for End of Previous Year</shortDescription>
+        <value>Balance Details for End of Previous Year</value>
+    </labels>
+    <labels>
+        <fullName>Balances</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Balances</shortDescription>
+        <value>Balances</value>
+    </labels>
+    <labels>
+        <fullName>Balances_By_Product</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Balances By Product</shortDescription>
+        <value>Balances By Product</value>
+    </labels>
+    <labels>
+        <fullName>Balances_By_Type</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Balances By Type</shortDescription>
+        <value>Balances By Type</value>
+    </labels>
+    <labels>
+        <fullName>Balances_by_Period</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Balances by Period</shortDescription>
+        <value>Balances by Period</value>
+    </labels>
+    <labels>
+        <fullName>Bank_Submissions</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bank Submissions</shortDescription>
+        <value>Bank Submissions</value>
+    </labels>
+    <labels>
+        <fullName>Bank_Summary</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Bank Summary</shortDescription>
+        <value>Bank Summary</value>
+    </labels>
+    <labels>
+        <fullName>Beneficiaries</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Beneficiaries</shortDescription>
+        <value>Beneficiaries</value>
+    </labels>
+    <labels>
+        <fullName>Borrowers_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Borrowers Details</shortDescription>
+        <value>Borrowers Details</value>
+    </labels>
+    <labels>
+        <fullName>Calculator_Coming_Soon</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Calculator Coming Soon</shortDescription>
+        <value>בקרוב</value>
+    </labels>
+    <labels>
+        <fullName>Calculator_Unsupported_Policy_Type</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Calculator Unsupported Policy Type</shortDescription>
+        <value>פעולה על סוג פוליסה זה תתווסף בקרוב. סוגי הפוליסות הנתמכים כרגע: ריסק, קרן פנסיה.</value>
+    </labels>
+    <labels>
+        <fullName>Cancellation_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cancellation Details</shortDescription>
+        <value>Cancellation Details</value>
+    </labels>
+    <labels>
+        <fullName>Cancellation_or_Debt_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cancellation or Debt Details</shortDescription>
+        <value>Cancellation or Debt Details</value>
+    </labels>
+    <labels>
+        <fullName>Cancellations_Transfers</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cancellations, Transfers</shortDescription>
+        <value>Cancellations, Transfers</value>
+    </labels>
+    <labels>
+        <fullName>Carrier_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Carrier Name</shortDescription>
+        <value>Carrier Name</value>
+    </labels>
+    <labels>
+        <fullName>Category</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Category</shortDescription>
+        <value>Category</value>
+    </labels>
+    <labels>
+        <fullName>Change_Contact_Record_Type</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Change Contact Record Type</shortDescription>
+        <value>Change Contact Record Type</value>
+    </labels>
+    <labels>
+        <fullName>Change_Owner</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Change Owner</shortDescription>
+        <value>Change Owner</value>
+    </labels>
+    <labels>
+        <fullName>Change_Record_Type</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Change Record Type</shortDescription>
+        <value>Change Record Type</value>
+    </labels>
+    <labels>
+        <fullName>Changes</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Changes</shortDescription>
+        <value>Changes</value>
+    </labels>
+    <labels>
+        <fullName>Check_for_New_Data</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Check for New Data</shortDescription>
+        <value>Check for New Data</value>
+    </labels>
+    <labels>
+        <fullName>Choose_Upload_License_File</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Choose Upload License File</shortDescription>
+        <value>Choose whether to upload license file?</value>
+    </labels>
+    <labels>
+        <fullName>Choose_Whether_To_Create_New_Record_Or_Use_Existing_One</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Choose Whether To Create New Record Or Use Existing One</shortDescription>
+        <value>Choose whether to create new record or use existing record in the choices below:</value>
+    </labels>
+    <labels>
+        <fullName>Claim_Contact</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Claim Contact</shortDescription>
+        <value>Claim Contact</value>
+    </labels>
+    <labels>
+        <fullName>Claim_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Claim Details</shortDescription>
+        <value>Claim Details</value>
+    </labels>
+    <labels>
+        <fullName>Claims</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Claims</shortDescription>
+        <value>Claims</value>
+    </labels>
+    <labels>
+        <fullName>Claims_In_Treatment</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Claims In Treatment</shortDescription>
+        <value>Claims In Treatment</value>
+    </labels>
+    <labels>
+        <fullName>Client_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Client Details</shortDescription>
+        <value>Client Details</value>
+    </labels>
+    <labels>
+        <fullName>Client_Source</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Client Source</shortDescription>
+        <value>Client Source</value>
+    </labels>
+    <labels>
+        <fullName>Clone</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Clone</shortDescription>
+        <value>Clone</value>
+    </labels>
+    <labels>
+        <fullName>Close</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Close</shortDescription>
+        <value>Close</value>
+    </labels>
+    <labels>
+        <fullName>Closed_Sales_Opportunities</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Closed Sales Opportunities</shortDescription>
+        <value>Closed Sales Opportunities</value>
+    </labels>
+    <labels>
+        <fullName>Collection</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Collection</shortDescription>
+        <value>Collection</value>
+    </labels>
+    <labels>
+        <fullName>Collection_Delinquency_Debts</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Collection, Delinquency, Debts</shortDescription>
+        <value>Collection, Delinquency, Debts</value>
+    </labels>
+    <labels>
+        <fullName>Collective</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Collective</shortDescription>
+        <value>Collective</value>
+    </labels>
+    <labels>
+        <fullName>Comments</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Comments</shortDescription>
+        <value>Comments</value>
+    </labels>
+    <labels>
+        <fullName>Contact_Details</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Contact Details</shortDescription>
+        <value>Contact Details</value>
+    </labels>
+    <labels>
+        <fullName>Contact_Name_Label</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Contact Name Label</shortDescription>
+        <value>Contact Name</value>
+    </labels>
+    <labels>
+        <fullName>Create_New_Finance_Consult_Record</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Create New Finance Consult Record</shortDescription>
+        <value>Create New Finance Consult Record</value>
+    </labels>
+    <labels>
+        <fullName>Create_Policy</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Create Policy</shortDescription>
+        <value>Create Policy</value>
+    </labels>
+    <labels>
+        <fullName>Create_Sales_Opportunity</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Create Sales Opportunity</shortDescription>
+        <value>Create Sales Opportunity</value>
+    </labels>
+    <labels>
+        <fullName>Create_Service_Request</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Create Service Request</shortDescription>
+        <value>Create Service Request</value>
+    </labels>
+    <labels>
+        <fullName>Credit_Card_Report</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Credit Card Report</shortDescription>
+        <value>Credit Card Report</value>
+    </labels>
+    <labels>
+        <fullName>Deal_Amounts</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Deal Amounts</shortDescription>
+        <value>Deal Amounts</value>
+    </labels>
+    <labels>
+        <fullName>Deal_Details</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Deal Details</shortDescription>
+        <value>Deal Details</value>
+    </labels>
+    <labels>
+        <fullName>Deal_Management</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Deal Management</shortDescription>
+        <value>Deal Management</value>
+    </labels>
+    <labels>
+        <fullName>Delete</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Delete</shortDescription>
+        <value>Delete</value>
+    </labels>
+    <labels>
+        <fullName>Delete_Record_QA</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Delete Record QA</shortDescription>
+        <value>Are you sure you want to delete this record?</value>
+    </labels>
+    <labels>
+        <fullName>Deposit_Details_from_Start_of_Year</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Deposit Details from Start of Year</shortDescription>
+        <value>Deposit Details from Start of Year</value>
+    </labels>
+    <labels>
+        <fullName>Deposits</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Deposits</shortDescription>
+        <value>Deposits</value>
+    </labels>
+    <labels>
+        <fullName>Deposits_Provision_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Deposits Provision Details</shortDescription>
+        <value>Deposits Provision Details</value>
+    </labels>
+    <labels>
+        <fullName>Description</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Description</shortDescription>
+        <value>Description</value>
+    </labels>
+    <labels>
+        <fullName>Description_Information</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Description Information</shortDescription>
+        <value>Description Information</value>
+    </labels>
+    <labels>
+        <fullName>Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Details</shortDescription>
+        <value>Details</value>
+    </labels>
+    <labels>
+        <fullName>Details_of_Last_Deposits</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Details of Last Deposits</shortDescription>
+        <value>Details of Last Deposits</value>
+    </labels>
+    <labels>
+        <fullName>Details_of_Related_Entities</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Details of Related Entities</shortDescription>
+        <value>Details of Related Entities</value>
+    </labels>
+    <labels>
+        <fullName>Documents</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Documents</shortDescription>
+        <value>Documents</value>
+    </labels>
+    <labels>
+        <fullName>Duplicate_Contact_With_Same_National_ID_Found</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate Contact With Same National ID Found</shortDescription>
+        <value>Duplicate contact with the same national Id found and it has been updated in this record</value>
+    </labels>
+    <labels>
+        <fullName>Duplicate_Finance_Consult_Record_Found_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate Finance Consult Record Found Label</shortDescription>
+        <value>Duplicate Finance consult record with the same phone number already Found!</value>
+    </labels>
+    <labels>
+        <fullName>Edit</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Edit</shortDescription>
+        <value>Edit</value>
+    </labels>
+    <labels>
+        <fullName>Education_Fund</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Education Fund</shortDescription>
+        <value>Education Fund</value>
+    </labels>
+    <labels>
+        <fullName>Elementary_Calculator</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Elementary Calculator</shortDescription>
+        <value>Elementary Calculator</value>
+    </labels>
+    <labels>
+        <fullName>Elementary_Policies</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Elementary Policies</shortDescription>
+        <value>Elementary Policies</value>
+    </labels>
+    <labels>
+        <fullName>Elementary_Policies_Har_Habitoh</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Elementary Policies - Har Habitoh</shortDescription>
+        <value>Elementary Policies - Har Habitoh</value>
+    </labels>
+    <labels>
+        <fullName>Elementary_Policies_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Elementary Policies Label</shortDescription>
+        <value>Elementary Policies</value>
+    </labels>
+    <labels>
+        <fullName>Email_Correspondence</fullName>
+        <categories>Email</categories>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Email Correspondence Tab Label</shortDescription>
+        <value>דוא״ל</value>
+    </labels>
+    <labels>
+        <fullName>Email_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Email Details</shortDescription>
+        <value>Email Details</value>
+    </labels>
+    <labels>
+        <fullName>Employee_Issuances</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Employee Issuances</shortDescription>
+        <value>Employee Issuances</value>
+    </labels>
+    <labels>
+        <fullName>Employee_Saving_Fund</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Employee Saving Fund</shortDescription>
+        <value>Employee Saving Fund</value>
+    </labels>
+    <labels>
+        <fullName>Employers</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Employers</shortDescription>
+        <value>Employers</value>
+    </labels>
+    <labels>
+        <fullName>Employers_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Employers Label</shortDescription>
+        <value>Employers</value>
+    </labels>
+    <labels>
+        <fullName>Employment</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Employment</shortDescription>
+        <value>Employment</value>
+    </labels>
+    <labels>
+        <fullName>Employment_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Employment Details</shortDescription>
+        <value>Employment Details</value>
+    </labels>
+    <labels>
+        <fullName>Enter_Account_To_Search</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Enter Account To Search</shortDescription>
+        <value>Enter Account To Search</value>
+    </labels>
+    <labels>
+        <fullName>Error</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Error</shortDescription>
+        <value>Error</value>
+    </labels>
+    <labels>
+        <fullName>Externel_Request_Event_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Externel Request Event Message</shortDescription>
+        <value>Request Pending</value>
+    </labels>
+    <labels>
+        <fullName>Failed</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Failed</shortDescription>
+        <value>Failed</value>
+    </labels>
+    <labels>
+        <fullName>Failed_to_update_policies</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Failed to update policies</shortDescription>
+        <value>Failed to update policies.</value>
+    </labels>
+    <labels>
+        <fullName>Family_Member</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Family Member</shortDescription>
+        <value>Family Members</value>
+    </labels>
+    <labels>
+        <fullName>Family_Member_Creation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Family Member Creation</shortDescription>
+        <value>Add</value>
+    </labels>
+    <labels>
+        <fullName>Family_Members</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Family Members</shortDescription>
+        <value>Family Members</value>
+    </labels>
+    <labels>
+        <fullName>Family_Members_Policies</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Family Members Policies</shortDescription>
+        <value>Family Members Policies</value>
+    </labels>
+    <labels>
+        <fullName>Finance_Consult_Name_Label</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Finance Consult Name Label</shortDescription>
+        <value>Finance Consult Name</value>
+    </labels>
+    <labels>
+        <fullName>Financial_Management</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Financial Management</shortDescription>
+        <value>Financial Management</value>
+    </labels>
+    <labels>
+        <fullName>FlowFileUpload_FileUploadLabel</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Label for the file upload component</shortDescription>
+        <value>Upload Documents</value>
+    </labels>
+    <labels>
+        <fullName>FlowFileUpload_NoDocumentsFound</fullName>
+        <language>en_IL</language>
+        <protected>false</protected>
+        <shortDescription>Message shown when no documents are found</shortDescription>
+        <value>No documents were found - Press on &quot;Check uploaded files&quot; to refresh</value>
+    </labels>
+    <labels>
+        <fullName>FlowFileUpload_UploadedDocuments</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Title for the uploaded documents card</shortDescription>
+        <value>Uploaded documents</value>
+    </labels>
+    <labels>
+        <fullName>FlowFileUpload_ValidateFiles</fullName>
+        <language>en_IL</language>
+        <protected>false</protected>
+        <shortDescription>Label for the validate/refresh files button</shortDescription>
+        <value>Check uploaded files</value>
+    </labels>
+    <labels>
+        <fullName>Funds</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Funds</shortDescription>
+        <value>Funds</value>
+    </labels>
+    <labels>
+        <fullName>General_Remarks</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>General Remarks</shortDescription>
+        <value>General Remarks</value>
+    </labels>
+    <labels>
+        <fullName>Har_Habitoh</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Har Habitoh</shortDescription>
+        <value>Har Habitoh</value>
+    </labels>
+    <labels>
+        <fullName>Har_Habituch_Event_Success_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Har Habituch Event Success Message</shortDescription>
+        <value>Har Habituch Request Was Sent Successfully</value>
+    </labels>
+    <labels>
+        <fullName>Har_Habituch_File_Upload</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Har Habituch File Upload</shortDescription>
+        <value>Har Habituch File Upload</value>
+    </labels>
+    <labels>
+        <fullName>Har_Habituch_Files_Upload</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Har Habituch Files Upload</shortDescription>
+        <value>Har Habituch Files Upload</value>
+    </labels>
+    <labels>
+        <fullName>Health</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Health</shortDescription>
+        <value>Health</value>
+    </labels>
+    <labels>
+        <fullName>Income_And_Liabilities_Summary</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Income And Liabilities Summary</shortDescription>
+        <value>Income And Liabilities Summary</value>
+    </labels>
+    <labels>
+        <fullName>Information_Requests</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Information Requests</shortDescription>
+        <value>Information_Requests</value>
+    </labels>
+    <labels>
+        <fullName>Information_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Information Status</shortDescription>
+        <value>Information Status</value>
+    </labels>
+    <labels>
+        <fullName>Inputs_From_HarHabituch</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Inputs From HarHabituch</shortDescription>
+        <value>Inputs From HarHabituch</value>
+    </labels>
+    <labels>
+        <fullName>Inputs_From_Mislaka</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Inputs From Mislaka</shortDescription>
+        <value>Inputs From Mislaka</value>
+    </labels>
+    <labels>
+        <fullName>Inputs_From_Produkzia</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Inputs From Produkzia</shortDescription>
+        <value>Inputs From Produkzia</value>
+    </labels>
+    <labels>
+        <fullName>Insights</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Insights</shortDescription>
+        <value>Insights</value>
+    </labels>
+    <labels>
+        <fullName>Insurance</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Insurance</shortDescription>
+        <value>Insurance</value>
+    </labels>
+    <labels>
+        <fullName>Insurance_Companies_Success_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Insurance Companies Success Message</shortDescription>
+        <value>Request for copies of policies from insurance companies has been successfully sent.</value>
+    </labels>
+    <labels>
+        <fullName>Insured_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Insured Details</shortDescription>
+        <value>Insured Details</value>
+    </labels>
+    <labels>
+        <fullName>Insured_Person_Information</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Insured Person Information</shortDescription>
+        <value>Insured Person Information</value>
+    </labels>
+    <labels>
+        <fullName>Investment_Routes</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Investment Routes</shortDescription>
+        <value>Investment Routes</value>
+    </labels>
+    <labels>
+        <fullName>Last_Deposit_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Last Deposit Details</shortDescription>
+        <value>Last Deposit Details</value>
+    </labels>
+    <labels>
+        <fullName>License_Upload_File</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>License Upload File</shortDescription>
+        <value>Upload License File</value>
+    </labels>
+    <labels>
+        <fullName>Life_Applications</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Life Applications</shortDescription>
+        <value>Life Applications</value>
+    </labels>
+    <labels>
+        <fullName>Life_Applications_In_Treatment</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Life Applications In Treatment</shortDescription>
+        <value>Life Applications In Treatment</value>
+    </labels>
+    <labels>
+        <fullName>Life_Policies_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Life Policies Label</shortDescription>
+        <value>Life Policies</value>
+    </labels>
+    <labels>
+        <fullName>Life_Policy</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Life Policy</shortDescription>
+        <value>Life Policies</value>
+    </labels>
+    <labels>
+        <fullName>Life_Policy_Har_Habitoh</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Life Policy - Har Habitoh</shortDescription>
+        <value>Life Policy - Har Habitoh</value>
+    </labels>
+    <labels>
+        <fullName>Life_Policy_Mislaka</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Life Policy - Mislaka</shortDescription>
+        <value>Life Policy - Mislaka</value>
+    </labels>
+    <labels>
+        <fullName>Life_Policy_Produkzia</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Life Policy - Produkzia</shortDescription>
+        <value>Life Policy - Produkzia</value>
+    </labels>
+    <labels>
+        <fullName>Liquidity_and_Benefits</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Liquidity and Benefits</shortDescription>
+        <value>Liquidity and Benefits</value>
+    </labels>
+    <labels>
+        <fullName>Load_From_Produkzia</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Load From Produkzia</shortDescription>
+        <value>Load From Produkzia</value>
+    </labels>
+    <labels>
+        <fullName>Loads_From_HarHabituch</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loads From HarHabituch</shortDescription>
+        <value>Loads From HarHabituch</value>
+    </labels>
+    <labels>
+        <fullName>Loads_From_Mislaka</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loads From Mislaka</shortDescription>
+        <value>Loads From Mislaka</value>
+    </labels>
+    <labels>
+        <fullName>Loans</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loans</shortDescription>
+        <value>Loans</value>
+    </labels>
+    <labels>
+        <fullName>Management_Fee</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Management Fee</shortDescription>
+        <value>Management Fee</value>
+    </labels>
+    <labels>
+        <fullName>Merge</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Merge</shortDescription>
+        <value>Merge</value>
+    </labels>
+    <labels>
+        <fullName>Mislaka</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mislaka</shortDescription>
+        <value>Mislaka</value>
+    </labels>
+    <labels>
+        <fullName>Mislaka_Event_Success_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mislaka Event Success Message</shortDescription>
+        <value>Mislaka Request (9100) was sent successfully.</value>
+    </labels>
+    <labels>
+        <fullName>Missing_Information_For_Service_Transfer</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Missing Information For Service Transfer</shortDescription>
+        <value>Missing Information For Service Transfer</value>
+    </labels>
+    <labels>
+        <fullName>More_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>More Details</shortDescription>
+        <value>More Details</value>
+    </labels>
+    <labels>
+        <fullName>Mortgage_Consult_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mortgage Consult Label</shortDescription>
+        <value>Mortgage Consult</value>
+    </labels>
+    <labels>
+        <fullName>Mortgage_employment_income_Name</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Mortgage - employment/income Name</shortDescription>
+        <value>משכנתא - הכנסה/תעסוקה</value>
+    </labels>
+    <labels>
+        <fullName>Mortgages_Collections</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mortgages - Collections</shortDescription>
+        <value>Mortgages - Collections</value>
+    </labels>
+    <labels>
+        <fullName>New_Offers</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>New Offers</shortDescription>
+        <value>New Offers</value>
+    </labels>
+    <labels>
+        <fullName>No</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No</shortDescription>
+        <value>No</value>
+    </labels>
+    <labels>
+        <fullName>No_Account_Found</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No Account Found</shortDescription>
+        <value>No Account Found</value>
+    </labels>
+    <labels>
+        <fullName>No_Agency_Found</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No Agency Found</shortDescription>
+        <value>No Agency Found with the same Vat Number as the current user</value>
+    </labels>
+    <labels>
+        <fullName>No_Agent_License_File</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No Agent License File</shortDescription>
+        <value>Your agent do not have license file? Do you want to upload the license file to the your agency record?</value>
+    </labels>
+    <labels>
+        <fullName>No_Family_Members_Found</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No Family Members Found</shortDescription>
+        <value>No Family Members Found</value>
+    </labels>
+    <labels>
+        <fullName>No_Power_Of_Attorney_Document</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No Power Of Attorney Document</shortDescription>
+        <value>There is no power of attorney document. Would you like to request power of attorney?</value>
+    </labels>
+    <labels>
+        <fullName>Not_Have_Power_Of_Attorney</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Not Have Power Of Attorney</shortDescription>
+        <value>The Client Not Have Properly Power Of Attorney Signed Document</value>
+    </labels>
+    <labels>
+        <fullName>Offer_Deal_Potential</fullName>
+        <categories>FLOW</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Offer Deal Potential</shortDescription>
+        <value>Deal Potential</value>
+    </labels>
+    <labels>
+        <fullName>Offer_Name_For_Flow</fullName>
+        <categories>FLOW</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Offer Name For Flow</shortDescription>
+        <value>Name</value>
+    </labels>
+    <labels>
+        <fullName>Offer_Status</fullName>
+        <categories>FLOW</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Offer Status</shortDescription>
+        <value>Status</value>
+    </labels>
+    <labels>
+        <fullName>Offer_Sub_Status</fullName>
+        <categories>FLOW</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Offer Sub Status</shortDescription>
+        <value>Sub Status</value>
+    </labels>
+    <labels>
+        <fullName>Offer_Type</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Offer Type</shortDescription>
+        <value>Offer Type</value>
+    </labels>
+    <labels>
+        <fullName>Offer_created_and_policies_updated</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Offer created and policies updated</shortDescription>
+        <value>Offer created and policies updated.</value>
+    </labels>
+    <labels>
+        <fullName>Open_Sales_Opportunities</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Open Sales Opportunities</shortDescription>
+        <value>Open Sales Opportunities</value>
+    </labels>
+    <labels>
+        <fullName>Open_Tasks</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Open Tasks</shortDescription>
+        <value>Open Tasks</value>
+    </labels>
+    <labels>
+        <fullName>Operation_and_Rejects</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Operation and Rejects</shortDescription>
+        <value>Operation and Rejects</value>
+    </labels>
+    <labels>
+        <fullName>Operation_and_rejections</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Operation and rejections</shortDescription>
+        <value>Operation and rejections</value>
+    </labels>
+    <labels>
+        <fullName>Opportunities</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Opportunities</shortDescription>
+        <value>Opportunities</value>
+    </labels>
+    <labels>
+        <fullName>Order_Third_Party_Information</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Order Third Party Information</shortDescription>
+        <value>Order Third Party Information</value>
+    </labels>
+    <labels>
+        <fullName>Other</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Other</shortDescription>
+        <value>Other</value>
+    </labels>
+    <labels>
+        <fullName>Other_Balances</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Other Balances</shortDescription>
+        <value>Other Balances</value>
+    </labels>
+    <labels>
+        <fullName>POA_Not_Signed_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>POA Not Signed Status</shortDescription>
+        <value>Client has not yet signed Appendix B</value>
+    </labels>
+    <labels>
+        <fullName>POA_Signed_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>POA Signed Status</shortDescription>
+        <value>Client signed Appendix B</value>
+    </labels>
+    <labels>
+        <fullName>Payment</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Payment</shortDescription>
+        <value>Payment</value>
+    </labels>
+    <labels>
+        <fullName>Pension</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Pension</shortDescription>
+        <value>Pension</value>
+    </labels>
+    <labels>
+        <fullName>Pension_Fund</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Pension Fund</shortDescription>
+        <value>Pension Fund</value>
+    </labels>
+    <labels>
+        <fullName>Personal_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Personal Details</shortDescription>
+        <value>Personal Details</value>
+    </labels>
+    <labels>
+        <fullName>Personal_Information</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Personal Information</shortDescription>
+        <value>Personal Information</value>
+    </labels>
+    <labels>
+        <fullName>Phone_Label</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Phone Label</shortDescription>
+        <value>Phone</value>
+    </labels>
+    <labels>
+        <fullName>Place_Holder_AI</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Place Holder AI</shortDescription>
+        <value>Here is an AI analysis for the client portfolio. To obtain the information, a clearinghouse file must be uploaded for the client</value>
+    </labels>
+    <labels>
+        <fullName>Place_Holder_Balance</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Place Holder Balance</shortDescription>
+        <value>Here is a summary of the client&apos;s balances and accruals. To obtain the information, a Mislaka file must be uploaded for the client</value>
+    </labels>
+    <labels>
+        <fullName>Place_Holder_Title_Balance</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Place Holder Title Balance</shortDescription>
+        <value>Summary of Balances and Accruals for the Client</value>
+    </labels>
+    <labels>
+        <fullName>Please_select_at_least_one_policy</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Please select at least one policy</shortDescription>
+        <value>Please select at least one policy.</value>
+    </labels>
+    <labels>
+        <fullName>Please_select_only_one_policy</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Please select only one policy</shortDescription>
+        <value>Please select only one policy.</value>
+    </labels>
+    <labels>
+        <fullName>Policies</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Policies</shortDescription>
+        <value>Policies</value>
+    </labels>
+    <labels>
+        <fullName>Policies_Received_from_Insurance_Companies</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Policies Received from Insurance Companies</shortDescription>
+        <value>Policies Received from Insurance Companies</value>
+    </labels>
+    <labels>
+        <fullName>Policy_Coverages</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Policy Coverages</shortDescription>
+        <value>Policy Coverages</value>
+    </labels>
+    <labels>
+        <fullName>Policy_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Policy Details</shortDescription>
+        <value>Policy Details</value>
+    </labels>
+    <labels>
+        <fullName>Policy_Details_for_Cancellation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Policy Details for Cancellation</shortDescription>
+        <value>Policy Details for Cancellation</value>
+    </labels>
+    <labels>
+        <fullName>Policy_Information</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Policy Information</shortDescription>
+        <value>Policy Information</value>
+    </labels>
+    <labels>
+        <fullName>Policy_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Policy Name</shortDescription>
+        <value>Policy Name</value>
+    </labels>
+    <labels>
+        <fullName>Policy_Number</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Policy Number</shortDescription>
+        <value>Policy Number</value>
+    </labels>
+    <labels>
+        <fullName>Policy_Operations</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Policy Operations</shortDescription>
+        <value>Policy Operations</value>
+    </labels>
+    <labels>
+        <fullName>Policy_Operations_In_Treatment</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Policy Operations In Treatment</shortDescription>
+        <value>Policy Operations In Treatment</value>
+    </labels>
+    <labels>
+        <fullName>Portfolio_AI_Analysis</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portfolio AI Analysis</shortDescription>
+        <value>Portfolio AI Analysis</value>
+    </labels>
+    <labels>
+        <fullName>Portfolio_Analysis</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portfolio Analysis</shortDescription>
+        <value>Portfolio Analysis</value>
+    </labels>
+    <labels>
+        <fullName>Portfolio_Distribution_by_Company</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portfolio Distribution by Company</shortDescription>
+        <value>Portfolio Distribution by Company</value>
+    </labels>
+    <labels>
+        <fullName>Power_Of_Attorney_Pending_Signature</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Power Of Attorney Pending Signature</shortDescription>
+        <value>Power of attorney document is in pending signature. Signature is required!</value>
+    </labels>
+    <labels>
+        <fullName>Power_of_Attorney</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Power of Attorney</shortDescription>
+        <value>Power of Attorney</value>
+    </labels>
+    <labels>
+        <fullName>Power_of_Attorney_Requests</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Power of Attorney Requests</shortDescription>
+        <value>Power of Attorney Requests</value>
+    </labels>
+    <labels>
+        <fullName>Premiums_and_Amounts_in_the_Application</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Premiums and Amounts in the Application</shortDescription>
+        <value>Premiums and Amounts in the Application</value>
+    </labels>
+    <labels>
+        <fullName>Printable_View</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Printable View</shortDescription>
+        <value>Printable View</value>
+    </labels>
+    <labels>
+        <fullName>Private_Issuances</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Private Issuances</shortDescription>
+        <value>Private Issuances</value>
+    </labels>
+    <labels>
+        <fullName>Process_Completed</fullName>
+        <categories>Flow</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Process Completed</shortDescription>
+        <value>Process Completed</value>
+    </labels>
+    <labels>
+        <fullName>Product</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Product</shortDescription>
+        <value>Product</value>
+    </labels>
+    <labels>
+        <fullName>Product_Type</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Product Type</shortDescription>
+        <value>Product Type</value>
+    </labels>
+    <labels>
+        <fullName>Products</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Products</shortDescription>
+        <value>Products</value>
+    </labels>
+    <labels>
+        <fullName>Produkzia</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Produkzia</shortDescription>
+        <value>Produkzia</value>
+    </labels>
+    <labels>
+        <fullName>Provident_Fund</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Provident Fund</shortDescription>
+        <value>Provident Fund</value>
+    </labels>
+    <labels>
+        <fullName>Purchased_Property</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Purchased Property</shortDescription>
+        <value>Purchased Property</value>
+    </labels>
+    <labels>
+        <fullName>Recommendations_History_In_Policy</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Recommendations History In Policy</shortDescription>
+        <value>Recommendations History In Policy</value>
+    </labels>
+    <labels>
+        <fullName>Rejection_Handling</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Rejection Handling</shortDescription>
+        <value>Rejection Handling</value>
+    </labels>
+    <labels>
+        <fullName>Related</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Related</shortDescription>
+        <value>Related</value>
+    </labels>
+    <labels>
+        <fullName>Related_Document</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Related Document</shortDescription>
+        <value>Related Document</value>
+    </labels>
+    <labels>
+        <fullName>Related_Entities</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Related Entities</shortDescription>
+        <value>Related Entities</value>
+    </labels>
+    <labels>
+        <fullName>Related_Entity_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Related Entity Details</shortDescription>
+        <value>Related Entity Details</value>
+    </labels>
+    <labels>
+        <fullName>Related_Objects</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Related Objects</shortDescription>
+        <value>Related Objects</value>
+    </labels>
+    <labels>
+        <fullName>Related_Records</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Related Records</shortDescription>
+        <value>Related Records</value>
+    </labels>
+    <labels>
+        <fullName>Related_Recordss</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Related Records</shortDescription>
+        <value>Related Records</value>
+    </labels>
+    <labels>
+        <fullName>Relation_Type_Label</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Relation Type Label</shortDescription>
+        <value>Relation Type</value>
+    </labels>
+    <labels>
+        <fullName>Relations</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Relations</shortDescription>
+        <value>Relations</value>
+    </labels>
+    <labels>
+        <fullName>Reported_Month_Actual_Expenses</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reported Month Actual Expenses</shortDescription>
+        <value>Reported Month Actual Expenses</value>
+    </labels>
+    <labels>
+        <fullName>Reports</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Reports</shortDescription>
+        <value>Reports</value>
+    </labels>
+    <labels>
+        <fullName>Request_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Request Details</shortDescription>
+        <value>Request Details</value>
+    </labels>
+    <labels>
+        <fullName>Request_Logs_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Request Logs Label</shortDescription>
+        <value>Request Logs</value>
+    </labels>
+    <labels>
+        <fullName>Request_for_Information_on_Individual_Policies</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Request for Information on Individual Policies</shortDescription>
+        <value>Request for Information on Individual Policies</value>
+    </labels>
+    <labels>
+        <fullName>Required_Fields</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Required Fields</shortDescription>
+        <value>Required Fields</value>
+    </labels>
+    <labels>
+        <fullName>Retirement_Age_Forecast</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Retirement Age Forecast</shortDescription>
+        <value>Retirement Age Forecast</value>
+    </labels>
+    <labels>
+        <fullName>Retirement_Balances</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Retirement Balances</shortDescription>
+        <value>Retirement Balances</value>
+    </labels>
+    <labels>
+        <fullName>Salary</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Salary</shortDescription>
+        <value>Salary</value>
+    </labels>
+    <labels>
+        <fullName>Sales_Opportunities</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Sales Opportunities</shortDescription>
+        <value>Sales Opportunities</value>
+    </labels>
+    <labels>
+        <fullName>Sales_Representative</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sales Representative</shortDescription>
+        <value>Sales Representative</value>
+    </labels>
+    <labels>
+        <fullName>Search</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Search</shortDescription>
+        <value>Search</value>
+    </labels>
+    <labels>
+        <fullName>Select_Policy_Type</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Select Policy Type</shortDescription>
+        <value>Select Policy Type</value>
+    </labels>
+    <labels>
+        <fullName>Select_Policy_Type_To_Create</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Select Policy Type To Create</shortDescription>
+        <value>Select Policy Type To Create</value>
+    </labels>
+    <labels>
+        <fullName>Select_Record_Type</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Select Record Type To</shortDescription>
+        <value>Select Record Type To</value>
+    </labels>
+    <labels>
+        <fullName>Select_the_accounts_to_merge</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Select the accounts to merge</shortDescription>
+        <value>Select the accounts to merge</value>
+    </labels>
+    <labels>
+        <fullName>Self_Employed_Issuances</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Self-Employed Issuances</shortDescription>
+        <value>Self-Employed Issuances</value>
+    </labels>
+    <labels>
+        <fullName>Service</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Service</shortDescription>
+        <value>Service</value>
+    </labels>
+    <labels>
+        <fullName>Show_details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Show details</shortDescription>
+        <value>Show details</value>
+    </labels>
+    <labels>
+        <fullName>Source</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Source</shortDescription>
+        <value>Source</value>
+    </labels>
+    <labels>
+        <fullName>Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Status</shortDescription>
+        <value>Status</value>
+    </labels>
+    <labels>
+        <fullName>Step_Tracking</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Step Tracking</shortDescription>
+        <value>Step Tracking</value>
+    </labels>
+    <labels>
+        <fullName>Submit_For_Approval</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Submit For Approval</shortDescription>
+        <value>Submit For Approval</value>
+    </labels>
+    <labels>
+        <fullName>Success</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Success</shortDescription>
+        <value>Success</value>
+    </labels>
+    <labels>
+        <fullName>Success_Notification</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Success Notification</shortDescription>
+        <value>Success</value>
+    </labels>
+    <labels>
+        <fullName>Sum_Of_Funds</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sum Of Funds</shortDescription>
+        <value>Sum Of Funds</value>
+    </labels>
+    <labels>
+        <fullName>Summary</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Summary</shortDescription>
+        <value>Summary</value>
+    </labels>
+    <labels>
+        <fullName>System_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>System Details</shortDescription>
+        <value>System Details</value>
+    </labels>
+    <labels>
+        <fullName>System_Information</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>System Information</shortDescription>
+        <value>System Information</value>
+    </labels>
+    <labels>
+        <fullName>Third_Party_Information</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Third Party Information</shortDescription>
+        <value>Third Party Information</value>
+    </labels>
+    <labels>
+        <fullName>Toast_Error</fullName>
+        <categories>toast</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toast_Error</shortDescription>
+        <value>Error</value>
+    </labels>
+    <labels>
+        <fullName>Toast_Info</fullName>
+        <categories>toast</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toast_Info</shortDescription>
+        <value>Info</value>
+    </labels>
+    <labels>
+        <fullName>Toast_Success</fullName>
+        <categories>toast</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toast_Success</shortDescription>
+        <value>Success</value>
+    </labels>
+    <labels>
+        <fullName>Toast_Warning</fullName>
+        <categories>toast</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Toast_Warning</shortDescription>
+        <value>Warning</value>
+    </labels>
+    <labels>
+        <fullName>Today_s_Events</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Today&apos;s Events</shortDescription>
+        <value>Today&apos;s Events</value>
+    </labels>
+    <labels>
+        <fullName>Today_s_Tasks</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Today&apos;s Tasks</shortDescription>
+        <value>Today&apos;s Tasks</value>
+    </labels>
+    <labels>
+        <fullName>Total_Accumulation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Total Accumulation</shortDescription>
+        <value>Total Accumulation</value>
+    </labels>
+    <labels>
+        <fullName>Total_Balance</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Total Balance</shortDescription>
+        <value>Total Balance</value>
+    </labels>
+    <labels>
+        <fullName>Unnecessary_Fields</fullName>
+        <language>iw</language>
+        <protected>false</protected>
+        <shortDescription>Unnecessary Fields</shortDescription>
+        <value>Unnecessary Fields</value>
+    </labels>
+    <labels>
+        <fullName>Update_Offers_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Update Offers Status</shortDescription>
+        <value>Update Offers Status</value>
+    </labels>
+    <labels>
+        <fullName>Upload_a_File</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Upload a File</shortDescription>
+        <value>Upload a File</value>
+    </labels>
+    <labels>
+        <fullName>Uploaded_Files</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Uploaded Files</shortDescription>
+        <value>Uploaded Files</value>
+    </labels>
+    <labels>
+        <fullName>Use_Existing_Finance_Consult_Record</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Use Existing Finance Consult Record</shortDescription>
+        <value>Use Existing Finance Consult Record</value>
+    </labels>
+    <labels>
+        <fullName>Validate_Uploaded_Files</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Validate Uploaded Files</shortDescription>
+        <value>Validate Uploaded Files</value>
+    </labels>
+    <labels>
+        <fullName>Vat_Number</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Vat Number</shortDescription>
+        <value>Vat Number</value>
+    </labels>
+    <labels>
+        <fullName>View_All</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>View All</shortDescription>
+        <value>View All</value>
+    </labels>
+    <labels>
+        <fullName>View_Contact_Heirarchy</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>View Contact Heirarchy</shortDescription>
+        <value>View Contact Heirarchy</value>
+    </labels>
+    <labels>
+        <fullName>View_Label</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>View Label</shortDescription>
+        <value>View</value>
+    </labels>
+    <labels>
+        <fullName>Yes</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Yes</shortDescription>
+        <value>Yes</value>
+    </labels>
+    <labels>
+        <fullName>Yield</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Yield</shortDescription>
+        <value>Yield</value>
+    </labels>
+    <labels>
+        <fullName>environment</fullName>
+        <categories>environment</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>environment</shortDescription>
+        <value>development</value>
+    </labels>
+</CustomLabels>

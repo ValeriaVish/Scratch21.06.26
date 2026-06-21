@@ -1,0 +1,205 @@
+<template>
+    <lightning-card title="הגדרת חיבור טפסים" icon-name="standard:settings">
+        <template if:true={isLoading}>
+            <div class="slds-align_absolute-center slds-p-around_large">
+                <lightning-spinner
+                    alternative-text="טוען..."
+                    size="medium"
+                ></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <div class="slds-p-horizontal_large slds-p-bottom_large" dir="rtl">
+                <!-- Step 1: Site Status -->
+                <div class="slds-box slds-m-bottom_medium">
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">
+                        שלב 1 — הגדרת Site
+                    </h3>
+                    <template if:true={siteActive}>
+                        <div
+                            class="slds-theme_success slds-p-around_small slds-m-bottom_small status-box"
+                        >
+                            <lightning-icon
+                                icon-name="utility:check"
+                                size="x-small"
+                                variant="inverse"
+                                class="slds-m-left_x-small"
+                            ></lightning-icon>
+                            Site פעיל: {status.siteName}
+                        </div>
+                    </template>
+                    <template if:false={siteActive}>
+                        <div
+                            class="slds-theme_warning slds-p-around_small slds-m-bottom_small status-box"
+                        >
+                            <lightning-icon
+                                icon-name="utility:warning"
+                                size="x-small"
+                                class="slds-m-left_x-small"
+                            ></lightning-icon>
+                            לא נמצא Site פעיל
+                        </div>
+                        <div
+                            class="slds-text-body_regular slds-m-bottom_small instructions"
+                        >
+                            <p><strong>יש להגדיר Site ידנית:</strong></p>
+                            <ol>
+                                <li>Setup → חפש "Sites" ב-Quick Find</li>
+                                <li>
+                                    לחץ "Register My Salesforce Site Domain"
+                                </li>
+                                <li>לחץ "New" וצור Site בשם "Productive"</li>
+                                <li>
+                                    ב-Active Site Home Page בחר "InMaintenance"
+                                </li>
+                                <li>סמן Active ושמור</li>
+                                <li>
+                                    לחץ "Public Access Settings" → Apex Class
+                                    Access → הוסף "FormsIntegrationApi"
+                                </li>
+                            </ol>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Step 1.5: Complete Guest Permissions (only when needed) -->
+                <template if:true={needsCompleteSetup}>
+                    <div class="slds-box slds-m-bottom_medium">
+                        <h3 class="slds-text-heading_small slds-m-bottom_small">
+                            שלב 1.5 — הסמכת Guest User
+                        </h3>
+                        <p class="slds-text-body_regular slds-m-bottom_small">
+                            ה-Guest User של ה-Site עדיין לא מוסמך לקבל הגשות.
+                            לחץ להשלמה אוטומטית (משייך PermissionSet).
+                        </p>
+                        <lightning-button
+                            label="השלם הגדרות Guest"
+                            variant="brand"
+                            onclick={handleCompleteSetup}
+                            disabled={isCompletingSetup}
+                        ></lightning-button>
+                        <template if:true={isCompletingSetup}>
+                            <lightning-spinner
+                                alternative-text="משלים..."
+                                size="small"
+                                class="slds-m-right_small"
+                            ></lightning-spinner>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Step 2: API Endpoint -->
+                <template if:true={siteActive}>
+                    <div class="slds-box slds-m-bottom_medium">
+                        <h3 class="slds-text-heading_small slds-m-bottom_small">
+                            שלב 2 — חיבור לאפליקציית הטפסים
+                        </h3>
+
+                        <div
+                            class="slds-grid slds-gutters slds-m-bottom_small info-grid"
+                        >
+                            <div class="slds-col">
+                                <p class="slds-text-title_caps">
+                                    שם סביבה (Slug)
+                                </p>
+                                <div class="slds-grid slds-gutters_x-small">
+                                    <div class="slds-col">
+                                        <lightning-input
+                                            type="text"
+                                            variant="label-hidden"
+                                            label="Slug"
+                                            value={slugInput}
+                                            onchange={handleSlugChange}
+                                            placeholder="הזן slug עבור הסביבה"
+                                            disabled={isSavingSlug}
+                                        ></lightning-input>
+                                    </div>
+                                    <div class="slds-col slds-no-flex">
+                                        <lightning-button
+                                            label="שמור ורשום"
+                                            variant="brand"
+                                            onclick={handleSaveSlug}
+                                            disabled={saveSlugDisabled}
+                                        ></lightning-button>
+                                    </div>
+                                </div>
+                                <template if:true={isSavingSlug}>
+                                    <p
+                                        class="slds-text-body_small slds-m-top_xx-small"
+                                    >
+                                        רושם ב-Vercel...
+                                    </p>
+                                </template>
+                            </div>
+                            <div class="slds-col">
+                                <p class="slds-text-title_caps">Site URL</p>
+                                <p class="slds-text-body_regular">
+                                    <strong>{status.siteUrl}</strong>
+                                </p>
+                            </div>
+                        </div>
+
+                        <template if:true={hasApiEndpoint}>
+                            <div class="slds-m-bottom_small">
+                                <p class="slds-text-title_caps">API Endpoint</p>
+                                <p class="slds-text-body_small endpoint-text">
+                                    {status.apiEndpoint}
+                                </p>
+                            </div>
+                        </template>
+
+                        <lightning-button
+                            label="חבר את הטפסים לסביבה זו"
+                            variant="brand"
+                            onclick={handleConnect}
+                            disabled={connectDisabled}
+                            class="connect-btn"
+                        ></lightning-button>
+
+                        <template if:true={isConnecting}>
+                            <lightning-spinner
+                                alternative-text="מחבר..."
+                                size="small"
+                                class="slds-m-right_small"
+                            ></lightning-spinner>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Result -->
+                <template if:true={showSuccess}>
+                    <div
+                        class="slds-box slds-theme_success slds-m-bottom_medium status-box"
+                    >
+                        <lightning-icon
+                            icon-name="utility:check"
+                            size="x-small"
+                            variant="inverse"
+                            class="slds-m-left_x-small"
+                        ></lightning-icon>
+                        {connectionResult.message}
+                        <p class="slds-m-top_small">
+                            קישור לטופס:
+                            <a href={formsUrl} target="_blank">{formsUrl}</a>
+                        </p>
+                    </div>
+                </template>
+
+                <template if:true={showError}>
+                    <div
+                        class="slds-box slds-theme_error slds-p-around_small status-box"
+                    >
+                        <lightning-icon
+                            icon-name="utility:error"
+                            size="x-small"
+                            variant="inverse"
+                            class="slds-m-left_x-small"
+                        ></lightning-icon>
+                        {connectionResult.error}
+                    </div>
+                </template>
+            </div>
+        </template>
+    </lightning-card>
+</template>
