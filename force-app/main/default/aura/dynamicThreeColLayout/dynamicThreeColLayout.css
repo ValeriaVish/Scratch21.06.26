@@ -1,0 +1,14 @@
+.THIS.template-grid {
+    padding: 0.5rem;
+}
+
+/* Give each region breathing room and a sensible minimum so empty drop zones
+   stay easy to target in App Builder. */
+.THIS .template-region {
+    margin-bottom: 0.75rem;
+    min-height: 3rem;
+}
+
+.THIS .template-bottom {
+    margin-top: 0.25rem;
+}

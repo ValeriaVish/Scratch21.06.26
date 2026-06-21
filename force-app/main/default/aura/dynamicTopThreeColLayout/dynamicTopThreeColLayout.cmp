@@ -1,0 +1,35 @@
+<aura:component implements="lightning:homeTemplate"
+                access="global"
+                description="Custom dynamic layout: a full-width top region, three responsive columns, and one full-width bottom region.">
+
+    <!-- Each attribute is a drop region; admins drag any component (including the
+         standard Report Chart) into these from Lightning App Builder. -->
+    <aura:attribute name="top"     type="Aura.Component[]" access="global"/>
+    <aura:attribute name="column1" type="Aura.Component[]" access="global"/>
+    <aura:attribute name="column2" type="Aura.Component[]" access="global"/>
+    <aura:attribute name="column3" type="Aura.Component[]" access="global"/>
+    <aura:attribute name="bottom"  type="Aura.Component[]" access="global"/>
+
+    <div class="slds-grid slds-wrap slds-gutters template-grid">
+        <!-- Top row: one full-width region. -->
+        <div class="slds-col slds-size_1-of-1 template-region template-top">
+            {!v.top}
+        </div>
+
+        <!-- Middle row: three equal columns; stack to full width on small screens. -->
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 template-region">
+            {!v.column1}
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 template-region">
+            {!v.column2}
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 template-region">
+            {!v.column3}
+        </div>
+
+        <!-- Bottom row: one full-width region. -->
+        <div class="slds-col slds-size_1-of-1 template-region template-bottom">
+            {!v.bottom}
+        </div>
+    </div>
+</aura:component>

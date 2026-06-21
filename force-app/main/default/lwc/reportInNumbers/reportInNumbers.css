@@ -1,0 +1,77 @@
+.metric-container {
+    min-height: 4.5rem;
+}
+
+.metric-block {
+    width: 100%;
+}
+
+.metric-value {
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1;
+    text-align: center;
+}
+
+/* Three-segment range bar with a value pointer (RTL-aware). */
+.range-bar {
+    position: relative;
+    display: flex;
+    height: 0.5rem;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    margin: 0.75rem 1.5rem 0;
+}
+
+.range-seg {
+    height: 100%;
+}
+
+.range-marker {
+    position: absolute;
+    top: -0.2rem;
+    width: 0.15rem;
+    height: 0.9rem;
+    background: #16325c;
+    border-radius: 0.1rem;
+    transform: translateX(50%);
+}
+
+/* Footer mirrors the native report-chart card: a refresh control with an
+   "as of" timestamp on one edge and the report link on the other. */
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    /* Pin the refresh control to the left edge and the link to the right,
+       matching the native chart footer regardless of the page's RTL flow. */
+    direction: ltr;
+}
+
+/* Subtle, link-styled refresh button + timestamp (matches the standard
+   report-chart "החל ב..." status). */
+.refresh-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #706e6b;
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+.refresh-status:hover .refresh-text {
+    text-decoration: underline;
+}
+
+.refresh-icon {
+    --slds-c-icon-color-foreground-default: #115adb;
+}
+
+.report-link {
+    text-align: left;
+}

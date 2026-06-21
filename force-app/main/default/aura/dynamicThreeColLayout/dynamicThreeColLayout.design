@@ -1,0 +1,8 @@
+<design:component label="3 עמודות + אזור תחתון">
+    <flexipage:template >
+        <flexipage:region name="column1" defaultWidth="Medium" />
+        <flexipage:region name="column2" defaultWidth="Medium" />
+        <flexipage:region name="column3" defaultWidth="Medium" />
+        <flexipage:region name="bottom"  defaultWidth="Xlarge" />
+    </flexipage:template>
+</design:component>

@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title={displayTitle}>
+        <div class="slds-var-p-horizontal_small">
+            <template lwc:if={isLoading}>
+                <div class="slds-align_absolute-center slds-var-p-vertical_medium">
+                    <lightning-spinner alternative-text="טוען" size="small"></lightning-spinner>
+                </div>
+            </template>
+            <template lwc:elseif={hasError}>
+                <div class="slds-text-color_error slds-var-p-around_small">{error}</div>
+            </template>
+            <template lwc:elseif={hasRows}>
+                <lightning-datatable
+                    key-field="key"
+                    data={rows}
+                    columns={columns}
+                    hide-checkbox-column
+                    column-widths-mode="auto">
+                </lightning-datatable>
+            </template>
+            <template lwc:else>
+                <div class="slds-text-color_weak slds-var-p-around_medium slds-align_absolute-center">
+                    אין נתונים להצגה
+                </div>
+            </template>
+        </div>
+
+        <div slot="footer" class="card-footer">
+            <button
+                type="button"
+                class="refresh-status"
+                title="רענון"
+                onclick={handleRefresh}>
+                <lightning-icon
+                    icon-name="utility:refresh"
+                    size="x-small"
+                    class="refresh-icon"></lightning-icon>
+                <span class="refresh-text">{refreshedLabel}</span>
+            </button>
+            <template lwc:if={canNavigate}>
+                <a class="report-link" onclick={handleOpenReport}>{linkLabel}</a>
+            </template>
+        </div>
+    </lightning-card>
+</template>
